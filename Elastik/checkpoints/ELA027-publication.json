@@ -1,0 +1,27 @@
+{
+  "checkpoint": "ELA027",
+  "date": "2026-11-28",
+  "timezone": "Europe/Paris",
+  "public_repository": "stefanwul-hub/SophistryARM",
+  "branch": "codex/sophistry-native-checkpoints",
+  "source_progress_commit": "15e7896ee553c3bc6a234a0a7d1b40cc22ff8b49",
+  "public_checkpoint_commit": "fb19b3b3bf08559f374d1e143e515e7ca88f9009",
+  "public_checkpoint_tree": "3426a7f3ed83551cdc3d3481568f8f7f82b58f09",
+  "source_snapshot_commit": "d79b6222a4abccbd3c48247b66ae0f0f57019ffc",
+  "changed_paths_confined_to": "Elastik/",
+  "full_checkpoint": {
+    "path": "Elastik-ELA027-complet-checkpoint.zip",
+    "bytes": 7787281,
+    "sha256": "692f27d9cdcfd7153d3c0a471070965f912fd7d27d57d445f8301e04dee646c7",
+    "entries": 575,
+    "zip_crc_verified": true,
+    "url": "https://raw.githubusercontent.com/stefanwul-hub/SophistryARM/fb19b3b3bf08559f374d1e143e515e7ca88f9009/Elastik/Elastik-ELA027-complet-checkpoint.zip",
+    "manifest_entries_verified": 574,
+    "download_matches_local_bytes": true,
+    "sequences_reproduced_from_download": 74,
+    "resampled_frames_reproduced_from_download": 124941
+  },
+  "float_resampler_pcm_verified": true,
+  "complete_elastic_processor_ported": false,
+  "native_audio_unit_available": false
+}
