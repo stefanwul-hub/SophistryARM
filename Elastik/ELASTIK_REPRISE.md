@@ -296,3 +296,6 @@ ELA025, 28 novembre 2026. Le lecteur récupère les réglages de hauteur et de t
 
 
 ELA026, 28 novembre 2026. La boucle hors ligne de 0x1c4930 alimente un processeur fourni par l’appelant et récupère ses blocs. Le port applique le fondu de fin et remet un échantillon PCM en mémoire au lecteur de voix. Les 130 séquences et 86 223 trames concordent avec l’i386 sur x86‑64, ARM64 sous QEMU et ASan+UBSan, avec un processeur déterministe fourni par le banc. 116 séquences relisent le résultat dans la voix. Les calculs internes du processeur élastique, le cache des sons transformés et la validation du composant AU sur macOS restent à faire. [Notes ELA026](analysis/ELA026-notes.md)
+
+
+ELA027, 28 novembre 2026. Le rééchantillonneur flottant interne du traitement élastique est porté. La construction des tables, les besoins d’entrée, les changements de rapport, l’historique et la production PCM concordent avec le vrai noyau i386 sur 74 séquences, 888 appels et 124 941 trames. Les comparaisons passent sur x86‑64, ARM64 sous QEMU et ASan+UBSan. Les autres calculs élastiques et leur raccordement à la boucle ELA026, puis l’AU installable et le rappel des projets, restent à réaliser. [Notes ELA027](analysis/ELA027-notes.md)

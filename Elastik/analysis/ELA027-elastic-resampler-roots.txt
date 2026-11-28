@@ -1,0 +1,12 @@
+0x27efd6 # Pro processor uses the float resampler
+0x2910a0 # Classic processor uses the float resampler
+0x28c090 # Resampler factory
+0x295436 # Select the resampler's sample representation
+0x2a7444 # Float resampler constructor and coefficient tables
+0x2a63b2 # Recompute float coefficient tables
+0x29550a,124 # Sinc coefficient
+0x2955f0,204 # Input frames required
+0x2956bc,246 # Kaiser window
+0x2a661e,128 # Reset float resampler
+0x2a669e,1162 # Floating-point resampling kernel
+0x2a6b28,1220 # Streaming input, channel processing and history

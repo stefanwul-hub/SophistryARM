@@ -1,0 +1,29 @@
+{
+  "checkpoint": "ELA027",
+  "source_progress_commit": "15e7896ee553c3bc6a234a0a7d1b40cc22ff8b49",
+  "probe_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 Zig 0.14.1 + QEMU",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "fully_matching_reports_except_platform": true,
+  "reference_regressions": [
+    {
+      "checkpoint": "ELA026",
+      "sequences": 130,
+      "frames": 86223,
+      "sha256": "949396e2a14931c2641d3fd47f9406567f572b4efdf7556f8b0bee9334fdae52"
+    }
+  ],
+  "mach_o_object": {
+    "path": "evidence/ELA027/OriginalElasticResampler-arm64-macos.o",
+    "bytes": 142160,
+    "sha256": "66a6b5297ab938e2fcfaa34d37db67d4714f1a1a18547c9ed73e1e8f2bae28c7",
+    "cpu": "ARM64",
+    "type": "MH_OBJECT"
+  },
+  "original_resampler_pcm_executed": true,
+  "full_elastic_processor_tested": false,
+  "macos_executed": false,
+  "audio_unit_built": false
+}
