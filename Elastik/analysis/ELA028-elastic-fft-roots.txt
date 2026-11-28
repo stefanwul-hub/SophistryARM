@@ -1,0 +1,3 @@
+0x2b9f1e,2285 # Real forward Fourier kernel, bounds from reachable instructions
+0x2ba80c,2150 # Real inverse Fourier kernel, bounds from reachable instructions
+0x2ac034,5270 # Native core initialization, bounds from reachable instructions

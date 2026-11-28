@@ -44,7 +44,7 @@ public class AuditElastikFunctions extends GhidraScript {
       line=line.split("#",2)[0].trim();if(line.isEmpty())continue;
       String[] fields=line.split(",");long address=Long.decode(fields[0]);selected.add(address);
       if(fields.length==2) {
-        long size=Long.decode(fields[1]);if(size<1||size>4096)throw new Exception("Invalid explicit size");
+        long size=Long.decode(fields[1]);if(size<1||size>65536)throw new Exception("Invalid explicit size");
         if(ranges.containsKey(address)&&ranges.get(address)!=size)throw new Exception("Explicit size conflicts with unwind range");
         ranges.put(address,size);explicitSizes.put(String.format("0x%08x",address),size);
       }
