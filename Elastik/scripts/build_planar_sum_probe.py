@@ -22,7 +22,8 @@ def build(output, compiler=None, kind='planar-sum'):
     flags += ['-fno-vectorize', '-fno-slp-vectorize'] if 'clang' in version.lower() else ['-fno-tree-vectorize']
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    sources = {'planar-sum': ('src/OriginalPlanarSum.cpp', 'tests/PlanarSumProbe.cpp'),
+    sources = {'elastic-resampler': ('src/OriginalElasticResampler.cpp', 'tests/ElasticResamplerProbe.cpp'),
+               'planar-sum': ('src/OriginalPlanarSum.cpp', 'tests/PlanarSumProbe.cpp'),
                'voice-chunk': ('src/OriginalVoiceChunk.cpp', 'tests/VoiceChunkProbe.cpp'),
                'sample-format': ('src/OriginalSampleFormat.cpp', 'tests/SampleFormatProbe.cpp'),
                'buffered-pcm': ('src/OriginalSampleFormat.cpp', 'src/OriginalBufferedPcm.cpp', 'tests/BufferedPcmProbe.cpp'),
@@ -64,6 +65,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--compiler')
-    p.add_argument('--kind', choices=['planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
+    p.add_argument('--kind', choices=['elastic-resampler', 'planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
     a = p.parse_args()
     build(a.output, a.compiler, a.kind)
