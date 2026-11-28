@@ -35,7 +35,7 @@ void lock(void*) {}
 bool read_source(void* p, float* const* outputs, int first, int count) {
     auto& f = *static_cast<Fixture*>(p);
     f.event(5, first, count);
-    if (f.fail_read) return false;
+    if (f.fail_read && (f.profile == 14 || first > 0)) return false;
     for (int channel = 0; channel < f.channels; ++channel) {
         for (int i = 0; i < count; ++i) {
             const int value = ((first + i) * 73 + channel * 1009) % 32768 - 16384;
@@ -86,6 +86,7 @@ int process(void* p, const float* const* inputs, int frames, float* const* outpu
     f.event(3, inputs != nullptr, frames, signature);
     generate(outputs, ++f.calls, signature);
     if (f.profile == 10) return -1;
+    if (f.profile == 16 && f.calls >= 3) return -2;
     if (f.profile == 11 || (!inputs && f.profile == 12)) return -2;
     if (!inputs && f.flushed++ >= f.flush_blocks) return -1;
     return 0;
@@ -114,7 +115,8 @@ bool playback(const ElastikOriginalSampleFile& file) {
         const auto result = render_program_voice(voice, mapping, handle, buffers, 2, frames);
         if (!write(result.status) || !write(voice.loop.cursor)) return false;
         for (const auto& channel : audio) {
-            if (std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
+            if (!channel.empty() &&
+            std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
         }
     }
     return true;
@@ -129,7 +131,7 @@ bool run(const int* header) {
     const auto& mapping = state.mappings.front();
     const auto plan = plan_program_sample(mapping, state.tempo, state.algorithm, u"abc120source.WAV", 44100, header[1]);
     Fixture fixture{header[2], header[3], header[4], header[5], header[1]};
-    fixture.fail_read = header[3] == 14;
+    fixture.fail_read = header[3] == 14 || header[3] == 15;
     const ElastikOriginalSampleReader reader{&fixture, frame_count, read_source};
     ElastikOriginalSampleFile file{};
     file.known_frames = header[1];
@@ -149,7 +151,8 @@ bool run(const int* header) {
     float* outputs[]{audio[0].data(), audio[1].data()};
     if (!result.sample->file->reader->read(result.sample->file->reader->context, outputs, 0, actual)) return false;
     for (const auto& channel : audio) {
-        if (std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
+        if (!channel.empty() &&
+            std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
     }
     return actual <= 1 || fixture.channels == 1 || playback(*result.sample->file);
 }

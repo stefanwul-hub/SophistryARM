@@ -1,0 +1,7 @@
+0x1c4930 # Complete offline render worker
+0x1c47a8 # Rendered block tail fade and append
+0x1c4502 # Construct the offline worker
+0x1ae48c # Construct rendered sound file
+0x1ad60a # Append planar output to sound file
+0x1ac7dc # Close the rendered sound file
+0x7b216 # Register render completion

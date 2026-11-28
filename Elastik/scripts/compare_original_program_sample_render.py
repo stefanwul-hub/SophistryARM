@@ -250,7 +250,7 @@ def compare(original_binary, probe, prefix, platform):
                           'trace_events': len(original.trace) // 4,
                           'sha256': hashlib.sha256(expected).hexdigest()})
         native_checks = []
-        for profile, status in ((8, 4), (9, 5), (10, 6), (11, 4), (12, 4), (13, 5), (14, 3)):
+        for profile, status in ((8, 4), (9, 5), (10, 6), (11, 4), (12, 4), (13, 5), (14, 3), (15, 3), (16, 4)):
             model = fixture('/Kit/abc120source.WAV', '120', 1, 7, 0, 1, 0.125)
             raw = original.write_archive(model.objects)
             wire = struct.pack('<6i', len(raw), 513, 2, profile, 0, 31) + raw
