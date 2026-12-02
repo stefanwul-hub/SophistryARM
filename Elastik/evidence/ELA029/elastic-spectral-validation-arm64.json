@@ -1,0 +1,12 @@
+{
+  "checkpoint": "ELA029",
+  "platform": "linux-arm64-qemu",
+  "rejected_input_checks": 13,
+  "rejected_inputs_preserve_spectral_and_frame_state": true,
+  "pcm_endpoints_and_signed_zero_match_original": true,
+  "additional_endpoint_sequences": 4,
+  "four_channels_and_hop_ratio_endpoints_match_original": true,
+  "unequal_odd_hops_and_nonbinary_ratio_match_original": true,
+  "compared_bytes": 190364,
+  "sha256": "91abb655ad2bcbf3601f640fa1d3ac84dbfd1c3ec06193d21a318379329e9a4c"
+}

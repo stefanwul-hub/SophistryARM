@@ -1,0 +1,81 @@
+{
+  "checkpoint": "ELA029",
+  "date": "2026-12-02",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "c16604e3cc49b3a4605235fcf186f06e0dacc3cc",
+  "probe_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "fully_matching_reports_except_platform": true,
+  "common_compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "host_compiler_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_compiler_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-static",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_compiler_flags": [
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie",
+    "-fno-tree-vectorize"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "macos_compile_flags": [
+    "-target",
+    "aarch64-macos",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-c"
+  ],
+  "reference_regressions": [
+    {
+      "checkpoint": "ELA028",
+      "fft_sequences": 384,
+      "sha256": "431bcec2005553d7d249b704cd8a3a2af066812245b5b5cd866661be731478a4"
+    },
+    {
+      "checkpoint": "ELA028",
+      "function_bounds": 4,
+      "sha256": "ecad96c5c97dbcfdf1a1f5b16ffe809819cef526abad4ad1804b33826508173e"
+    }
+  ],
+  "mach_o_object": {
+    "path": "evidence/ELA029/OriginalElasticSpectral-arm64-macos.o",
+    "bytes": 338520,
+    "sha256": "60bcf32454696fcb65e4dc3254c5cb243ea87add0928eb591c1f94592020ccab",
+    "cpu": "ARM64",
+    "type": "MH_OBJECT"
+  },
+  "selected_functions": 7,
+  "new_functions_selected": 6,
+  "total_selected_functions": 665,
+  "original_five_stage_spectral_pcm_executed": true,
+  "external_synthesis_spectrum_supplied": false,
+  "fixed_hops_default_phase_mode_only": true,
+  "outer_streaming_and_resampling_processor_tested": false,
+  "macos_executed": false,
+  "audio_unit_built": false
+}
