@@ -299,3 +299,6 @@ ELA026, 28 novembre 2026. La boucle hors ligne de 0x1c4930 alimente un processeu
 
 
 ELA027, 28 novembre 2026. Le rééchantillonneur flottant interne du traitement élastique est porté. La construction des tables, les besoins d’entrée, les changements de rapport, l’historique et la production PCM concordent avec le vrai noyau i386 sur 74 séquences, 888 appels et 124 941 trames. Les comparaisons passent sur x86‑64, ARM64 sous QEMU et ASan+UBSan. Les autres calculs élastiques et leur raccordement à la boucle ELA026, puis l’AU installable et le rappel des projets, restent à réaliser. [Notes ELA027](analysis/ELA027-notes.md)
+
+
+ELA028, 2 décembre 2026. Les FFT réelles du moteur élastique classique et les blocs de fenêtrage/reconstruction sont portés. Les 384 cas FFT et les 918 480 valeurs PCM de 27 séquences concordent bit à bit avec le code i386 sur x86‑64, ARM64 sous QEMU et ASan+UBSan. Les fenêtres, tables, historiques et pas de sortie sont comparés. Le spectre de synthèse reste fourni au banc : les modifications de phase et de spectre ne sont pas encore portées. Leur raccordement au rééchantillonneur ELA027 et au worker ELA026, puis le composant AU et le rappel de projets sur macOS, restent à réaliser. [Notes ELA028](analysis/ELA028-notes.md)

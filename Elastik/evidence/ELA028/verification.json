@@ -1,0 +1,88 @@
+{
+  "checkpoint": "ELA028",
+  "date": "2026-12-02",
+  "timezone": "Europe/Paris",
+  "source_progress_commits": [
+    "b703941dce7c519132ca49fbffa59d3d7adda1ab",
+    "e239fe0f4a48ac438cafe828dd735e1fda5dea32"
+  ],
+  "probe_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "fully_matching_reports_except_platform": true,
+  "common_compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "host_compiler_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_compiler_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-static",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_compiler_flags": [
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie",
+    "-fno-tree-vectorize"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "macos_compile_flags": [
+    "-target",
+    "aarch64-macos",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-c"
+  ],
+  "reference_regressions": [
+    {
+      "checkpoint": "ELA027",
+      "sequences": 74,
+      "output_frames": 124941,
+      "sha256": "2b97d38839d8d021f16764d045f5e4e8e5261e7a81e9cabbd3d0b5d7961819e7"
+    }
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA028/OriginalElasticFft-arm64-macos.o",
+      "bytes": 119424,
+      "sha256": "1aa6fb09045e9e9044b7bef622fcb79f8f6212711be3686b7356e984d0823229",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA028/OriginalElasticFrames-arm64-macos.o",
+      "bytes": 162024,
+      "sha256": "43e2dc4299b6858cf2090e282db6959230c0b923f80da9fae7307114e3c320b2",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 17,
+  "new_functions_selected": 16,
+  "total_selected_functions": 659,
+  "original_fft_and_frame_pcm_executed": true,
+  "spectral_modification_stages_2_and_3_tested": false,
+  "full_elastic_processor_tested": false,
+  "macos_executed": false,
+  "audio_unit_built": false
+}
