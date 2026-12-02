@@ -1,0 +1,6 @@
+0x2a2b6c,2495 # Window and block parameters
+0x2aace8 # Classic auxiliary spectral analysis
+0x2ad7ea # Classic portable FFT processing stages
+0x2af3d4 # Alternate auxiliary spectral analysis
+0x2af882 # Classic Accelerate/vDSP processing stages
+0x2b0aaa # Classic Accelerate/vDSP initialization

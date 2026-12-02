@@ -1,0 +1,7 @@
+0x2915f2 # Classic process
+0x290622 # Core frame requirement
+0x2906f4 # Classic ratio setter
+0x290906 # Classic ratio setter
+0x290b38 # Classic reset
+0x290bf6 # Classic cutoff setter
+0x2a26d6 # CPU dispatch
