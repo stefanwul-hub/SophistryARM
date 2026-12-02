@@ -1,0 +1,9 @@
+{
+  "checkpoint": "ELA029",
+  "platform": "linux-x86-64",
+  "rejected_input_checks": 13,
+  "rejected_inputs_preserve_spectral_and_frame_state": true,
+  "pcm_endpoints_and_signed_zero_match_original": true,
+  "compared_bytes": 2396,
+  "sha256": "fc7cc8a5145741834247d32634266fe0b082f8913532090ed09f5e4e7f52de57"
+}

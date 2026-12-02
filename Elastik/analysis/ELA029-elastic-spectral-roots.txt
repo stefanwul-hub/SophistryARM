@@ -1,0 +1,6 @@
+0x2a352c,5128 # Bounds verified from reachable instructions
+0x2a4934,1538 # Bounds verified from reachable instructions
+0x2a4f36,334 # Bounds verified from reachable instructions
+0x2a5084,277 # Bounds verified from reachable instructions
+0x2a519a,229 # Bounds verified from reachable instructions
+0x2a5280,136 # Bounds verified from reachable instructions

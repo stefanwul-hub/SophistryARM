@@ -12,11 +12,11 @@ from legacy_image import LegacyImage, SHA
 EXPECTED = {0x2a2b6c: 2495, 0x2ac034: 5270, 0x2b9f1e: 2285, 0x2ba80c: 2150}
 
 
-def verify(binary):
+def verify(binary, expected_bounds=EXPECTED, checkpoint='ELA028'):
     image = LegacyImage(binary.read_bytes())
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     functions = []
-    for start, expected in EXPECTED.items():
+    for start, expected in expected_bounds.items():
         instructions = {item.address: item for item in decoder.disasm(image.initial[start:start + 0x6000], start)}
         pending, visited = [start], set()
         returns = []
@@ -44,7 +44,7 @@ def verify(binary):
         functions.append({'address': hex(start), 'bytes': expected, 'reachable_instructions': len(visited),
                           'returns': sorted(returns), 'all_branches_direct_and_inside_body': True,
                           'body_sha256': hashlib.sha256(image.initial[start:end]).hexdigest()})
-    return {'checkpoint': 'ELA028', 'original_i386_sha256': SHA,
+    return {'checkpoint': checkpoint, 'original_i386_sha256': SHA,
             'method': 'walk reachable direct control flow; calls are not followed', 'functions': functions}
 
 

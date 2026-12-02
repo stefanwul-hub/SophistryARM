@@ -1,0 +1,87 @@
+{
+  "checkpoint": "ELA029",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "method": "walk reachable direct control flow; calls are not followed",
+  "functions": [
+    {
+      "address": "0x2a352c",
+      "bytes": 5128,
+      "reachable_instructions": 1359,
+      "returns": [
+        "0x2a38d6",
+        "0x2a3d65"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "cb5df904580f9e31c144cd1b83d0c2941c4821795c3a496a1e13cd8704dfe4e6"
+    },
+    {
+      "address": "0x2a4934",
+      "bytes": 1538,
+      "reachable_instructions": 428,
+      "returns": [
+        "0x2a4afa"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "b0fe539a514154e88178ebc49172510ae372144aa8e02d6dff288c5f7f3d49a3"
+    },
+    {
+      "address": "0x2a4f36",
+      "bytes": 334,
+      "reachable_instructions": 100,
+      "returns": [
+        "0x2a5063",
+        "0x2a506f"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "799ec4ad876f2b69b9633965a1176e63f86cd1ce6ce869508d6868e5b39c81ca"
+    },
+    {
+      "address": "0x2a5084",
+      "bytes": 277,
+      "reachable_instructions": 88,
+      "returns": [
+        "0x2a50d4",
+        "0x2a5198"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "6174d0590b671689fc2107e1f2e9eb9a587d6a7fee04f0a515823e9f3166d120"
+    },
+    {
+      "address": "0x2a519a",
+      "bytes": 229,
+      "reachable_instructions": 73,
+      "returns": [
+        "0x2a51b4",
+        "0x2a527e"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "97b522da32174401367155a074802aaecb830d693e4a1b4a3010fa5cad402f46"
+    },
+    {
+      "address": "0x2a5280",
+      "bytes": 136,
+      "reachable_instructions": 50,
+      "returns": [
+        "0x2a52b9",
+        "0x2a5307"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "35d03a8f08a84e866244a37412bdde143fcae137a1ec89e32aca076180e804ca"
+    }
+  ],
+  "processing_dispatch": {
+    "address": "0x2ad7ea",
+    "bytes": 7145,
+    "table": "0x2ad9c8",
+    "targets": [
+      "0x2adc1a",
+      "0x2add93",
+      "0x2add73",
+      "0x2ad9dc",
+      "0x2adcbf"
+    ],
+    "reachable_instructions": 1578,
+    "body_sha256": "341af2a8335b27e7adeaca6ecb24de81ac2ddf9d7d737757fb1fe5ac89602f67",
+    "sole_computed_jump": "0x2ad9c3; five table entries verified and traversed"
+  }
+}
