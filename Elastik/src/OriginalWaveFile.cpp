@@ -222,4 +222,43 @@ void WaveCacheFiles::preference(void* p, int32_t value) {
 }
 RenderCachePlatform WaveCacheFiles::platform() { return {this,append,directory,create_directory,is_file,size,date,remove,open,now,preference}; }
 
+std::vector<std::u16string> WaveCacheFiles::children(void*, std::u16string_view name) {
+    try {
+        std::error_code error; std::vector<std::u16string> result;
+        std::filesystem::directory_iterator entry(std::filesystem::path(name), error), end;
+        while (!error && entry != end) {
+            const auto status = entry->symlink_status(error);
+            if (error) break;
+            if (!std::filesystem::is_symlink(status)) result.push_back(entry->path().u16string());
+            entry.increment(error);
+        }
+        return result;
+    } catch (...) { return {}; }
+}
+bool WaveCacheFiles::sound_file(void*, std::u16string_view name) {
+    try {
+        const std::filesystem::path path(name); auto extension = path.extension().u16string();
+        for (auto& ch : extension) if (ch >= u'A' && ch <= u'Z') ch = char16_t(ch + u'a' - u'A');
+        return (extension == u".wav" || extension == u".wave") && bool(open_rendered_wave_file(path).sample);
+    } catch (...) { return false; }
+}
+std::optional<std::u16string> WaveCacheFiles::default_directory(void* p) {
+    const auto& path = static_cast<WaveCacheFiles*>(p)->default_directory_;
+    // The original default resolver (0x79886) creates its directory before
+    // the setter stores the preference. Its creation exception maps to an
+    // absent result at this native service boundary.
+    if (path.empty() || (!directory(p, path) && !create_directory(p, path))) return std::nullopt;
+    return path;
+}
+void WaveCacheFiles::directory_preference(void* p, std::u16string_view name) {
+    auto& files = *static_cast<WaveCacheFiles*>(p); files.requested_directory_ = std::u16string(name);
+    if (files.save_directory_) files.save_directory_(files.preference_context_, name);
+}
+bool WaveCacheFiles::remove_directory(void* p, std::u16string_view name) { return remove(p, name); }
+void WaveCacheFiles::remove_failed(void*, std::u16string_view) {}
+RenderCacheDirectoryPlatform WaveCacheFiles::directory_platform(std::u16string fallback) {
+    default_directory_ = std::move(fallback);
+    return {this, children, sound_file, default_directory, directory_preference, remove_directory, remove_failed};
+}
+
 } // namespace elastik_state

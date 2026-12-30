@@ -11,6 +11,7 @@ struct DiskRenderCacheIntegration : RenderCacheIntegration {
     WaveCacheFiles files;
     RenderCache disk;
     bool written = false;
+    bool owns_directory = true;
     static std::filesystem::path temporary_directory() {
         static std::atomic<unsigned> sequence{0};
         const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
@@ -23,7 +24,9 @@ struct DiskRenderCacheIntegration : RenderCacheIntegration {
         throw std::runtime_error("Cannot create isolated Elastik test directory");
     }
     DiskRenderCacheIntegration() : directory(temporary_directory()), disk(directory.u16string(), *this, files.platform(), 1024) {}
-    ~DiskRenderCacheIntegration() { std::error_code error; std::filesystem::remove_all(directory, error); }
+    explicit DiskRenderCacheIntegration(std::filesystem::path existing)
+        : directory(std::move(existing)), disk(directory.u16string(), *this, files.platform(), 1024), owns_directory(false) {}
+    ~DiskRenderCacheIntegration() { if (owns_directory) { std::error_code error; std::filesystem::remove_all(directory, error); } }
     RenderCache& controller() { return disk; }
     void publish(std::u16string output, const OpenedSample& sample) {
         path = std::move(output);

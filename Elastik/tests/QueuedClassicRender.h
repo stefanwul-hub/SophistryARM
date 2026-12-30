@@ -42,6 +42,10 @@ struct ClassicQueueIntegration {
     int executions = 0, publications = 0, notifications = 0, observations = 0, changes = 0;
     bool complete_ok = false;
     ClassicQueueIntegration() : controller(job_services(), queued, active), mapping(mapping_services()) {}
+#ifdef ELASTIK_RESTART_CACHE_INTEGRATION
+    explicit ClassicQueueIntegration(const std::filesystem::path& existing)
+        : controller(job_services(), queued, active), mapping(mapping_services()), cache(existing) {}
+#endif
     static ClassicQueueIntegration& self(void* p) { return *static_cast<ClassicQueueIntegration*>(p); }
     static OpenedSample request(void* p, MappingSampleBinding& mapping, std::u16string_view key) {
         return self(p).controller.request(mapping, key);
@@ -103,6 +107,9 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
     input.prepared.source.sample = std::make_shared<ElastikOriginalFileOpenState>();
     input.prepared.source.sample->file = &file;
     input.prepared.render_cache_key = u"/integration-classic";
+#ifdef ELASTIK_RESTART_CACHE_INTEGRATION
+    input.prepared.render_cache_key = u"/integration-classic.WAV";
+#endif
     input.stop_degree = 360.0f;
     const auto invalid = [] { return ProgramSampleRenderResult{SampleRenderStatus::InvalidInput, {}}; };
     if (!pipeline.mapping.update(input) || !pipeline.mapping.rendering() || pipeline.mapping.active_sample() ||
@@ -129,6 +136,22 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
 #endif
 #ifdef ELASTIK_DISK_CACHE_INTEGRATION
     pipeline.result.sample = pipeline.mapping.active_sample();
+#endif
+#ifdef ELASTIK_RESTART_CACHE_INTEGRATION
+    if (pipeline.result.sample) {
+        // A fresh cache, tables, job controller and mapping share only the
+        // directory already written. No metadata or sample handle is copied.
+        ClassicQueueIntegration restarted(pipeline.cache.directory);
+        RenderCacheDirectory index(restarted.cache.disk, restarted.cache.files.directory_platform());
+        if (!index.rebuild() || restarted.cache.entries.size() != 1 || !restarted.mapping.update(input) ||
+            restarted.mapping.rendering() || !restarted.mapping.active_sample() || restarted.executions != 0 ||
+            restarted.publications != 0 || restarted.notifications != 0 || !restarted.queued.jobs.empty() ||
+            !restarted.active.jobs.empty() || restarted.changes != 1 ||
+            restarted.mapping.loop_start() != pipeline.mapping.loop_start() ||
+            restarted.mapping.loop_stop() != pipeline.mapping.loop_stop() ||
+            restarted.cache.usage(pipeline.cache.path) != std::optional<int32_t>(1)) return invalid();
+        pipeline.result.sample = restarted.mapping.active_sample();
+    }
 #endif
     return pipeline.result;
 }

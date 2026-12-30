@@ -1,0 +1,207 @@
+{
+  "checkpoint": "ELA038",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "2539332d7676852b50405817f5655706908a71ea",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_recursive_directory_scan_retarget_rescan_manual_clear_and_path_preference_body_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "directory_policy": {
+    "sequences": 58,
+    "transitions": 748,
+    "events": 6006,
+    "compared_bytes": 4482852,
+    "native_validation_checks": 8,
+    "original_functions": [
+      "0x7ab46",
+      "0x7ac0a",
+      "0x7ac5c",
+      "0x7afae",
+      "0x7b112",
+      "0x786fe",
+      "0x1c5c30",
+      "0x79cf2",
+      "0x79dd8"
+    ],
+    "boundaries": [
+      "GN construction/references/dictionaries/lists/locks",
+      "directory snapshots and filesystem predicates/metadata/deletion",
+      "default-directory resolution",
+      "GNSoundFile recognition",
+      "preference storage and diagnostic delivery"
+    ]
+  },
+  "startup_uses_recursive_directory_scan": true,
+  "separate_serialized_index_read_or_write_found_in_observed_original_startup_path": false,
+  "original_initialization_0x7acfa_analyzed_but_worker_creation_and_shutdown_not_ported": true,
+  "original_policy_preserved": [
+    "scan captures size once per metadata object",
+    "rebuild clears metadata but retains usage counters",
+    "rebuild recomputes accounting rather than calling publication",
+    "rebuild and retarget do not prune at quota",
+    "retarget stores renderBufferDir before its directory existence/create check",
+    "explicit retarget ignores the creation return value",
+    "default resolver failure returns no path before changing the current root or storing a preference",
+    "manual clear visits unindexed and non-audio non-directories",
+    "any usage object protects a file, including zero and negative counts",
+    "manual clear has no age threshold",
+    "empty-directory removal results are ignored",
+    "manual clear recomputes accounting from surviving captured metadata without refreshing sizes or removing unseen stale entries"
+  ],
+  "physical_wave_cache_checks": 20,
+  "physical_wave_cache_two_processes": {
+    "verified": true,
+    "writer_process_exits_before_reader_starts": true,
+    "explicitly_supplied_isolated_root": true,
+    "phases": [
+      {
+        "written_files": 2
+      },
+      {
+        "indexed_files": 2,
+        "pcm_matches": true,
+        "accounted_bytes": 344
+      }
+    ],
+    "scope": "native cache rediscovery, not a Logic/Live restart or project recall"
+  },
+  "physical_backend_scope": {
+    "recognition": "metadata-free WAVE files produced by ELA037, .wav/.wave extensions with ASCII case folding",
+    "GN_0x1ac20c_all_file_types_preference_type_matching_and_global_recognition_memo_ported": false,
+    "symbolic_link_children": "omitted by portable filesystem binding",
+    "directory_order": "native OS directory_iterator order",
+    "default_directory": "resolved Documents/ElastikRenderCache supplied explicitly by host; creation failure maps to absence",
+    "preferences": "callbacks and captured values only; original GN preference storage remains host-bound"
+  },
+  "restarted_classic_mapping_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "nonempty_renders": 15,
+    "voice_readbacks": 12,
+    "compared_bytes": 335835,
+    "zero_frame_reference_renders_excluded": 1,
+    "reason_for_empty_exclusion": "Actual original WAVE reader refuses files with fewer than two PCM bytes; independently verified in ELA037.",
+    "fresh_objects": [
+      "cache controller",
+      "metadata and usage tables",
+      "filesystem service",
+      "job controller",
+      "mapping"
+    ],
+    "copied_between_instances": "explicit root path and prepared input, no cache metadata or rendered sample handle",
+    "fresh_controller_render_executions": 0,
+    "fresh_controller_publications": 0,
+    "fresh_controller_notifications": 0,
+    "path": [
+      "classic render",
+      "physical WAVE write",
+      "initial cache/mapping reuse",
+      "fresh directory scan",
+      "fresh mapping cache hit",
+      "physical reopen",
+      "PCM/voice readback after temporary-directory cleanup"
+    ],
+    "GN_table_and_notification_services": "serialized test bindings; real OS process separation is tested independently above"
+  },
+  "existing_ELA036_cache_policy_recompiled_and_replayed": {
+    "platform": "Linux x86-64",
+    "sequences": 89,
+    "transitions": 1023,
+    "compared_bytes": 963892
+  },
+  "worker_and_spectral_DSP_modified": false,
+  "native_GN_dictionary_sort_preferences_clients_async_streaming_concurrency_and_event_loop_ported": false,
+  "host_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "integration_compile_definitions": [
+    "ELASTIK_CLASSIC_QUEUE_INTEGRATION=1",
+    "ELASTIK_RENDER_CACHE_INTEGRATION=1",
+    "ELASTIK_DISK_CACHE_INTEGRATION=1",
+    "ELASTIK_RESTART_CACHE_INTEGRATION=1"
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA038/OriginalRenderCacheDirectory-arm64-macos.o",
+      "bytes": 196136,
+      "sha256": "3760082aa4a152826dfa55826c09960e26c6f1182d1e52bebef5f8e6f1756179",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA038/OriginalRenderCache-arm64-macos.o",
+      "bytes": 234320,
+      "sha256": "4f3a8c923794b84817788f5b16a6e95cbf0db5ee5941fc9fa70793f9a753bc86",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA038/OriginalWaveFile-arm64-macos.o",
+      "bytes": 672920,
+      "sha256": "4743ac90e9a592d45e90eae90ae07337a923623ee9f250896822d1ad66558cec",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 20,
+  "new_functions": [
+    "000786b4",
+    "000786fe",
+    "00079886",
+    "00079992",
+    "0007aa36",
+    "0007aa90",
+    "0007ab46",
+    "0007ac0a",
+    "0007ac5c",
+    "0007acfa",
+    "0007afae",
+    "0007b112",
+    "001ab80e",
+    "001ab942",
+    "001aba36",
+    "001abb6a",
+    "001abcb8",
+    "001ac20c"
+  ],
+  "total_selected_functions": 727,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

@@ -19,6 +19,7 @@ public:
     virtual std::optional<RenderCacheFileInfo> get(std::u16string_view key) const = 0;
     virtual void set(std::u16string_view key, RenderCacheFileInfo) = 0;
     virtual void erase(std::u16string_view key) = 0;
+    virtual void clear() = 0;
     virtual std::vector<RenderCacheFileInfo> values() const = 0;
     virtual void sort_oldest_first(std::vector<RenderCacheFileInfo>&) const = 0;
     virtual std::optional<int32_t> usage(std::u16string_view path) const = 0;
@@ -69,6 +70,7 @@ public:
     int32_t limit_mebibytes() const noexcept { return limit_; }
 
 private:
+    friend class RenderCacheDirectory;
     bool valid() const noexcept;
     static bool valid_text(std::u16string_view) noexcept;
     std::u16string root_;

@@ -2,6 +2,7 @@
 
 #include "OriginalProgramSamples.h"
 #include "OriginalRenderCache.h"
+#include "OriginalRenderCacheDirectory.h"
 #include "OriginalWaveWriter.h"
 #include <filesystem>
 #include <vector>
@@ -28,9 +29,15 @@ RenderedWaveFile open_rendered_wave_file(const std::filesystem::path&);
 class WaveCacheFiles {
 public:
     explicit WaveCacheFiles(void* preference_context = nullptr,
-                           void (*save_limit)(void*, int32_t) = nullptr)
-        : preference_context_(preference_context), save_limit_(save_limit) {}
+                           void (*save_limit)(void*, int32_t) = nullptr,
+                           void (*save_directory)(void*, std::u16string_view) = nullptr)
+        : preference_context_(preference_context), save_limit_(save_limit), save_directory_(save_directory) {}
     RenderCachePlatform platform();
+    // The host supplies its resolved Documents/ElastikRenderCache default.
+    // Recognition here is limited to this adapter's metadata-free WAVE files,
+    // with .wav/.wave extensions. Child enumeration omits symbolic links.
+    RenderCacheDirectoryPlatform directory_platform(std::u16string default_directory = {});
+    const std::optional<std::u16string>& requested_directory() const noexcept { return requested_directory_; }
     std::optional<std::u16string> path_for(const OpenedSample&) const;
     std::optional<int32_t> requested_limit() const noexcept { return requested_limit_; }
 
@@ -45,8 +52,17 @@ private:
     static OpenedSample open(void*, std::u16string_view);
     static double now(void*);
     static void preference(void*, int32_t);
+    static std::vector<std::u16string> children(void*, std::u16string_view);
+    static bool sound_file(void*, std::u16string_view);
+    static std::optional<std::u16string> default_directory(void*);
+    static void directory_preference(void*, std::u16string_view);
+    static bool remove_directory(void*, std::u16string_view);
+    static void remove_failed(void*, std::u16string_view);
     void* preference_context_;
     void (*save_limit_)(void*, int32_t);
+    void (*save_directory_)(void*, std::u16string_view);
+    std::u16string default_directory_;
+    std::optional<std::u16string> requested_directory_;
     std::optional<int32_t> requested_limit_;
     struct OpenedPath { std::weak_ptr<ElastikOriginalFileOpenState> sample; std::u16string path; };
     std::vector<OpenedPath> opened_paths_;

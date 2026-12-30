@@ -27,6 +27,7 @@ struct Runtime : RenderCacheRuntime {
     void erase(std::u16string_view key) override {
         entries.erase(std::remove_if(entries.begin(), entries.end(), [key](const auto& entry) { return entry.first == key; }), entries.end());
     }
+    void clear() override { entries.clear(); }
     auto ordered() const {
         auto result = entries;
         if (order < 2) std::sort(result.begin(), result.end(), [this](const auto& a, const auto& b) {

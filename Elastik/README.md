@@ -1,9 +1,9 @@
-# Elastik 1 — portage ARM64 en cours, ELA037
+# Elastik 1 — portage ARM64 en cours, ELA038
 
 Le portage vise à rouvrir les anciens projets Audio Unit utilisant Elastik 1. L’original est Elastik 1.5.2.3, Intel 32 bits / PowerPC 32 bits, identité `aumu/ELSK/UBER`.
 
-ELA037 ajoute l’écriture WAVE et les fichiers réels du cache. Les **130 séquences du writer** et **44 séquences d’écriture/réouverture** concordent avec l’i386 sur x86‑64, ARM64/QEMU et ASan+UBSan. Le parcours moteur classique → fichier sur disque → cache → mapping → voix conserve les empreintes des **15 rendus non vides et 12 relectures** d’ELA032 sur ces trois configurations. Les fichiers trop courts refusés par le lecteur original sont testés séparément. [Notes et reproduction ELA037](analysis/ELA037-notes.md) · [Preuves](evidence/ELA037)
+ELA038 retrouve les rendus WAVE présents sur disque en reconstruisant l’index comme l’original. Les **58 séquences de scan/changement de dossier/vidage** concordent avec l’i386 sur x86‑64, ARM64/QEMU et ASan+UBSan. Les tests vérifient aussi la reprise entre **deux processus distincts**. Un cache et un mapping neufs retrouvent les **15 rendus classiques non vides et 12 relectures** d’ELA032 sans relancer le rendu. [Notes et reproduction ELA038](analysis/ELA038-notes.md) · [Preuves](evidence/ELA038)
 
-L’index persistant et les services GN complets, les autres processeurs, les voix déjà actives et l’intégration AU/macOS restent à terminer. Les fichiers rouverts utilisent un snapshot encodé en mémoire ; le streaming asynchrone reste à intégrer. **Aucun composant AU installable n’est disponible.** [Document de reprise](ELASTIK_REPRISE.md) · [État du portage](elastik-status.json)
+Le parcours de démarrage original analysé reconstruit l’index depuis les fichiers ; il ne recharge pas d’index sérialisé distinct. Les services GN complets, le streaming asynchrone, les autres processeurs, les voix déjà actives et l’intégration AU/macOS restent à terminer. **Aucun composant AU installable n’est disponible.** [Document de reprise](ELASTIK_REPRISE.md) · [État du portage](elastik-status.json)
 
-Le [checkpoint complet ELA037](Elastik-ELA037-complet-checkpoint.zip) réunit sources, preuves et analyse. L’installateur original reste privé. [Périmètre de publication](PUBLICATION_AUTHORIZATION.json)
+Le [checkpoint complet ELA038](Elastik-ELA038-complet-checkpoint.zip) réunit sources, preuves et analyse. L’installateur original reste privé. [Périmètre de publication](PUBLICATION_AUTHORIZATION.json)

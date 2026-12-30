@@ -21,6 +21,7 @@ struct RenderCacheIntegration : RenderCacheRuntime {
     }
     void set(std::u16string_view key, RenderCacheFileInfo info) override { entries[std::u16string(key)] = std::move(info); }
     void erase(std::u16string_view key) override { const auto found = entries.find(key); if (found != entries.end()) entries.erase(found); }
+    void clear() override { entries.clear(); }
     std::vector<RenderCacheFileInfo> values() const override {
         std::vector<RenderCacheFileInfo> result; for (const auto& entry : entries) result.push_back(entry.second); return result;
     }

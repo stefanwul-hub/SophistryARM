@@ -1,0 +1,105 @@
+{
+  "checkpoint": "ELA038",
+  "platform": "host",
+  "original_i386_executed_in_this_run": false,
+  "actual_filesystem_write_reopen_recursive_scan_manual_clear_and_directory_switch_executed": true,
+  "native_backend": "metadata-free WAVE, .wav/.wave extensions, symbolic-link children omitted",
+  "separate_process_write_and_reopen_verified": true,
+  "separate_process_phases": [
+    {
+      "written_files": 2
+    },
+    {
+      "indexed_files": 2,
+      "pcm_matches": true,
+      "accounted_bytes": 344
+    }
+  ],
+  "original_GN_sound_file_recognition_preferences_event_loop_and_concurrency_ported": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "checks": [
+    {
+      "case": "write two physical render files",
+      "passed": true
+    },
+    {
+      "case": "write non-audio-extension WAVE",
+      "passed": true
+    },
+    {
+      "case": "write original zero-frame WAVE",
+      "passed": true
+    },
+    {
+      "case": "create isolated test symbolic link",
+      "passed": true
+    },
+    {
+      "case": "scan only two supported nonempty WAVE files",
+      "passed": true
+    },
+    {
+      "case": "no automatic quota eviction during scan",
+      "passed": true
+    },
+    {
+      "case": "reopened PCM from scanned Unicode path",
+      "passed": true
+    },
+    {
+      "case": "zero-frame parser refusal omitted from index",
+      "passed": true
+    },
+    {
+      "case": "non-audio and symlink omitted from index",
+      "passed": true
+    },
+    {
+      "case": "fresh controller rediscovers both files",
+      "passed": true
+    },
+    {
+      "case": "fresh controller reopens identical PCM",
+      "passed": true
+    },
+    {
+      "case": "retain then manual clear protects used file",
+      "passed": true
+    },
+    {
+      "case": "manual clear removes fresh unused render and empty directory",
+      "passed": true
+    },
+    {
+      "case": "manual clear removes unindexed non-audio and rejected files",
+      "passed": true
+    },
+    {
+      "case": "unlinked sample snapshot remains readable",
+      "passed": true
+    },
+    {
+      "case": "release permits removal and corrects accounted total",
+      "passed": true
+    },
+    {
+      "case": "manual clear keeps cache root",
+      "passed": true
+    },
+    {
+      "case": "retarget creates directory and stores preference",
+      "passed": true
+    },
+    {
+      "case": "default directory comes from explicit host binding",
+      "passed": true
+    },
+    {
+      "case": "default creation failure preserves root and preference",
+      "passed": true
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}
