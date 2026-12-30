@@ -1,6 +1,10 @@
 #pragma once
 
 #include "../src/OriginalRenderJobController.h"
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+#include "../src/OriginalNotifications.h"
+#include <thread>
+#endif
 #ifdef ELASTIK_DISK_CACHE_INTEGRATION
 #include "DiskRenderCacheIntegration.h"
 #elif defined(ELASTIK_RENDER_CACHE_INTEGRATION)
@@ -41,6 +45,27 @@ struct ClassicQueueIntegration {
 #endif
     int executions = 0, publications = 0, notifications = 0, observations = 0, changes = 0;
     bool complete_ok = false;
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+    std::shared_ptr<NotificationCenter> notification_center = std::make_shared<NotificationCenter>(notification_services());
+    DistributedNotifications notification_hub{distributed_services()};
+    std::thread::id owner_thread = std::this_thread::get_id();
+    int notification_deliveries = 0, notification_wakes = 0, notification_warnings = 0;
+    bool notification_error = false;
+    static bool notification_valid(void* p, NotificationIdentity id) { return id == reinterpret_cast<NotificationIdentity>(&self(p).mapping); }
+    static void notification_deliver(void* p, NotificationIdentity id, const Notification& n) {
+        auto& pipeline = self(p); ++pipeline.notification_deliveries;
+        if (id != reinterpret_cast<NotificationIdentity>(&pipeline.mapping) || std::this_thread::get_id() != pipeline.owner_thread) {
+            pipeline.notification_error = true; return;
+        }
+        pipeline.mapping.notification(n.name);
+    }
+    static void notification_warning(void* p, NotificationDiagnostic) { ++self(p).notification_warnings; }
+    static std::vector<std::shared_ptr<NotificationCenter>> notification_centers(void* p) { return {self(p).notification_center}; }
+    static bool notification_main(void* p) { return std::this_thread::get_id() == self(p).owner_thread; }
+    static void notification_wake(void* p) { ++self(p).notification_wakes; }
+    NotificationServices notification_services() { return {this,notification_valid,notification_deliver,notification_warning}; }
+    DistributedNotificationServices distributed_services() { return {this,notification_centers,notification_main,notification_wake,notification_warning}; }
+#endif
     ClassicQueueIntegration() : controller(job_services(), queued, active), mapping(mapping_services()) {}
 #ifdef ELASTIK_RESTART_CACHE_INTEGRATION
     explicit ClassicQueueIntegration(const std::filesystem::path& existing)
@@ -58,7 +83,16 @@ struct ClassicQueueIntegration {
         (void)key; return self(p).cache;
 #endif
     }
-    static void observe(void* p, MappingSampleBinding&, bool) { ++self(p).observations; }
+    static void observe(void* p, MappingSampleBinding& mapping, bool enabled) {
+        ++self(p).observations;
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+        const auto id = reinterpret_cast<NotificationIdentity>(&mapping);
+        if (enabled) self(p).notification_center->observe(id,u"renderingReady",id);
+        else self(p).notification_center->remove(id,u"renderingReady",id);
+#else
+        (void)mapping; (void)enabled;
+#endif
+    }
     static void replace(void* p, MappingSampleBinding&, const OpenedSample& old_sample, const OpenedSample& new_sample) {
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         self(p).cache.replace(old_sample, new_sample);
@@ -66,7 +100,14 @@ struct ClassicQueueIntegration {
         (void)p; (void)old_sample; (void)new_sample;
 #endif
     }
-    static void changed(void* p, MappingSampleBinding&) { ++self(p).changes; }
+    static void changed(void* p, MappingSampleBinding& mapping) {
+        ++self(p).changes;
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+        self(p).notification_center->post(u"KeyMappingHasUpdatedSoundFile",{reinterpret_cast<NotificationIdentity>(&mapping),{}});
+#else
+        (void)mapping;
+#endif
+    }
     static std::u16string canonical(void* p, std::u16string_view key) {
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         return self(p).cache.controller().canonical_key(key);
@@ -83,8 +124,16 @@ struct ClassicQueueIntegration {
     }
     static void execute(void* p, const RenderJobPtr& job) {
         auto& pipeline = self(p); ++pipeline.executions;
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+        std::thread worker([&pipeline,job] {
+            pipeline.result = render_classic_program_sample(*job->preparation().source.sample->file, job->preparation().plan);
+            pipeline.complete_ok = pipeline.controller.complete(job, pipeline.result.sample);
+        });
+        worker.join(); // Test barrier; mapping notifications still await owner drain.
+#else
         pipeline.result = render_classic_program_sample(*job->preparation().source.sample->file, job->preparation().plan);
         pipeline.complete_ok = pipeline.controller.complete(job, pipeline.result.sample);
+#endif
     }
     static void publish(void* p, const RenderJob& job, const OpenedSample& result) {
         auto& pipeline = self(p); ++pipeline.publications;
@@ -95,7 +144,12 @@ struct ClassicQueueIntegration {
 #endif
     }
     static void post_ready(void* p, MappingSampleBinding& mapping) {
-        ++self(p).notifications; mapping.notification(u"renderingReady");
+        ++self(p).notifications;
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+        self(p).notification_hub.post(u"renderingReady",{reinterpret_cast<NotificationIdentity>(&mapping),{}});
+#else
+        mapping.notification(u"renderingReady");
+#endif
     }
     RenderJobServices job_services() { return {this, lookup, canonical, output_path, execute, publish, post_ready}; }
     MappingSampleServices mapping_services() { return {this, request, detach, lookup, observe, replace, changed}; }
@@ -121,7 +175,15 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
         return pipeline.mapping.active_sample() == pipeline.result.sample;
 #endif
     };
-    if (!pipeline.controller.start_pending() || !pipeline.complete_ok || pipeline.mapping.rendering() ||
+    const bool started = pipeline.controller.start_pending();
+#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+    if (!started || !pipeline.mapping.rendering() || pipeline.mapping.active_sample() ||
+        pipeline.notification_center->queued_notifications().size() != 1 || pipeline.notification_deliveries != 0 ||
+        !pipeline.notification_center->fire_queued() || pipeline.notification_center->has_queued() ||
+        pipeline.notification_deliveries != 1 || pipeline.notification_wakes != 1 || pipeline.notification_warnings ||
+        pipeline.notification_error || !pipeline.notification_center->observer_records().empty()) return invalid();
+#endif
+    if (!started || !pipeline.complete_ok || pipeline.mapping.rendering() ||
         !selected() || !pipeline.queued.jobs.empty() || !pipeline.active.jobs.empty() ||
         pipeline.executions != 1 || pipeline.publications != 1 || pipeline.notifications != 1 || pipeline.observations != 2 ||
         pipeline.changes != int(bool(pipeline.result.sample))) return invalid();

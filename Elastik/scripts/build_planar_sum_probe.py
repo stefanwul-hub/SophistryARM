@@ -22,8 +22,10 @@ def build(output, compiler=None, kind='planar-sum'):
     flags += ['-fno-vectorize', '-fno-slp-vectorize'] if 'clang' in version.lower() else ['-fno-tree-vectorize']
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    source_kind = 'classic-render' if kind in ('queued-classic-render', 'cached-classic-render', 'disk-classic-render', 'restarted-classic-render') else kind
-    sources = {'wave-cache-restart': ('src/OriginalRenderCacheDirectory.cpp', 'src/OriginalWaveFile.cpp', 'src/OriginalWaveWriter.cpp', 'src/OriginalWave.cpp', 'src/OriginalBufferedPcm.cpp', 'src/OriginalSampleFormat.cpp', 'src/OriginalSampleFile.cpp', 'src/OriginalSampleCache.cpp', 'src/OriginalRenderCache.cpp', 'tests/WaveCacheRestartProbe.cpp'),
+    source_kind = 'classic-render' if kind in ('queued-classic-render', 'cached-classic-render', 'disk-classic-render', 'restarted-classic-render', 'notified-classic-render') else kind
+    sources = {'notification-threads': ('src/OriginalNotifications.cpp', 'tests/NotificationThreadProbe.cpp'),
+               'notifications': ('src/OriginalNotifications.cpp', 'tests/NotificationProbe.cpp'),
+               'wave-cache-restart': ('src/OriginalRenderCacheDirectory.cpp', 'src/OriginalWaveFile.cpp', 'src/OriginalWaveWriter.cpp', 'src/OriginalWave.cpp', 'src/OriginalBufferedPcm.cpp', 'src/OriginalSampleFormat.cpp', 'src/OriginalSampleFile.cpp', 'src/OriginalSampleCache.cpp', 'src/OriginalRenderCache.cpp', 'tests/WaveCacheRestartProbe.cpp'),
                'cache-directory': ('src/OriginalRenderCacheDirectory.cpp', 'src/OriginalRenderCache.cpp', 'src/OriginalSampleFile.cpp', 'src/OriginalSampleCache.cpp', 'src/OriginalSampleFormat.cpp', 'tests/RenderCacheDirectoryProbe.cpp'),
                'wave-file': ('src/OriginalWaveFile.cpp', 'src/OriginalWaveWriter.cpp', 'src/OriginalWave.cpp', 'src/OriginalBufferedPcm.cpp', 'src/OriginalSampleFormat.cpp', 'src/OriginalSampleFile.cpp', 'src/OriginalSampleCache.cpp', 'src/OriginalRenderCache.cpp', 'tests/WaveFileProbe.cpp'),
                'wave-writer': ('src/OriginalWaveWriter.cpp', 'src/OriginalSampleFormat.cpp', 'tests/WaveWriterProbe.cpp'),
@@ -69,18 +71,23 @@ def build(output, compiler=None, kind='planar-sum'):
                'keyed-state': ('src/OriginalStateArchive.cpp', 'src/OriginalKeyedState.cpp', 'tests/KeyedStateProbe.cpp'),
                'state-archive': ('src/OriginalStateArchive.cpp', 'tests/StateArchiveProbe.cpp'),
                'archive-open': ('src/OriginalArchiveOpen.cpp', 'src/OriginalArchiveLookup.cpp', 'src/OriginalByteFile.cpp', 'src/OriginalFileArchive.cpp', 'tests/ArchiveOpenProbe.cpp')}[source_kind]
-    if kind in ('queued-classic-render', 'cached-classic-render', 'disk-classic-render', 'restarted-classic-render'):
+    if kind in ('queued-classic-render', 'cached-classic-render', 'disk-classic-render', 'restarted-classic-render', 'notified-classic-render'):
         flags.append('-DELASTIK_CLASSIC_QUEUE_INTEGRATION=1')
         sources += ('src/OriginalRenderJobController.cpp', 'src/OriginalMappingSampleBinding.cpp')
-    if kind in ('cached-classic-render', 'disk-classic-render', 'restarted-classic-render'):
+    if kind in ('cached-classic-render', 'disk-classic-render', 'restarted-classic-render', 'notified-classic-render'):
         flags.append('-DELASTIK_RENDER_CACHE_INTEGRATION=1')
         sources += ('src/OriginalRenderCache.cpp',)
-    if kind in ('disk-classic-render', 'restarted-classic-render'):
+    if kind in ('disk-classic-render', 'restarted-classic-render', 'notified-classic-render'):
         flags.append('-DELASTIK_DISK_CACHE_INTEGRATION=1')
         sources += ('src/OriginalWaveWriter.cpp', 'src/OriginalWaveFile.cpp', 'src/OriginalWave.cpp', 'src/OriginalBufferedPcm.cpp')
-    if kind == 'restarted-classic-render':
+    if kind in ('restarted-classic-render', 'notified-classic-render'):
         flags.append('-DELASTIK_RESTART_CACHE_INTEGRATION=1')
         sources += ('src/OriginalRenderCacheDirectory.cpp',)
+    if kind == 'notified-classic-render':
+        flags.append('-DELASTIK_NOTIFICATION_INTEGRATION=1')
+        sources += ('src/OriginalNotifications.cpp',)
+    if kind in ('notifications', 'notification-threads', 'notified-classic-render'):
+        flags.append('-pthread')
     command = [compiler] + flags + [str(root / name) for name in sources] + ['-o', str(output)]
     subprocess.run(command, check=True)
     print(json.dumps({'output': str(output), 'probe': kind, 'compiler': version.splitlines()[0],
@@ -91,6 +98,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--compiler')
-    p.add_argument('--kind', choices=['wave-cache-restart', 'restarted-classic-render', 'cache-directory', 'wave-file', 'disk-classic-render', 'wave-writer', 'cached-classic-render', 'render-cache', 'queued-classic-render', 'render-jobs', 'mapping-sample', 'render-cache-key', 'elastic-stream', 'elastic-spectral', 'elastic-frames', 'elastic-fft', 'elastic-resampler', 'planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'classic-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
+    p.add_argument('--kind', choices=['notification-threads', 'notified-classic-render', 'notifications', 'wave-cache-restart', 'restarted-classic-render', 'cache-directory', 'wave-file', 'disk-classic-render', 'wave-writer', 'cached-classic-render', 'render-cache', 'queued-classic-render', 'render-jobs', 'mapping-sample', 'render-cache-key', 'elastic-stream', 'elastic-spectral', 'elastic-frames', 'elastic-fft', 'elastic-resampler', 'planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'classic-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
     a = p.parse_args()
     build(a.output, a.compiler, a.kind)

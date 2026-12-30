@@ -1,0 +1,73 @@
+{
+  "checkpoint": "ELA039",
+  "platform": "sanitized",
+  "original_i386_executed_in_this_run": false,
+  "actual_native_worker_and_owner_threads_executed": true,
+  "Carbon_main_loop_and_GN_thread_registry_ported": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "checks": [
+    {
+      "case": "native identities exceed 32 bits",
+      "passed": true
+    },
+    {
+      "case": "register owner-thread observers",
+      "passed": true
+    },
+    {
+      "case": "worker cannot directly deliver queued notifications",
+      "passed": true
+    },
+    {
+      "case": "queued sender and payload ownership retained",
+      "passed": true
+    },
+    {
+      "case": "owner drain delivers in FIFO order",
+      "passed": true
+    },
+    {
+      "case": "callback can unsubscribe and enqueue changed notification",
+      "passed": true
+    },
+    {
+      "case": "drained ownership released",
+      "passed": true
+    },
+    {
+      "case": "prepare concurrent producer and owner drain",
+      "passed": true
+    },
+    {
+      "case": "concurrent posting preserves FIFO and loses no deliveries",
+      "passed": true
+    },
+    {
+      "case": "all callbacks execute on the owner thread",
+      "passed": true
+    },
+    {
+      "case": "one worker wake per distributed post",
+      "passed": true
+    },
+    {
+      "case": "concurrent drain releases every payload",
+      "passed": true
+    },
+    {
+      "case": "coalescing releases replaced payload ownership",
+      "passed": true
+    },
+    {
+      "case": "unobserved queued payload is still released",
+      "passed": true
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "ready_deliveries": 2304,
+  "changed_deliveries": 2,
+  "worker_wakes": 2304,
+  "payload_releases": 2304
+}
