@@ -41,6 +41,7 @@ public:
     bool set_rendering(bool enabled);
     bool notification(std::u16string_view name);
     const OpenedSample& active_sample() const noexcept { return active_; }
+    const ProgramSamplePreparation& preparation() const noexcept { return input_.prepared; }
     bool rendering() const noexcept { return rendering_; }
     int loop_start() const noexcept { return first_; }
     int loop_stop() const noexcept { return last_; }

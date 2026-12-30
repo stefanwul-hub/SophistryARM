@@ -1,0 +1,91 @@
+{
+  "checkpoint": "ELA032",
+  "platform": "linux-x86_64-asan-ubsan-through-render-jobs",
+  "original_i386_executed_in_this_run": false,
+  "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+  "sequences": 16,
+  "compared_bytes": 335868,
+  "native_validation_checks": 12,
+  "cases": [
+    {
+      "case": 0,
+      "sha256": "808fb03a243f2f2b8ca6031fe3ebebefb5acbdc0d509be88f695a0906b45359e",
+      "compared_bytes": 2544
+    },
+    {
+      "case": 1,
+      "sha256": "49ac49b5f37390f4d8ead654e247b356782ff561452cf14c80f30440300dad63",
+      "compared_bytes": 10504
+    },
+    {
+      "case": 2,
+      "sha256": "d994e0b01c0a7355b2afb4520ad63763e67015aee83c6328170ee5426c0490c8",
+      "compared_bytes": 6953
+    },
+    {
+      "case": 3,
+      "sha256": "fa2f590aa276c8a8d8e8d5150481fe05c648dd3b0626ecd807ea0a24a7eeaf0e",
+      "compared_bytes": 45976
+    },
+    {
+      "case": 4,
+      "sha256": "7975fb6116efb2d85090d77155a98820806f6c270f54aa49c50b78e54430777c",
+      "compared_bytes": 68040
+    },
+    {
+      "case": 5,
+      "sha256": "9b519e43f332a333202ac8996ea93a743e5b1aa5e23f12fbd5331f06fd274684",
+      "compared_bytes": 27496
+    },
+    {
+      "case": 6,
+      "sha256": "4cd794899c7b42c40f3be09edcfcbc3193bf83d2021508ab79f3bf8055c3105f",
+      "compared_bytes": 2544
+    },
+    {
+      "case": 7,
+      "sha256": "61702689b077dbd01fe3d37666aef0ec2eb12aa7497d44547b1ae8b03552a9fc",
+      "compared_bytes": 10504
+    },
+    {
+      "case": 8,
+      "sha256": "3acedb50cd2b7449cf3f4c819d5136c5619b3784ee87075febff3a8a7bd09cd9",
+      "compared_bytes": 6953
+    },
+    {
+      "case": 9,
+      "sha256": "196da6cd1412dc6c75a624c69523916c4d78b2c1d944b797564b78ae2e59564d",
+      "compared_bytes": 45992
+    },
+    {
+      "case": 10,
+      "sha256": "4c62d95d287c95d9d13d48b70603d6de3e2c61c64b7395c6c381dd4d01383e81",
+      "compared_bytes": 67912
+    },
+    {
+      "case": 11,
+      "sha256": "b4187b02c77260d58b551f966336c581228ad9e1c4ccb6364ec2875eb8e288aa",
+      "compared_bytes": 27496
+    },
+    {
+      "case": 12,
+      "sha256": "e3fff81c86de31ceac2443b82c872124105467c085cba22470a44aa47f54b94c",
+      "compared_bytes": 33
+    },
+    {
+      "case": 13,
+      "sha256": "a4fc75b3c3f45dfca24bf93cc604952c113b077f1578992e393be448cd4bf6be",
+      "compared_bytes": 41
+    },
+    {
+      "case": 14,
+      "sha256": "869c41b10182a397fd388f5a8b7776bf56433a2c195fd809bd4fd79a2d120866",
+      "compared_bytes": 2376
+    },
+    {
+      "case": 15,
+      "sha256": "aae4c7dcc30fda9fb374f4f7527ce51fccbbff7a962589f01dc5e1264c638fe2",
+      "compared_bytes": 10504
+    }
+  ]
+}

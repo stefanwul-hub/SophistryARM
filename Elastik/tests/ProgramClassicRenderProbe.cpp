@@ -1,5 +1,8 @@
 #include "../src/OriginalClassicSampleProcessor.h"
 #include "../src/OriginalProgramVoice.h"
+#ifdef ELASTIK_CLASSIC_QUEUE_INTEGRATION
+#include "QueuedClassicRender.h"
+#endif
 
 #include <array>
 #include <cstdio>
@@ -114,7 +117,11 @@ bool run(const int* header) {
     file.sample_rate = 44100;
     file.reader = &reader;
     file.lock = file.unlock = lock;
+#ifdef ELASTIK_CLASSIC_QUEUE_INTEGRATION
+    const auto result = elastik_test::queued_classic_render(file, plan);
+#else
     const auto result = render_classic_program_sample(file, plan);
+#endif
     const int actual = result.sample ? elastik_original_file_frame_count(result.sample->file) : 0;
     if (!write(result.status) || !write(result.expected_frames) || !write(actual) || !write(result.tail_gain) ||
         !write(static_cast<uint32_t>(fixture.trace.size()))) return false;

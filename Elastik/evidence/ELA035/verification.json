@@ -1,0 +1,113 @@
+{
+  "checkpoint": "ELA035",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "1f427480da81993d3eecf713bf9d9d60909b982c",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_controller_executed_in_this_checkpoint": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_controller_reports_except_platform": true,
+  "sequences": 78,
+  "transitions": 1077,
+  "events": 2854,
+  "compared_bytes": 944224,
+  "native_validation_checks": 9,
+  "native_scope": "serialized request/attach/detach/dispatch/completion and observer policy, connected to mapping file selection",
+  "boundaries": [
+    "GN allocation, references, UTF16 strings and list/dictionary storage",
+    "prepared opaque keys and source file metadata",
+    "job factory captures first mapping preparation, verified separately by ELA025/ELA032",
+    "cache lookup, canonicalization, output path and result publication",
+    "worker execution callback",
+    "serialized notification delivery and file-cache client operations"
+  ],
+  "GN_dictionary_storage_equality_and_iteration_are_host_bound": true,
+  "dictionary_iteration_orders_supplied_by_fixture": [
+    "ascending key",
+    "descending key",
+    "insertion order"
+  ],
+  "completed_or_foreign_or_unstarted_job_rejected_before_publication": true,
+  "queued_classic_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "matching_reports_except_platform": true,
+    "renders": 16,
+    "voice_readbacks": 12,
+    "compared_bytes": 335868,
+    "path": [
+      "prepared plan and source",
+      "mapping cache miss",
+      "queued job",
+      "active job",
+      "classic renderer selectors 2/3",
+      "result publication",
+      "renderingReady",
+      "mapping file and loop bounds",
+      "cache hit without second render",
+      "PCM and voice readback"
+    ],
+    "execution_and_notification_delivery": "synchronous serialized test services",
+    "original_cache_filesystem_not_executed": true
+  },
+  "worker_and_spectral_DSP_modified": false,
+  "native_pending_active_job_controller_policy_ported": true,
+  "native_GN_dictionary_runtime_cache_filesystem_eviction_concurrency_and_event_loop_ported": false,
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "integration_compile_definition": "ELASTIK_CLASSIC_QUEUE_INTEGRATION=1",
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA035/OriginalRenderJobController-arm64-macos.o",
+      "bytes": 320240,
+      "sha256": "a0e919f3d53d1eb7a3fc436b8472d16b2a026517ebc2a8ae308235e0be3da868",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 8,
+  "new_functions": [],
+  "analysis_reused_from_checkpoint": "ELA033",
+  "total_selected_functions": 686,
+  "macos_executed": false,
+  "audio_unit_built": false
+}
