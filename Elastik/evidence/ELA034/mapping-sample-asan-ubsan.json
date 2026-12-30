@@ -1,0 +1,7104 @@
+{
+  "checkpoint": "ELA034",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "sequences": 114,
+  "transitions": 705,
+  "events": 1395,
+  "compared_bytes": 274884,
+  "original_mapping_update_waiting_and_ready_handler_and_file_replacement_executed": true,
+  "original_functions": [
+    "0x14bcd4",
+    "0x14bb38",
+    "0x14bc5c",
+    "0x14b252",
+    "0x14ad4e"
+  ],
+  "boundaries": [
+    "GN allocation, references and string storage",
+    "prepared opaque keys, separately verified by ELA033",
+    "source-file lookup and opened-file metadata",
+    "serialized render request, detach and lookup",
+    "notification center, sample handles and file-cache client operations"
+  ],
+  "abi_shim_contains_DSP_or_selection_logic": false,
+  "native_validation_checks": 12,
+  "pending_active_job_controller_executed": false,
+  "audio_unit_built": false,
+  "cases": [
+    {
+      "name": "ignored notifications",
+      "commands": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 2,
+      "events": 0,
+      "compared_bytes": 84,
+      "sha256": "e6fa1d1c17d4d50d7d6c0d5ec6dc20cba3e90a270bc6dd38844c7a7b455a8faa",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "clear preserves indices",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 3,
+      "events": 6,
+      "compared_bytes": 352,
+      "sha256": "44170af73d76633f2335868436f3ec331eb8685ab36cf21def9bd826b6194c69",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "miss complete ready duplicate",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 5,
+      "events": 9,
+      "compared_bytes": 696,
+      "sha256": "2948d1dec23fb516a6d90107653a6c66099efbbe5236bc841a52af4e98d67234",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "unrelated ready before completion",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 5,
+      "events": 7,
+      "compared_bytes": 664,
+      "sha256": "3af92926260c16b0d3e15c9b74a5a7ffda96307695f52a3c9ed2c31443ba5fab",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "retarget pending",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          270,
+          90
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 7,
+      "events": 18,
+      "compared_bytes": 1648,
+      "sha256": "9c547f8de4aa366b3ccb85a4869787c30f8317921e45484e54564f0b3084ac68",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct while pending with old ready key",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          45,
+          315
+        ]
+      ],
+      "transitions": 3,
+      "events": 12,
+      "compared_bytes": 464,
+      "sha256": "91a108cd53fd9a1e977f1f24d0205be83c2725699d21e525e8b609e42f805086",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct detaches pending",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 4,
+      "events": 10,
+      "compared_bytes": 700,
+      "sha256": "cc6b3fa5edc9d954afd8e920380afe474a2ff9ba2d54a247cf3bc544e2def4a1",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "hit while waiting",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          90,
+          90
+        ]
+      ],
+      "transitions": 3,
+      "events": 13,
+      "compared_bytes": 480,
+      "sha256": "119a77a2e6a0890ed991c45901e8aefddbf4a278a701a7fb3ac298cf11edaf2d",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "hit detaches other pending",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 3,
+      "events": 13,
+      "compared_bytes": 480,
+      "sha256": "e3937cb00444fcb990f9e8a3faca50723c359d26e746f5877d07646a3b5cf33d",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "render without a key",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 3,
+      "events": 9,
+      "compared_bytes": 480,
+      "sha256": "798ccf2a028437524dbb7674ab40508eb3093af4757ecf0bfeb24d508e78cb8f",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "empty key is present",
+      "commands": [
+        [
+          0,
+          1,
+          3,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 3,
+      "events": 9,
+      "compared_bytes": 416,
+      "sha256": "e809a3b5c55671ce2707b6222bea0c3ff9f9dfff0a0fa8f21159b1e47458117a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "waiting direct without cached key",
+      "commands": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 4,
+      "events": 5,
+      "compared_bytes": 396,
+      "sha256": "3a7603d32950eff22b4968fdb604d84b2d0624055ea7483f665221604409c7f3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "waiting setters select a ready file",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 5,
+      "events": 12,
+      "compared_bytes": 680,
+      "sha256": "9bc352c6977fdf0d28dd8f936d915676b8267465acf674cea7a59e1a73ba3495",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "cached key survives direct selection",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 5,
+      "events": 15,
+      "compared_bytes": 760,
+      "sha256": "c8aa85c2be1fc05fb3cf7af34f8d253fba242029a7e80ded8b464bf1ac83b221",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "cached key changes on render update",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 4,
+      "events": 8,
+      "compared_bytes": 332,
+      "sha256": "78c8f0b2a7dc01263aa3ff92b3197cedda08d17d508986b35bc9b36883ae4047",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "evicted ready file",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 5,
+      "events": 11,
+      "compared_bytes": 616,
+      "sha256": "7d7786a613869aaa5ce1d076272427d21dedf783617b87a5c4271673357b67b4",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "completion without a file",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 4,
+      "events": 12,
+      "compared_bytes": 604,
+      "sha256": "1f6c2ee44dd05c903dcd8891b22af46bcfa3fd67edcca2d30de1b39f24b38a7f",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "zero and one frame renders",
+      "commands": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          359,
+          359
+        ]
+      ],
+      "transitions": 5,
+      "events": 13,
+      "compared_bytes": 824,
+      "sha256": "af1a385033da58e9c81fdbad9fdfa4104b94c03aafc518a2fc51d2b8792f1dcc",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 1 angles 0 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "625f9be0a0b3fa9f1e794be4098e695185844a5b44a5e19887b958c8fc093a9e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 0 0",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "4b4603857f23bd59fed3dee9fe6d90ba2c1339f1df64df4fa3f7163e74a36599",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 360 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          360,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "625f9be0a0b3fa9f1e794be4098e695185844a5b44a5e19887b958c8fc093a9e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 360 360",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "4b4603857f23bd59fed3dee9fe6d90ba2c1339f1df64df4fa3f7163e74a36599",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 0 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "625f9be0a0b3fa9f1e794be4098e695185844a5b44a5e19887b958c8fc093a9e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 0 360",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "4b4603857f23bd59fed3dee9fe6d90ba2c1339f1df64df4fa3f7163e74a36599",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 360 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          360,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "625f9be0a0b3fa9f1e794be4098e695185844a5b44a5e19887b958c8fc093a9e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 360 0",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "4b4603857f23bd59fed3dee9fe6d90ba2c1339f1df64df4fa3f7163e74a36599",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 90 270",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          90,
+          270
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "64c7cb8b963d4242f145bfe4baf293b70b1376e3c40c05cf681267508f5b3c91",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 90 270",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          90,
+          270
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "adcd32aab9bcab09441fd22ec4f785c3e3cb86c6e14a19b5d8fef8acad49420d",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 270 90",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          270,
+          90
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "5229e9f69bf4b05f6cc412df94bb67e00568230776bfea86097a0f3c574c1101",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 270 90",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          270,
+          90
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "19f1d76ec21e23ce33de8201acd394a09eb8913133a31897ccd4b0eced640f5e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 180 180",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          180,
+          180
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "ac217964375e5ed2d44f775fa8e83885788314d404d9e262310174f25a6c5e3f",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 180 180",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          180,
+          180
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "7a5ded3079b6e8a41857a4db0bf4eb586bb03714dc7884aba9693834acca3604",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 0.0001 359.99997",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "625f9be0a0b3fa9f1e794be4098e695185844a5b44a5e19887b958c8fc093a9e",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 0.0001 359.99997",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "4b4603857f23bd59fed3dee9fe6d90ba2c1339f1df64df4fa3f7163e74a36599",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 359.99997 0.0001",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "1dff7fec62ec309a978d70d8050c559a1740e004570a1c9fff981921b64d4210",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 359.99997 0.0001",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "e9757c9fa34de077a389b8eabba1971841096cfa7da2626d9fdbe777710b33bc",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 1 angles 12.345 231.123",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "22159c71912457a9301e70b19ce43af72cb0f923b1b3cf663aefd1ee52f478c5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 1 angles 12.345 231.123",
+      "commands": [
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "bf19bc81ec9c4dba3593f62837c67b69ac722fa40775872b03f1aad074d943d4",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 0 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d2ab86a21e6a2d3fa561338dc4669f80b6eff4ee52e81c7f23431b9d1722247a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 0 0",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "292b2a4a387817b12eb835dfcb6ff43b408d152b0c340ce68d9126201f974ce3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 360 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          360,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d2ab86a21e6a2d3fa561338dc4669f80b6eff4ee52e81c7f23431b9d1722247a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 360 360",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "292b2a4a387817b12eb835dfcb6ff43b408d152b0c340ce68d9126201f974ce3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 0 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d2ab86a21e6a2d3fa561338dc4669f80b6eff4ee52e81c7f23431b9d1722247a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 0 360",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "292b2a4a387817b12eb835dfcb6ff43b408d152b0c340ce68d9126201f974ce3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 360 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          360,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d2ab86a21e6a2d3fa561338dc4669f80b6eff4ee52e81c7f23431b9d1722247a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 360 0",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "292b2a4a387817b12eb835dfcb6ff43b408d152b0c340ce68d9126201f974ce3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 90 270",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          90,
+          270
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "ac38b73764f4b95d39ac119ca09946c8d0eef1f04b1b35746a7af0c65d6f9776",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 90 270",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          90,
+          270
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "fa711c27510cd0770a28aab9c67056f7bac37a2dae14c7c5200f2eeaa64dde9c",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 270 90",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          270,
+          90
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "cf6357406ce952f9d905b6c2fa2f235ff591ce215cbd1a879dd505cf72202ccc",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 270 90",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          270,
+          90
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "7093f09427404c7dd776ceafdea29483e60bf4288c5638bc4cbf56e9f2102d92",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 180 180",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          180,
+          180
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7d6c83bfed9398a557d9d810b5a8a5201318d4c9aebcde7a41ea55a85a2344e0",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 180 180",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          180,
+          180
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "8156b2c6a9926bbe691a063b6a905b40baf2e6905e603d783a9460bb01c3a2e4",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 0.0001 359.99997",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d2ab86a21e6a2d3fa561338dc4669f80b6eff4ee52e81c7f23431b9d1722247a",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 0.0001 359.99997",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "292b2a4a387817b12eb835dfcb6ff43b408d152b0c340ce68d9126201f974ce3",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 359.99997 0.0001",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "055a4713e8c256b7b30ef358ab35c9ca2a6fbe4b3eda5952c8e592bf64896af7",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 359.99997 0.0001",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "f17595a5cbc12a5bfb244691740314407be5556bc66d54b392c96744766ac208",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 2 angles 12.345 231.123",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          2,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "d1e389e1d6a91d1a981be6ba80657ea7ced0d9a4013309cc2c388b9c7e4a5897",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 2 angles 12.345 231.123",
+      "commands": [
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "04d2acf8063d821d06b32052e98efd771ea3f88ccfcd25625ba75d48830c24fb",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 3 angles 0 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 0 0",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 360 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          360,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 360 360",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 0 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 0 360",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 360 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          360,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 360 0",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 90 270",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          90,
+          270
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 90 270",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          90,
+          270
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 270 90",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          270,
+          90
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 270 90",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          270,
+          90
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 180 180",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          180,
+          180
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 180 180",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          180,
+          180
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 0.0001 359.99997",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 0.0001 359.99997",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 359.99997 0.0001",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 359.99997 0.0001",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 3 angles 12.345 231.123",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          3,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "58fd5da10e3070ae66e87e6d7995ee32c594a86e13633cbb604e6464acd08dda",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ready file 3 angles 12.345 231.123",
+      "commands": [
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "b7d7051ebccd07eeec0be3daa915ce0299893bdbdba37cbac55132fcac11612d",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "direct file 4 angles 0 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 0 0",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 360 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          360,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 360 360",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 0 360",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          360
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 0 360",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          360
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 360 0",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          360,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 360 0",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          0
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 90 270",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          90,
+          270
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 90 270",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          90,
+          270
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 270 90",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          270,
+          90
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 270 90",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          270,
+          90
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 180 180",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          180,
+          180
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 180 180",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          180,
+          180
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 0.0001 359.99997",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 0.0001 359.99997",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 359.99997 0.0001",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 359.99997 0.0001",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "direct file 4 angles 12.345 231.123",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          4,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 1,
+      "events": 3,
+      "compared_bytes": 104,
+      "sha256": "7cd4a4edb7b0029cbf3158827d0c3f8c81d0e5c874b37ff4af6d351d65319dd5",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "ready file 4 angles 12.345 231.123",
+      "commands": [
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 2,
+      "events": 4,
+      "compared_bytes": 148,
+      "sha256": "c001bc3602231629d6043a1185f7c903ae5774aa40564890833b99a7225e4c10",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "seeded sequence 0",
+      "commands": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          270,
+          90
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          360
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          360
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          270,
+          90
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          360,
+          0
+        ],
+        [
+          3,
+          3,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          90,
+          270
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          90,
+          270
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          360,
+          360
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 59,
+      "compared_bytes": 16620,
+      "sha256": "c4673e4dd6b6e45947b24bb848929e7b8df52a2638c36c3846d4a257d2676443",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 1",
+      "commands": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          270,
+          90
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          360,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          360,
+          360
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          90,
+          270
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          180,
+          180
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          360,
+          0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          360
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          180,
+          180
+        ]
+      ],
+      "transitions": 32,
+      "events": 41,
+      "compared_bytes": 10876,
+      "sha256": "cb1c3913c0ddd66e810c00f67abce6c3ddefc9f5d4385f427870bddba248a546",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "seeded sequence 2",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          90,
+          270
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          180,
+          180
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          360,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          180,
+          180
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 32,
+      "events": 51,
+      "compared_bytes": 12540,
+      "sha256": "da0c89e97b789e3c46f7749ab2c21852e2cba080e105156962f82e8d23b257e4",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 3",
+      "commands": [
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          270,
+          90
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          360,
+          360
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          360,
+          360
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          270,
+          90
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          360,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          90,
+          270
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          90,
+          270
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          12.345,
+          231.123
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0.0001,
+          359.99997
+        ]
+      ],
+      "transitions": 32,
+      "events": 50,
+      "compared_bytes": 11180,
+      "sha256": "3408d9f4fb41eeb59223163979f6c91a7f22d60941ca62e4cc4db2a72ca735b3",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 4",
+      "commands": [
+        [
+          0,
+          1,
+          3,
+          4,
+          12.345,
+          231.123
+        ],
+        [
+          3,
+          3,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          4,
+          90,
+          270
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          90,
+          270
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          360,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          90,
+          270
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0,
+          360
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          90,
+          270
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          270,
+          90
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          270,
+          90
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 74,
+      "compared_bytes": 21468,
+      "sha256": "4bb74a3a51ae4aadd784c1ed64b0284ff0147563c13da82bc0afae812fb07923",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 5",
+      "commands": [
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          180,
+          180
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          90,
+          270
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          270,
+          90
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          360,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          180,
+          180
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          180,
+          180
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          90,
+          270
+        ]
+      ],
+      "transitions": 32,
+      "events": 58,
+      "compared_bytes": 16700,
+      "sha256": "2ec7a918e98220ebd18e1335c3d94c9f04d56b398093e44979cbac694165f42a",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 6",
+      "commands": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0,
+          360
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          270,
+          90
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          360
+        ],
+        [
+          0,
+          1,
+          3,
+          3,
+          360,
+          360
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          270,
+          90
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          360,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          360,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          180,
+          180
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          180,
+          180
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          1,
+          4,
+          90,
+          270
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          180,
+          180
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          3,
+          12.345,
+          231.123
+        ]
+      ],
+      "transitions": 32,
+      "events": 75,
+      "compared_bytes": 18476,
+      "sha256": "0698438e78d5cca89fe1c8cdbcd4380cb87349257230876e43f906ff752b49bf",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 7",
+      "commands": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0.0001,
+          359.99997
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          360
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          0,
+          360
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 42,
+      "compared_bytes": 13068,
+      "sha256": "46f095156e84c8c2b985c299db169685436603f9b6f7db2793d3dffc534cd4d7",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 8",
+      "commands": [
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          12.345,
+          231.123
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          180,
+          180
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          1,
+          4,
+          360,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          270,
+          90
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          180,
+          180
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          90,
+          270
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 72,
+      "compared_bytes": 20524,
+      "sha256": "1a74c59896856718f72bd1f87172e41821e4e52cc44b5696beb81d6b9b2c2588",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 9",
+      "commands": [
+        [
+          3,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          180,
+          180
+        ],
+        [
+          0,
+          1,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          360,
+          360
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          90,
+          270
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 58,
+      "compared_bytes": 18108,
+      "sha256": "38d4c33f59b7a8b9471bf4c49f690ebfa54d0a20afde972d8ef6b8d362bf7ee8",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 10",
+      "commands": [
+        [
+          0,
+          0,
+          2,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          270,
+          90
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0,
+          360
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          180,
+          180
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          90,
+          270
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          360,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          270,
+          90
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          180,
+          180
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          180,
+          180
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          270,
+          90
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          3,
+          180,
+          180
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          90,
+          270
+        ]
+      ],
+      "transitions": 32,
+      "events": 57,
+      "compared_bytes": 16396,
+      "sha256": "606065b37959137416862f06aa3478adaa47f7774a07df8bcbd039267d6ceeb1",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 11",
+      "commands": [
+        [
+          0,
+          1,
+          3,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          360,
+          360
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          12.345,
+          231.123
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          270,
+          90
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          0,
+          360
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          360,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 49,
+      "compared_bytes": 12684,
+      "sha256": "040ee5e2db88d662c1aa7ba2cb664e2ee78de6436373697945b5e32a55a30b51",
+      "original_client_range_diagnostics": []
+    },
+    {
+      "name": "seeded sequence 12",
+      "commands": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          0,
+          360
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          180,
+          180
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          360,
+          360
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0.0001,
+          359.99997
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          360,
+          360
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          270,
+          90
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0,
+          360
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          270,
+          90
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 51,
+      "compared_bytes": 14684,
+      "sha256": "07608da3ceb4de11f51101480d9bd3341e30b5066587ebd6bd5dc534e9f5d700",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 13",
+      "commands": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0.0001,
+          359.99997
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          12.345,
+          231.123
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          360,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          359.99997,
+          0.0001
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          360,
+          360
+        ],
+        [
+          3,
+          3,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          360,
+          360
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          0,
+          360
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          3,
+          180,
+          180
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          360,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          90,
+          270
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          270,
+          90
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 32,
+      "events": 74,
+      "compared_bytes": 19196,
+      "sha256": "104ee9bd9471908354aa0becd5f761dffef612afb03369df79db1d4492859357",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 14",
+      "commands": [
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          0,
+          360
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          360
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          360,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          270,
+          90
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0.0001,
+          359.99997
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          90,
+          270
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          180,
+          180
+        ],
+        [
+          3,
+          2,
+          4,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          360
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transitions": 32,
+      "events": 60,
+      "compared_bytes": 18460,
+      "sha256": "a67cc10f5ef8328bc16e2ad1a24e2d81ddc4065effcfe6028554fed1a5e4bc68",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "seeded sequence 15",
+      "commands": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          360,
+          360
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          270,
+          90
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          360,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          90,
+          270
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          90,
+          270
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0.0001,
+          359.99997
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          12.345,
+          231.123
+        ],
+        [
+          0,
+          0,
+          3,
+          4,
+          0,
+          360
+        ],
+        [
+          3,
+          1,
+          1,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          0,
+          360
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          359.99997,
+          0.0001
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          360,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          4,
+          180,
+          180
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          359.99997,
+          0.0001
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          359.99997,
+          0.0001
+        ]
+      ],
+      "transitions": 32,
+      "events": 62,
+      "compared_bytes": 13148,
+      "sha256": "24c585d3f4475973b2bab882abcfd4456745a707a2ecbf365de2e48a36238ba8",
+      "original_client_range_diagnostics": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "platform": "linux-x86_64-asan-ubsan"
+}

@@ -1,0 +1,85 @@
+{
+  "checkpoint": "ELA034",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "33b313d737161cdd11f9f22494f8f901e6e2a2a0",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "sequences": 114,
+  "transitions": 705,
+  "events": 1395,
+  "compared_bytes": 274884,
+  "native_validation_checks": 12,
+  "native_scope": "mapping source/rendered file selection, cached-key retention, waiting observer changes, renderingReady handler, inclusive loop bounds",
+  "boundaries": [
+    "GN allocation, references and string storage",
+    "prepared opaque keys, separately verified by ELA033",
+    "source-file lookup and opened-file metadata",
+    "serialized render request, detach and lookup",
+    "notification center, sample handles and file-cache client operations"
+  ],
+  "native_runtime_sample_handle_and_file_cache_client_bookkeeping_bound": true,
+  "notification_delivery_serialized_by_host": true,
+  "host_must_remove_observer_and_job_registrations_before_binding_destruction": true,
+  "worker_and_spectral_DSP_modified": false,
+  "native_pending_active_job_controller_ported": false,
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA034/OriginalMappingSampleBinding-arm64-macos.o",
+      "bytes": 166552,
+      "sha256": "586eb706ba365b0dc91e55d2c2175ff386a031020f3aad12a44c0678b91f8e7a",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 8,
+  "new_functions": [
+    "0014ba7e",
+    "0014baa2",
+    "0014bc5c"
+  ],
+  "total_selected_functions": 686,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

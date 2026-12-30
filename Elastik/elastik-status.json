@@ -1,6 +1,6 @@
 {
   "project": "Elastik 1 ARM64",
-  "checkpoint": "ELA033",
+  "checkpoint": "ELA034",
   "goal": "Restore old projects containing Elastik 1 Audio Unit instances",
   "original_version": "1.5.2.3",
   "original_architectures": [
@@ -70,11 +70,11 @@
   ],
   "publication_directory": "Elastik",
   "reference_CronoX_changed": false,
-  "selected_functions_decompiled": 683,
+  "selected_functions_decompiled": 686,
   "au_state_header_validation_identified": true,
   "state_payload_decoder_complete": false,
   "first_native_engine_milestone_reached": false,
-  "new_functions_decompiled_this_checkpoint": 0,
+  "new_functions_decompiled_this_checkpoint": 3,
   "original_rtti_records": 520,
   "selected_original_class_vtables_recovered": 12,
   "original_audio_render_path_identified": true,
@@ -408,7 +408,7 @@
   "elastic_classic_streaming_connected_to_offline_worker": true,
   "elastic_classic_streaming_hot_changes_reset_multichannel_alternate_modes_ported": false,
   "ELA031_original_installer_recovered_and_pinned": true,
-  "next_step": "Port queued/active render jobs, renderingReady dispatch and mapping file replacement using the prepared key and classic renderer",
+  "next_step": "Port queued/active render jobs and completion dispatch, connect prepared keys and classic renderer to the verified mapping sample selection; then native host file/client and notification services",
   "ETPitchShifterJob_classic_selectors_2_3_native_audio_connected": true,
   "ETPitchShifterJob_classic_render_reference_sequences": 16,
   "ETPitchShifterJob_classic_render_reference_frames": 38479,
@@ -431,5 +431,11 @@
   ],
   "render_cache_key_decimal_separator_is_host_input": true,
   "original_path_helper_UTF16_low_byte_comparisons_preserved": true,
-  "render_cache_queued_active_completion_controller_ported": false
+  "render_cache_queued_active_completion_controller_ported": false,
+  "mapping_source_rendered_file_selection_policy_ported": true,
+  "mapping_waiting_and_renderingReady_handler_ported": true,
+  "mapping_sample_loop_bounds_ported": true,
+  "mapping_sample_reference_sequences": 114,
+  "mapping_sample_reference_transitions": 705,
+  "mapping_runtime_file_cache_client_and_notification_delivery_bound": true
 }

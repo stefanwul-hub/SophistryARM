@@ -22,7 +22,8 @@ def build(output, compiler=None, kind='planar-sum'):
     flags += ['-fno-vectorize', '-fno-slp-vectorize'] if 'clang' in version.lower() else ['-fno-tree-vectorize']
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    sources = {'render-cache-key': ('src/OriginalRenderCacheKey.cpp', 'tests/RenderCacheKeyProbe.cpp'),
+    sources = {'mapping-sample': ('src/OriginalMappingSampleBinding.cpp', 'src/OriginalSampleFile.cpp', 'src/OriginalSampleCache.cpp', 'src/OriginalSampleFormat.cpp', 'src/OriginalVoiceChunk.cpp', 'tests/MappingSampleBindingProbe.cpp'),
+               'render-cache-key': ('src/OriginalRenderCacheKey.cpp', 'tests/RenderCacheKeyProbe.cpp'),
                'elastic-stream': ('src/OriginalElasticFft.cpp', 'src/OriginalElasticFrames.cpp', 'src/OriginalElasticSpectral.cpp', 'src/OriginalElasticResampler.cpp', 'src/OriginalElasticStream.cpp', 'tests/ElasticStreamProbe.cpp'),
                'elastic-spectral': ('src/OriginalElasticFft.cpp', 'src/OriginalElasticFrames.cpp', 'src/OriginalElasticSpectral.cpp', 'tests/ElasticSpectralProbe.cpp'),
                'elastic-frames': ('src/OriginalElasticFft.cpp', 'src/OriginalElasticFrames.cpp', 'tests/ElasticFramesProbe.cpp'),
@@ -71,6 +72,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--compiler')
-    p.add_argument('--kind', choices=['render-cache-key', 'elastic-stream', 'elastic-spectral', 'elastic-frames', 'elastic-fft', 'elastic-resampler', 'planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'classic-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
+    p.add_argument('--kind', choices=['mapping-sample', 'render-cache-key', 'elastic-stream', 'elastic-spectral', 'elastic-frames', 'elastic-fft', 'elastic-resampler', 'planar-sum', 'voice-chunk', 'sample-format', 'buffered-pcm', 'sample-cache', 'sample-file', 'cache-refill', 'cache-lifecycle', 'timer', 'wave', 'wave-chunks', 'wave-adpcm', 'file-open', 'file-pipeline', 'file-archive', 'archive-wave', 'byte-file', 'archive-names', 'named-archive-wave', 'soundbank', 'property-list', 'soundbank-archive', 'state-archive', 'keyed-state', 'program-state', 'program-samples', 'program-voice', 'program-voice-render', 'program-voice-lifecycle', 'sample-render', 'classic-render', 'program-voice-filter', 'archive-open'], default='planar-sum')
     a = p.parse_args()
     build(a.output, a.compiler, a.kind)
