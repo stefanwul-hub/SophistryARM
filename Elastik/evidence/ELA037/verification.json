@@ -1,0 +1,188 @@
+{
+  "checkpoint": "ELA037",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "a3fffad61e476f9b9932d94ffc46ed04a9248a78",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_wave_writer_clipping_conversion_parser_and_pcm_reader_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "wave_writer": {
+    "sequences": 130,
+    "compared_bytes": 600701,
+    "encoded_file_bytes": 221663,
+    "native_validation_checks": 15,
+    "original_functions": [
+      "0x249fea",
+      "0x24a18a",
+      "0x24a516",
+      "0x24c486",
+      "0x161584",
+      "0x1618f6",
+      "0x1619b0",
+      "0x1626d4",
+      "0x161620",
+      "0x1805f2",
+      "0x1806b2"
+    ],
+    "reference_boundaries": [
+      "GN construction/references/allocation",
+      "path opening and byte IO",
+      "exception delivery mapped to status"
+    ]
+  },
+  "physical_wave_files": {
+    "sequences": 44,
+    "compared_bytes": 269013,
+    "encoded_file_bytes": 112801,
+    "decoded_pcm_values": 38657,
+    "native_validation_checks": 30,
+    "source_unchanged_verified": true,
+    "native_backend": "actual temporary named files, stdio write/close/reopen, immutable owned encoded-byte snapshots, native original WAVE parser and buffered PCM decoder",
+    "native_functional_checks": "source guards and failures, malformed/truncated headers, fresh controller reindex, usage protection, quota eviction and snapshot read after unlink"
+  },
+  "supported_file_kind": 2,
+  "supported_formats": [
+    "0x10",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x40",
+    "0x41",
+    "0x42",
+    "0x43",
+    "0x44",
+    "0x45"
+  ],
+  "supported_scope": "metadata-free 44-byte PCM/float WAVE headers, 1..8 channels, positive finite signed-int32 rate, total file below 2 GiB",
+  "original_quirks_preserved": [
+    "float WAVE has no fact chunk",
+    "odd 8-bit PCM data is not padded",
+    "format rates truncate to signed int32",
+    "close ignores the return values of header-patch writes",
+    "the actual original WAVE reader skips the data header when fewer than two PCM bytes were written"
+  ],
+  "physical_adapter_reports_OS_failures": true,
+  "tiny_file_original_reader_failures": [
+    {
+      "name": "empty output",
+      "bytes": 44,
+      "original_reader_status": 1
+    },
+    {
+      "name": "odd 8-bit data without padding",
+      "bytes": 45,
+      "original_reader_status": 1
+    },
+    {
+      "name": "one zero block",
+      "bytes": 44,
+      "original_reader_status": 1
+    }
+  ],
+  "disk_classic_mapping_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_classic_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "nonempty_renders": 15,
+    "voice_readbacks": 12,
+    "compared_bytes": 335835,
+    "zero_frame_reference_renders_excluded": 1,
+    "empty_render_reason": "The actual original WAVE reader refuses the resulting 44-byte file; rejection independently verified in the physical-file comparison.",
+    "path": [
+      "prepared plan/source",
+      "mapping cache miss",
+      "render job queue",
+      "classic renderer selectors 2/3",
+      "physical WAVE write and close",
+      "cache metadata publication",
+      "renderingReady",
+      "physical reopen and WAVE parse",
+      "mapping loop bounds and usage acquisition",
+      "fresh reopen/reuse with release/acquire and no second render",
+      "PCM and voice readback"
+    ],
+    "notification_and_GN_table_services": "synchronous serialized fixtures"
+  },
+  "actual_OS_cache_file_write_reopen_stat_and_delete_executed": true,
+  "cache_open_uses_immutable_owned_encoded_snapshot": true,
+  "native_asynchronous_file_streaming_ported": false,
+  "GN_dictionary_sort_persistent_index_clients_concurrency_and_event_loop_ported": false,
+  "AIFF_SND_SDII_and_WAVE_metadata_writing_ported": false,
+  "worker_and_spectral_DSP_modified": false,
+  "host_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "integration_compile_definitions": [
+    "ELASTIK_CLASSIC_QUEUE_INTEGRATION=1",
+    "ELASTIK_RENDER_CACHE_INTEGRATION=1",
+    "ELASTIK_DISK_CACHE_INTEGRATION=1"
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA037/OriginalWaveWriter-arm64-macos.o",
+      "bytes": 102632,
+      "sha256": "f4429af38ceae79e20732e6dc7dad6cdac8b700462ce9b7828026de596226757",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA037/OriginalWaveFile-arm64-macos.o",
+      "bytes": 552240,
+      "sha256": "63c8daabfc43300e6a97a3cf80db4866f37059e4c668f95e620f33bf09b717e0",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 18,
+  "new_functions": [
+    "001626d4",
+    "001806b2",
+    "001adfa8",
+    "001ae4d0",
+    "00219c1a",
+    "00219efe",
+    "00249fea",
+    "0024a18a",
+    "0024a516",
+    "0024c486"
+  ],
+  "total_selected_functions": 709,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

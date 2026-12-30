@@ -1,7 +1,9 @@
 #pragma once
 
 #include "../src/OriginalRenderJobController.h"
-#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+#ifdef ELASTIK_DISK_CACHE_INTEGRATION
+#include "DiskRenderCacheIntegration.h"
+#elif defined(ELASTIK_RENDER_CACHE_INTEGRATION)
 #include "RenderCacheIntegration.h"
 #endif
 
@@ -30,7 +32,9 @@ struct ClassicQueueIntegration {
     RenderJobController controller;
     MappingSampleBinding mapping;
     ProgramSampleRenderResult result{SampleRenderStatus::InvalidInput, {}};
-#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+#ifdef ELASTIK_DISK_CACHE_INTEGRATION
+    DiskRenderCacheIntegration cache;
+#elif defined(ELASTIK_RENDER_CACHE_INTEGRATION)
     RenderCacheIntegration cache;
 #else
     OpenedSample cache;
@@ -45,7 +49,7 @@ struct ClassicQueueIntegration {
     static void detach(void* p, MappingSampleBinding& mapping) { self(p).controller.detach(mapping); }
     static OpenedSample lookup(void* p, std::u16string_view key) {
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
-        return self(p).cache.index.lookup(key);
+        return self(p).cache.controller().lookup(key);
 #else
         (void)key; return self(p).cache;
 #endif
@@ -61,14 +65,14 @@ struct ClassicQueueIntegration {
     static void changed(void* p, MappingSampleBinding&) { ++self(p).changes; }
     static std::u16string canonical(void* p, std::u16string_view key) {
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
-        return self(p).cache.index.canonical_key(key);
+        return self(p).cache.controller().canonical_key(key);
 #else
         (void)p; return std::u16string(key);
 #endif
     }
     static std::u16string output_path(void* p, std::u16string_view key) {
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
-        return self(p).cache.index.prepare_path(key).value_or(u"");
+        return self(p).cache.controller().prepare_path(key).value_or(u"");
 #else
         (void)p; return u"/cache" + std::u16string(key);
 #endif
@@ -103,18 +107,28 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
     const auto invalid = [] { return ProgramSampleRenderResult{SampleRenderStatus::InvalidInput, {}}; };
     if (!pipeline.mapping.update(input) || !pipeline.mapping.rendering() || pipeline.mapping.active_sample() ||
         pipeline.queued.jobs.size() != 1 || !pipeline.active.jobs.empty() || pipeline.changes != 0) return invalid();
+    const auto selected = [&pipeline] {
+#ifdef ELASTIK_DISK_CACHE_INTEGRATION
+        return pipeline.result.sample ? pipeline.cache.selected(pipeline.mapping.active_sample()) : !pipeline.mapping.active_sample();
+#else
+        return pipeline.mapping.active_sample() == pipeline.result.sample;
+#endif
+    };
     if (!pipeline.controller.start_pending() || !pipeline.complete_ok || pipeline.mapping.rendering() ||
-        pipeline.mapping.active_sample() != pipeline.result.sample || !pipeline.queued.jobs.empty() || !pipeline.active.jobs.empty() ||
+        !selected() || !pipeline.queued.jobs.empty() || !pipeline.active.jobs.empty() ||
         pipeline.executions != 1 || pipeline.publications != 1 || pipeline.notifications != 1 || pipeline.observations != 2 ||
         pipeline.changes != int(bool(pipeline.result.sample))) return invalid();
     if (pipeline.result.sample) {
         const int frames = elastik_original_file_frame_count(pipeline.result.sample->file);
         if (pipeline.mapping.loop_start() != 0 || pipeline.mapping.loop_stop() != frames - 1) return invalid();
-        if (!pipeline.mapping.update(input) || pipeline.mapping.active_sample() != pipeline.result.sample ||
+        if (!pipeline.mapping.update(input) || !selected() ||
             pipeline.executions != 1 || !pipeline.queued.jobs.empty() || !pipeline.active.jobs.empty() || pipeline.changes != 2) return invalid();
     }
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
-    if (pipeline.result.sample && !pipeline.cache.selected(pipeline.result.sample)) return invalid();
+    if (pipeline.result.sample && !pipeline.cache.selected(pipeline.mapping.active_sample())) return invalid();
+#endif
+#ifdef ELASTIK_DISK_CACHE_INTEGRATION
+    pipeline.result.sample = pipeline.mapping.active_sample();
 #endif
     return pipeline.result;
 }

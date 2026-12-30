@@ -8,12 +8,13 @@ import struct
 from native_probe import NativeProbe
 
 
-def replay(reference,probe,prefix,platform):
+def replay(reference,probe,prefix,platform,skip_empty=False):
     report=json.loads(reference.read_text())
     assert report['checkpoint']=='ELA032' and report['real_original_factory_and_classic_DSP_executed']
     assert report['original_i386_sha256']=='5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920'
     native=NativeProbe(prefix+[str(probe.resolve())],timeout_seconds=120);cases=[]
     for index,case in enumerate(report['cases']):
+        if skip_empty and case['rendered_frames']==0: continue
         result=native.run(bytes.fromhex(case['wire_hex']),case['compared_bytes'])
         digest=hashlib.sha256(result.stdout).hexdigest()
         if result.returncode or len(result.stdout)!=case['compared_bytes'] or digest!=case['sha256']:
@@ -25,12 +26,15 @@ def replay(reference,probe,prefix,platform):
     native.close()
     return {'checkpoint':'ELA032','platform':platform,'original_i386_executed_in_this_run':False,
             'reference_report_sha256':hashlib.sha256(reference.read_bytes()).hexdigest(),
-            'sequences':len(cases),'compared_bytes':sum(c['compared_bytes'] for c in cases),'native_validation_checks':12,'cases':cases}
+            'sequences':len(cases),'compared_bytes':sum(c['compared_bytes'] for c in cases),'native_validation_checks':12,
+            **({'skipped_empty_sequences':len(report['cases'])-len(cases),'reason':'The actual original WAVE parser refuses a metadata-free zero-frame 44-byte file; separately verified in ELA037 physical file tests.'} if skip_empty else {}),
+            'cases':cases}
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('reference',type=Path);p.add_argument('probe',type=Path);p.add_argument('--runner-prefix',action='append',default=[])
     p.add_argument('--platform',required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();report=replay(a.reference,a.probe,a.runner_prefix,a.platform)
+    p.add_argument('--skip-empty',action='store_true',help='Use only nonempty reference renders for actual disk-cache integration (ELA037).')
+    a=p.parse_args();report=replay(a.reference,a.probe,a.runner_prefix,a.platform,a.skip_empty)
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n')

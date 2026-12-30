@@ -51,6 +51,7 @@ struct RenderCacheIntegration : RenderCacheRuntime {
     static double now(void*) { return 1000.0; }
     static void preference(void*, int32_t) {}
     RenderCachePlatform platform() { return {this, append, directory, directory, is_file, size, date, remove, open, now, preference}; }
+    RenderCache& controller() { return index; }
     void publish(std::u16string output, const OpenedSample& sample) {
         path = std::move(output); file = sample; exists = bool(file); published = index.publish(path);
     }
