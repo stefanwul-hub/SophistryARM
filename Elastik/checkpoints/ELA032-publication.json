@@ -1,0 +1,62 @@
+{
+  "checkpoint": "ELA032",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "public_repository": "stefanwul-hub/SophistryARM",
+  "branch": "codex/sophistry-native-checkpoints",
+  "public_checkpoint_commit": "e2c869d103d49f80ae1e7626edfe9e75332dc608",
+  "public_checkpoint_tree": "520743deca06b7cc0532eb9fc8ac4e8a53eff85f",
+  "source_snapshot_commit": "6bea4efce96b28753577374a8a37d68bddcf3b74",
+  "changed_paths_confined_to": "Elastik/",
+  "changed_paths": 32,
+  "full_checkpoint": {
+    "path": "Elastik-ELA032-complet-checkpoint.zip",
+    "bytes": 8724731,
+    "sha256": "ae97b14982ed023895cc025e864d613dcd57e11a13fc3065be22c177bc0b1226",
+    "entries": 671,
+    "zip_crc_verified": true,
+    "url": "https://raw.githubusercontent.com/stefanwul-hub/SophistryARM/e2c869d103d49f80ae1e7626edfe9e75332dc608/Elastik/Elastik-ELA032-complet-checkpoint.zip",
+    "manifest_entries_verified": 670,
+    "download_matches_local_bytes": true,
+    "compiled_and_replayed_from_download": true,
+    "replay_verification_method": "native replay of archived original-i386 result digests",
+    "replay_cases": {
+      "offline": {
+        "sequences": 16,
+        "compared_bytes": 335868
+      },
+      "pitch_quantization": {
+        "sequences": 8,
+        "compared_bytes": 58077068
+      },
+      "fixed_pitch_ELA031": {
+        "sequences": 23,
+        "compared_bytes": 295317872
+      }
+    }
+  },
+  "original_i386_executed_in_this_checkpoint": true,
+  "original_installer_available_in_current_workspace": true,
+  "real_original_factory_and_classic_DSP_executed": true,
+  "deterministic_DSP_processor_fixture_bound": false,
+  "source_IO_fixture_used": true,
+  "factory_selectors_connected": [
+    2,
+    3
+  ],
+  "offline_sequences": 16,
+  "offline_rendered_frames": 38479,
+  "offline_PCM_values": 75228,
+  "voice_readback_sequences": 12,
+  "pitch_quantization_state_sequences": 8,
+  "original_short_results_preserved": 5,
+  "matching_platforms": [
+    "x86-64",
+    "ARM64 under QEMU",
+    "ASan+UBSan"
+  ],
+  "scope": "classic offline selectors 2/3; fixed ratios; default phase mode; mono/stereo source through stereo processor",
+  "active_render_cache_connected": false,
+  "macos_executed": false,
+  "native_audio_unit_available": false
+}
