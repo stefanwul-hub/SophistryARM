@@ -1,6 +1,9 @@
 #pragma once
 
 #include "../src/OriginalRenderJobController.h"
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+#include "RenderCacheIntegration.h"
+#endif
 
 namespace elastik_test {
 using namespace elastik_state;
@@ -27,7 +30,11 @@ struct ClassicQueueIntegration {
     RenderJobController controller;
     MappingSampleBinding mapping;
     ProgramSampleRenderResult result{SampleRenderStatus::InvalidInput, {}};
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+    RenderCacheIntegration cache;
+#else
     OpenedSample cache;
+#endif
     int executions = 0, publications = 0, notifications = 0, observations = 0, changes = 0;
     bool complete_ok = false;
     ClassicQueueIntegration() : controller(job_services(), queued, active), mapping(mapping_services()) {}
@@ -36,19 +43,48 @@ struct ClassicQueueIntegration {
         return self(p).controller.request(mapping, key);
     }
     static void detach(void* p, MappingSampleBinding& mapping) { self(p).controller.detach(mapping); }
-    static OpenedSample lookup(void* p, std::u16string_view) { return self(p).cache; }
+    static OpenedSample lookup(void* p, std::u16string_view key) {
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+        return self(p).cache.index.lookup(key);
+#else
+        (void)key; return self(p).cache;
+#endif
+    }
     static void observe(void* p, MappingSampleBinding&, bool) { ++self(p).observations; }
-    static void replace(void*, MappingSampleBinding&, const OpenedSample&, const OpenedSample&) {}
+    static void replace(void* p, MappingSampleBinding&, const OpenedSample& old_sample, const OpenedSample& new_sample) {
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+        self(p).cache.replace(old_sample, new_sample);
+#else
+        (void)p; (void)old_sample; (void)new_sample;
+#endif
+    }
     static void changed(void* p, MappingSampleBinding&) { ++self(p).changes; }
-    static std::u16string canonical(void*, std::u16string_view key) { return std::u16string(key); }
-    static std::u16string output_path(void*, std::u16string_view key) { return u"/cache" + std::u16string(key); }
+    static std::u16string canonical(void* p, std::u16string_view key) {
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+        return self(p).cache.index.canonical_key(key);
+#else
+        (void)p; return std::u16string(key);
+#endif
+    }
+    static std::u16string output_path(void* p, std::u16string_view key) {
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+        return self(p).cache.index.prepare_path(key).value_or(u"");
+#else
+        (void)p; return u"/cache" + std::u16string(key);
+#endif
+    }
     static void execute(void* p, const RenderJobPtr& job) {
         auto& pipeline = self(p); ++pipeline.executions;
         pipeline.result = render_classic_program_sample(*job->preparation().source.sample->file, job->preparation().plan);
         pipeline.complete_ok = pipeline.controller.complete(job, pipeline.result.sample);
     }
-    static void publish(void* p, const RenderJob&, const OpenedSample& result) {
-        auto& pipeline = self(p); ++pipeline.publications; pipeline.cache = result;
+    static void publish(void* p, const RenderJob& job, const OpenedSample& result) {
+        auto& pipeline = self(p); ++pipeline.publications;
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+        pipeline.cache.publish(job.output_path(), result);
+#else
+        (void)job; pipeline.cache = result;
+#endif
     }
     static void post_ready(void* p, MappingSampleBinding& mapping) {
         ++self(p).notifications; mapping.notification(u"renderingReady");
@@ -77,6 +113,9 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
         if (!pipeline.mapping.update(input) || pipeline.mapping.active_sample() != pipeline.result.sample ||
             pipeline.executions != 1 || !pipeline.queued.jobs.empty() || !pipeline.active.jobs.empty() || pipeline.changes != 2) return invalid();
     }
+#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+    if (pipeline.result.sample && !pipeline.cache.selected(pipeline.result.sample)) return invalid();
+#endif
     return pipeline.result;
 }
 } // namespace elastik_test

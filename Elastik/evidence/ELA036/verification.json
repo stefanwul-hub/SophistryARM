@@ -1,0 +1,141 @@
+{
+  "checkpoint": "ELA036",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "e20bf34bb5024d9ac62069caa7d11adcad1c5841",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_cache_policy_and_file_info_factory_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_cache_reports_except_platform": true,
+  "sequences": 89,
+  "transitions": 1023,
+  "events": 1599,
+  "compared_bytes": 963892,
+  "native_validation_checks": 16,
+  "native_scope": "serialized path preparation and prefix canonicalization, metadata/sample lookup, usage counters, size accounting, quota preference and shared pruning",
+  "boundaries": [
+    "GN allocation, references, UTF16 strings and dictionary/list/sort semantics",
+    "GN file-path append and native path objects",
+    "file predicates, size/date, removal and sample opening",
+    "clock and preference storage",
+    "exception delivery mapped to failed path preparation"
+  ],
+  "GN_dictionary_list_and_sort_are_runtime_bound": true,
+  "dictionary_iteration_orders_supplied_by_fixture": [
+    "ascending UTF16 key",
+    "descending UTF16 key",
+    "insertion order"
+  ],
+  "sort_binding": "stable ascending captured date with absent dates last; GN comparator and qsort remain bound",
+  "original_legacy_accounting_preserved": [
+    "duplicate publication adds the new size without subtracting the old entry",
+    "publication observes file size twice",
+    "missing-file pruning subtracts raw stored bytes from the MiB counter",
+    "existing-file pruning subtracts current on-disk size in MiB",
+    "presence of any usage object protects a file",
+    "signed 32-bit usage counts wrap",
+    "explicit pruning and publication take different unordered-size branches"
+  ],
+  "prune_age_threshold_seconds": 120.0,
+  "age_unordered_comparison_preserved": true,
+  "cached_classic_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "matching_reports_except_platform": true,
+    "renders": 16,
+    "voice_readbacks": 12,
+    "compared_bytes": 335868,
+    "path": [
+      "prepared plan/source",
+      "mapping cache miss",
+      "render job queue",
+      "classic renderer selectors 2/3",
+      "cache metadata publication",
+      "renderingReady",
+      "native cache lookup/open",
+      "mapping file and loop bounds",
+      "usage count acquisition",
+      "cache reuse with release/acquire and no second render",
+      "PCM and voice readback"
+    ],
+    "execution_and_notification_delivery": "synchronous serialized test services",
+    "file_backend": "in-memory file marker exposes owned PCM; size is simulated from PCM frames/channels; original disk file encoding not implemented"
+  },
+  "worker_and_spectral_DSP_modified": false,
+  "native_render_cache_policy_ported": true,
+  "actual_OS_cache_file_read_write_delete_or_metadata_persistence_executed": false,
+  "native_GN_dictionary_sort_cache_filesystem_concurrency_and_event_loop_ported": false,
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "integration_compile_definitions": [
+    "ELASTIK_CLASSIC_QUEUE_INTEGRATION=1",
+    "ELASTIK_RENDER_CACHE_INTEGRATION=1"
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA036/OriginalRenderCache-arm64-macos.o",
+      "bytes": 234248,
+      "sha256": "eea0b4d482bdb91ff992274cbe1c88a8d11c0ac373f5e93110dd5de80e4699f6",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 22,
+  "new_functions": [
+    "000372a6",
+    "000374b2",
+    "00079d76",
+    "00079dd8",
+    "0007a0b4",
+    "0007a3aa",
+    "001c5936",
+    "001c59f4",
+    "001c5a2c",
+    "001c5a38",
+    "001c5a46",
+    "001c5a52",
+    "001c5a8a"
+  ],
+  "total_selected_functions": 699,
+  "macos_executed": false,
+  "audio_unit_built": false
+}
