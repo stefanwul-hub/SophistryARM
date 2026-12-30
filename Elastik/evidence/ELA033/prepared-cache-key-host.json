@@ -1,0 +1,53 @@
+{
+  "checkpoint": "ELA033",
+  "platform": "linux-x86_64",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "sequences": 6,
+  "native_GNFA_WAVE_source_open_and_key_preparation_connected": true,
+  "original_file_tempo_scanner_and_job_plan_and_key_builder_executed": true,
+  "compared_bytes": 874,
+  "cases": [
+    {
+      "name": "abc120source.WAV",
+      "file_tempo": 120.0,
+      "queries": 1,
+      "compared_bytes": 142,
+      "sha256": "436ecd392b94d8b9be3391a8aa7b5f7d0537126f8ffef78d67937bf0e6fbef02"
+    },
+    {
+      "name": "abc140įabc120.WAV",
+      "file_tempo": 120.0,
+      "queries": 1,
+      "compared_bytes": 144,
+      "sha256": "566b023142d1ee18f33867ceafb74ce69665b8b4b7fd2b41f77ea50909114720"
+    },
+    {
+      "name": "abc140Įabc120.WAV",
+      "file_tempo": 140.0,
+      "queries": 1,
+      "compared_bytes": 144,
+      "sha256": "1931a94628c9d49ab2b97f51ca1e21d10bf1cb5a070d44c8775449419568024e"
+    },
+    {
+      "name": "abc131.125įxxx121.75.WAV",
+      "file_tempo": 121.75,
+      "queries": 1,
+      "compared_bytes": 158,
+      "sha256": "06ff5a130cef91f4351105c1e5e47293eb2a9c6d7e7f88dba30992de0bf9fb99"
+    },
+    {
+      "name": "Été-abc95.75.WAV",
+      "file_tempo": 95.75,
+      "queries": 1,
+      "compared_bytes": 142,
+      "sha256": "92b30c86bf324111c70e2d80c3b3818c7917aee96ba59e6468c7f8f6d31e8613"
+    },
+    {
+      "name": "音源cTempo138.7.WAV",
+      "file_tempo": 138.70000000000002,
+      "queries": 1,
+      "compared_bytes": 144,
+      "sha256": "60dd4efbce5bd0fd14389b2729a342553f824cbd29388f27db27d93b56e52983"
+    }
+  ]
+}

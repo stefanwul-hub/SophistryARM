@@ -1,0 +1,107 @@
+{
+  "checkpoint": "ELA033",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "96df8d1c8af304c10413928f960f2e349f036c95",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "key_sequences": 122,
+  "key_queries": 130,
+  "key_comparison_bytes": 11122,
+  "native_validation_checks": 7,
+  "prepared_sample_plan_key_cases": 6,
+  "ELA025_unchanged_regression_cases": 65,
+  "key_scope": "uncached name construction and non-null getter cache; default 2-decimal formatter clamped 0..1000; supplied decimal separator; valid finite file tempo",
+  "path_scope": "the four original filename/parent/extension helpers compare low bytes of UTF16 units; raw separators and relative-path quirks preserved",
+  "file_tempo_parser_uses_corrected_original_basename": true,
+  "boundaries": [
+    "allocation and references",
+    "UTF16 string storage append/replace/interpolation",
+    "program and mapping model storage",
+    "supplied file tempo and decimal separator preference",
+    "host libc snprintf, C numeric locale, fixed precision literal"
+  ],
+  "worker_and_spectral_DSP_modified": false,
+  "native_pending_active_job_controller_ported": false,
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA033/OriginalProgramSampleTransform-arm64-macos.o",
+      "bytes": 94128,
+      "sha256": "19c7039f7002076296eab4ede8097c72902843ea3e80cf100bb37a9b9df0f8bb",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA033/OriginalProgramSamples-arm64-macos.o",
+      "bytes": 452016,
+      "sha256": "9e83c68a5d3078623fc6d9e4ff93fda5e803468df603abd1d6451847081afc7e",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA033/OriginalRenderCacheKey-arm64-macos.o",
+      "bytes": 193072,
+      "sha256": "c33968a3c709d28e38f88270b171749fb02f963fd07212d88968e0740ae8c490",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 31,
+  "new_functions": [
+    "0003c2dc",
+    "00079c54",
+    "00079cf2",
+    "0007a4e0",
+    "0007a544",
+    "001108da",
+    "001109c4",
+    "00111a6c",
+    "001c532a",
+    "001c537a",
+    "001c5c30"
+  ],
+  "total_selected_functions": 683,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

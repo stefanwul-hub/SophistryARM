@@ -1,6 +1,6 @@
 {
   "project": "Elastik 1 ARM64",
-  "checkpoint": "ELA032",
+  "checkpoint": "ELA033",
   "goal": "Restore old projects containing Elastik 1 Audio Unit instances",
   "original_version": "1.5.2.3",
   "original_architectures": [
@@ -70,7 +70,7 @@
   ],
   "publication_directory": "Elastik",
   "reference_CronoX_changed": false,
-  "selected_functions_decompiled": 672,
+  "selected_functions_decompiled": 683,
   "au_state_header_validation_identified": true,
   "state_payload_decoder_complete": false,
   "first_native_engine_milestone_reached": false,
@@ -408,7 +408,7 @@
   "elastic_classic_streaming_connected_to_offline_worker": true,
   "elastic_classic_streaming_hot_changes_reset_multichannel_alternate_modes_ported": false,
   "ELA031_original_installer_recovered_and_pinned": true,
-  "next_step": "Publish transformed samples through render cache and rebind key mappings/voices; support remaining selectors and connect host AU runtime",
+  "next_step": "Port queued/active render jobs, renderingReady dispatch and mapping file replacement using the prepared key and classic renderer",
   "ETPitchShifterJob_classic_selectors_2_3_native_audio_connected": true,
   "ETPitchShifterJob_classic_render_reference_sequences": 16,
   "ETPitchShifterJob_classic_render_reference_frames": 38479,
@@ -418,5 +418,18 @@
   "elastic_classic_initial_pitch_quantization_ported": true,
   "elastic_classic_initial_pitch_quantization_state_sequences": 8,
   "classic_offline_source_and_voice_readback_bit_exact_in_test_corpus": true,
-  "original_classic_offline_audio_rendered": true
+  "original_classic_offline_audio_rendered": true,
+  "original_render_cache_key_text_and_non_null_getter_cache_ported": true,
+  "render_cache_key_reference_sequences": 122,
+  "render_cache_key_reference_queries": 130,
+  "render_cache_key_prepared_sample_plan_connected": true,
+  "render_cache_key_prepared_sample_plan_cases": 6,
+  "render_cache_key_target_tempo_precision": 2,
+  "render_cache_key_original_tempo_clamp": [
+    0,
+    1000
+  ],
+  "render_cache_key_decimal_separator_is_host_input": true,
+  "original_path_helper_UTF16_low_byte_comparisons_preserved": true,
+  "render_cache_queued_active_completion_controller_ported": false
 }

@@ -249,7 +249,7 @@ bool report(const std::vector<SampleLookup>& lookups, const Context& context) {
     return true;
 }
 
-bool report_preparation(ProgramSampleResolver& resolver, const ProgramState& program) {
+bool report_preparation(ProgramSampleResolver& resolver, const ProgramState& program, bool include_key = false) {
     for (const auto& mapping : program.mappings) {
         const auto prepared = resolver.prepare_sample(program, mapping);
         const auto& plan = prepared.plan;
@@ -258,6 +258,11 @@ bool report_preparation(ProgramSampleResolver& resolver, const ProgramState& pro
             !write(plan.tempo_ratio) || !write(plan.stretch_ratio) || !write(plan.pitch_ratio) ||
             !write(plan.shifter_mode) || !write(plan.program_algorithm) || !write(plan.processor_mode) ||
             !write(plan.output_frames.value_or(-1))) return false;
+        if (include_key) {
+            const int size = prepared.render_cache_key ? static_cast<int>(prepared.render_cache_key->size()) : -1;
+            if (!write(size) || (prepared.render_cache_key &&
+                std::fwrite(prepared.render_cache_key->data(), sizeof(char16_t), prepared.render_cache_key->size(), stdout) != prepared.render_cache_key->size())) return false;
+        }
     }
     return true;
 }
@@ -289,7 +294,7 @@ bool run(const uint32_t* header) {
     ProgramSampleResolver resolver({
         &context, system_path, is_file, find_bank, bank_archive, archive_string, &paths, create_sample, &files
     });
-    if (header[2] & 2) return report_preparation(resolver, *decoded.program);
+    if (header[2] & 2) return report_preparation(resolver, *decoded.program, bool(header[2] & 4));
     return report(resolver.resolve_program(*decoded.program), context);
 }
 

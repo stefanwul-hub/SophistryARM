@@ -41,6 +41,7 @@ struct SampleLookup {
 struct ProgramSamplePreparation {
     SampleLookup source;
     ProgramSampleRenderPlan plan;
+    std::optional<std::u16string> render_cache_key;
 };
 
 // Resolver for one caller-managed sample session. Use a fresh session when
@@ -57,7 +58,8 @@ public:
     std::vector<SampleLookup> resolve_program(const ProgramState&);
     // Prepare an attached mapping using the program's live tempo and the
     // opened source. A Render plan is passed to the offline processor.
-    ProgramSamplePreparation prepare_sample(const ProgramState&, const ProgramMapping&);
+    ProgramSamplePreparation prepare_sample(const ProgramState&, const ProgramMapping&,
+                                            std::u16string_view decimal_separator = u".");
 
 private:
     SampleLookup open(std::u16string_view key, void* path);

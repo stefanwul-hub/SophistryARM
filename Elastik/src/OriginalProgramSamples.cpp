@@ -1,6 +1,7 @@
 #include "OriginalProgramSamples.h"
 
 #include "OriginalSampleFile.h"
+#include "OriginalRenderCacheKey.h"
 
 #include <utility>
 
@@ -70,7 +71,8 @@ std::vector<SampleLookup> ProgramSampleResolver::resolve_program(const ProgramSt
     return result;
 }
 
-ProgramSamplePreparation ProgramSampleResolver::prepare_sample(const ProgramState& program, const ProgramMapping& mapping) {
+ProgramSamplePreparation ProgramSampleResolver::prepare_sample(const ProgramState& program, const ProgramMapping& mapping,
+    std::u16string_view decimal_separator) {
     auto source = resolve_mapping(program.values, mapping);
     const auto* file = source.sample ? source.sample->file : nullptr;
     const double sample_rate = file ? file->sample_rate : 0.0;
@@ -80,7 +82,14 @@ ProgramSamplePreparation ProgramSampleResolver::prepare_sample(const ProgramStat
     }
     const auto path = text_at(program.values, mapping.sample_path);
     auto plan = plan_program_sample(mapping, program.tempo, program.algorithm, path.value_or(u""), sample_rate, frames);
-    return {std::move(source), plan};
+    const auto bank = text_at(program.values, mapping.bank_identifier);
+    std::optional<std::u16string> key;
+    if (path && bank) {
+        key = original_render_cache_key({*bank, *path, plan.target_tempo, plan.file_tempo,
+            program.algorithm, mapping.pitch.shifter_mode, mapping.pitch.semitones, mapping.pitch.cents,
+            bool(mapping.program)}, decimal_separator);
+    }
+    return {std::move(source), plan, std::move(key)};
 }
 
 } // namespace elastik_state

@@ -1,0 +1,2565 @@
+{
+  "checkpoint": "ELA033",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "sequences": 122,
+  "queries": 130,
+  "compared_bytes": 11122,
+  "original_key_builder_and_number_formatter_and_path_helpers_executed": true,
+  "formatter_printf_binding": "host libc snprintf, C numeric locale, fixed precision literal",
+  "GN_runtime_bindings": [
+    "allocation and references",
+    "UTF16 string storage append/replace/interpolation",
+    "program and mapping model storage",
+    "supplied file tempo and decimal separator preference"
+  ],
+  "native_validation_checks": 7,
+  "fresh_reference_VM_per_sequence": true,
+  "audio_unit_built": false,
+  "cases": [
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "75f9f25eb747d7f464ae00a88b5df9fb130bbd9efdbd3fd278da899ca4c2b542"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 86,
+      "sha256": "697a62085d83620fbc07ec9b04da8695ae2401b1caf369ea077c6a03c62d2708"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "86915343265bf952edfbc1622617f4e47228f59820a7d8d5f8fbe9d46958809d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 124,
+      "sha256": "12c84aa2ee040cf13b5afffa87764a762bec9442b9001f5cb686c44c1dc35aec"
+    },
+    {
+      "inputs": [
+        {
+          "path": "abc120source.WAV",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 110,
+      "sha256": "f8314da234b9208b16478fe76e85a966cf9af04b16f95f2424137dc2589804c3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "abc120source.WAV",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 122,
+      "sha256": "6fdd9bebccb8f313e596c1a87088c86b466a2db36f4bc4d330f6d706b76f4d83"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 90,
+      "sha256": "04f48cc3a237c15d39143234adeaeabf1b4203e847688fdf16a04171a9121422"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/abc120source.WAV",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 78,
+      "sha256": "274fdfb88994935c35a1a5057dbd2f2410d1e219437ce8e9af5df9c7627431bc"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/abc120source.WAV",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 90,
+      "sha256": "94c51260f4edc7861a30ce40eeb097ea0bc2148ce07d3c43a9fbdcf6b0aa4978"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 60,
+      "sha256": "f16be1cd6544a724d9741f20f9c0d8204edd0b3898b7bc04df1263fcb9ef721d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 46,
+      "sha256": "ba290bab9fad1dbfc0bef0d7a84639d93bfa33e60c99fdd130c450f6c7ee6c51"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 58,
+      "sha256": "88b6fa455503d8de94531b0c30b991f67e7a14652e29a9d1c6f7a0b4e637c218"
+    },
+    {
+      "inputs": [
+        {
+          "path": "",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 60,
+      "sha256": "f16be1cd6544a724d9741f20f9c0d8204edd0b3898b7bc04df1263fcb9ef721d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 46,
+      "sha256": "ba290bab9fad1dbfc0bef0d7a84639d93bfa33e60c99fdd130c450f6c7ee6c51"
+    },
+    {
+      "inputs": [
+        {
+          "path": "",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 58,
+      "sha256": "88b6fa455503d8de94531b0c30b991f67e7a14652e29a9d1c6f7a0b4e637c218"
+    },
+    {
+      "inputs": [
+        {
+          "path": "//Dir///abc120.loop.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "8d65b25cf5af56e7a57a1ca0743e058986a0f1103088186ef8dfc4c04c3c6b0e"
+    },
+    {
+      "inputs": [
+        {
+          "path": "//Dir///abc120.loop.WAV",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 88,
+      "sha256": "33b98c16c3f41aed764b1ef26b8154bbe96e17b6fcb00e16c959176157b9621d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "//Dir///abc120.loop.WAV",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "8cc515a85952051521ac3ed31ddcb2b44bc7c33863723d39e0f2b8913272fe68"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/.hidden",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "7fe6200636b6899cd78294d00492ab04e436c01e00ab7547620eea1322cf5734"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/.hidden",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 82,
+      "sha256": "e377eb47d089333ee8f6ff6872b18389e569b6b42d00cb0ee53c65b5f0b1496d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/.hidden",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "ee8c2aa748f4b959186af9bd043720e4071369ff516366b6a156e617e94542f1"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/end.",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 76,
+      "sha256": "7543aab499d2fc130c042959966f9c466a87378fc60a50fa6c3c599770cc4d08"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/end.",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 64,
+      "sha256": "de2d40de6ad97c55fcf95e0b861b467c7af053ddb3f40c6e4cc97fa65cc752ae"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/end.",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 76,
+      "sha256": "46655dd58f693a55fa859db031030b3701193402d740db9c40224fd22e4f0ba5"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/a.",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 72,
+      "sha256": "9a0401e3e6c2e7653db6ea92e01a9625136fc3f2e90a2889d29d5f14ceee695e"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/a.",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 60,
+      "sha256": "d71a9681b9a1c083bc813ab2bc66a665e6d9290c5421a0471af01eaff54e8784"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/a.",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 72,
+      "sha256": "320de396c38442dc6a9e7f781f565813f40796fccd84b8998f98476501fbb913"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/..",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 74,
+      "sha256": "704f424bb281f8ca2a039cdd4b274acf22f27193982c4d39bad1e6539c2553a4"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/..",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 62,
+      "sha256": "bd2268dc0cc716175b9a66ed3e9a4ce0961445681db9f5310baccbfbc712301c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/..",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 74,
+      "sha256": "ee950ea3444b195c96f3f67657f5606004a550530d59ec015d6ffb08455379bc"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/a.wav/",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 80,
+      "sha256": "b8f3ade8d23881e662b1b0f2e966dc58fb6c5505311996da391316859c6c3cdc"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/a.wav/",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 68,
+      "sha256": "7bc88ae6c75ee1261108927686896fd916aabdb3e7e117aa6131fcea67bad7f1"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/a.wav/",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 80,
+      "sha256": "dfac3ad1c0ee4d11d37c901a72a6b7113f21784fadc7dfc54acda5ebdd18f597"
+    },
+    {
+      "inputs": [
+        {
+          "path": "x/y",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 66,
+      "sha256": "1d73ab16f3f3eea1c8e66a1401a4948b5c8f8cfe2273e2a87a9200e61410ad31"
+    },
+    {
+      "inputs": [
+        {
+          "path": "x/y",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 52,
+      "sha256": "a349610a5db514d3bee7b84c767a1f43a5361eb845915569b5f697faf57bbffe"
+    },
+    {
+      "inputs": [
+        {
+          "path": "x/y",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 64,
+      "sha256": "c6b22ff2a7e446267fc4ff98659c3a29161722b1ac558d78fdf7a4f0f2cdb097"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Boucles/Été.wav",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 88,
+      "sha256": "3cd1c72a52e352f4843c4268308b6d2e09b336aad77da5bea2b34798795bc7ed"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Boucles/Été.wav",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 76,
+      "sha256": "192971c0e51fa6846544ebe3e405fe5c54aeb9b1929a545c1decd03de8a1fad6"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Boucles/Été.wav",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 88,
+      "sha256": "9e910802335acd050a5bfae2b960f8b4586086e799d99b884ab4b809b79ad279"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/鼓/loop𝄞.aif",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 82,
+      "sha256": "dae96a46c888e5a2b0856ef989797c61be7e20a61316b16f8a14edf8109f8b9e"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/鼓/loop𝄞.aif",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 70,
+      "sha256": "c1c5da04f315bfe21d12bf14789b0ed6e0a8758936abc7277fdd42e3c3b679bd"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/鼓/loop𝄞.aif",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 82,
+      "sha256": "caf76c691201c3f29612240f7f80da8ba708fa059e1e3f4e948f028c499a43d1"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abįcd.aif",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 84,
+      "sha256": "f9e88aad283e0377bb9033647551355ccab43840024425e041792aaeec7675ae"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abįcd.aif",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 72,
+      "sha256": "e420ddabfeb13e3803bc15d6766e79d07cd9e57586e1971ad4dea1bf7bb06f53"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abįcd.aif",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 84,
+      "sha256": "1a763159b62149605b7b2a34fa189051b7658ace9c66a9810d05fcb7f3a68606"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd.wav",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 84,
+      "sha256": "ef76e5d6aa7127aee32c35c1021aef8029587425bc6d24249d327a8e2766c73f"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd.wav",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 72,
+      "sha256": "4c3debad7245e4ecde5a1d0a80b463d1cfd9e895e8e11309d8538f9d7cbbbaf2"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd.wav",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 84,
+      "sha256": "20e9c90ca69a1d3fce8a6661a6fae79995515a3cfeb7f187c1641e4f46bb6964"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 76,
+      "sha256": "ed7dad1ffec9c97b21245cab1f02dc13702e8ee8a6003099dd72f5665ed5dd08"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd",
+          "bank": "",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 64,
+      "sha256": "a4e8f473891c1152b5629f16fce34143f6029f01fe53d659f87a316ee5d505d8"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Dir/abĮcd",
+          "bank": "/bank/",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 76,
+      "sha256": "97cfaacc8caa20ebe45c1c0a65016f687b53aa40391e7a5a8d0490b6ed92f214"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": -1.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "764fc566a9392c70b932416d9d33c38610e69d048ed5ba7bc828eea97e4993f0"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": -1.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "7f8a1747f1ae1868930b960a2fb913bede3eb32848c5d75a78c6c133ecfc9c1c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": -1.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 92,
+      "sha256": "df4bdfb55c1767fd0bd7eeb816a523b531d7e78da4219bb8387d428b44048a0d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": -1.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "d8cfccb73f8d4caf404b95c22df16bb8e7fe8264e3ab971394df72f205cf4646"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": -0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "18fd89826ced5eff9a065368d4584bc49dc1a8b6377863137def94add3d6b374"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": -0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "8ead5c0870779a530af5ec7ffe4a135be055b4b8a06d8a787f3bad35cc57f568"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": -0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "5581d2cc6fed9ff893bc03bce23c25f18beca0a1a715e02e4f458b263b20d936"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": -0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "9fdb9b3dc2a40a3f6b007e4b97e97c1dd0c08cc313a62988826e6f1b2d0c90b8"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "764fc566a9392c70b932416d9d33c38610e69d048ed5ba7bc828eea97e4993f0"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "7f8a1747f1ae1868930b960a2fb913bede3eb32848c5d75a78c6c133ecfc9c1c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 92,
+      "sha256": "df4bdfb55c1767fd0bd7eeb816a523b531d7e78da4219bb8387d428b44048a0d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 0.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "d8cfccb73f8d4caf404b95c22df16bb8e7fe8264e3ab971394df72f205cf4646"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 9.999999747378752e-06,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "764fc566a9392c70b932416d9d33c38610e69d048ed5ba7bc828eea97e4993f0"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 9.999999747378752e-06,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "7f8a1747f1ae1868930b960a2fb913bede3eb32848c5d75a78c6c133ecfc9c1c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 9.999999747378752e-06,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 92,
+      "sha256": "df4bdfb55c1767fd0bd7eeb816a523b531d7e78da4219bb8387d428b44048a0d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 9.999999747378752e-06,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "d8cfccb73f8d4caf404b95c22df16bb8e7fe8264e3ab971394df72f205cf4646"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 0.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "1b649e0a04774dbecf5e69b462ae488bbe67cb44fd0c467dca907ff0d6325491"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 0.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "a5680434bf8bd5f47109878380ce36e798e7ca72d26119b7102d8f1f80e782e6"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 0.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 92,
+      "sha256": "545b20da4fabed71c2774bca48786caf20af14694e48468bf83d63ae838326df"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 0.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "71237082dd11cfb8936dda016471ec9517691a69bd45eec10dbf9d825a0790d3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 0.375,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "c831f4fbb2bca9844cb8454902db692d2d57713ff9a3210a1eb4878eecb89c77"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 0.375,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "fd91e472fb2a872d2d7c574043c2b7d8994e21fa18939e9cea519eb2b625e945"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 0.375,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 92,
+      "sha256": "e023a494659d1e6e214106996e0014e60090570e0f9b2559e19773b2457285db"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 0.375,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "1595f01e1470d7d86540d74288c90148d36f33d5b507df723037955696714f2d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 23.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "383f25428db5e2933c3afa926a7a2c469c624e3a57738e6b91fdcd2620484d12"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 23.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "29d881a7c4b3daf3ed939c2d414dcff7fb8472d09caf14b223348da3a33fdb13"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 23.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 94,
+      "sha256": "89c6a1a763ebafa927c56ef9f32335e8107fded25692730d9edc5cbdd189e787"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 23.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "f96fb9486a4ed1c2e7b7224c1f6a983dabd5173f1cd306a990b5642e78dd5e7d"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "75f9f25eb747d7f464ae00a88b5df9fb130bbd9efdbd3fd278da899ca4c2b542"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "0dec1adcf60268edf0a380c39506d3d15501f36a7705e9e0691ee1ab7da083d9"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "8aa4adf12fa763e4fe3072d280ae06b951c1dd1e663c438842f79d5c85e2ec14"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 120.125,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "d5ef52a802e4cf372c3d530e52d5f1c62be063d214459c9b436b0968a88765ba"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.13500213623047,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "dd434b8e992105ee9ddc4777ef9fc4893f4976cbc3afd2969b890d8ec86843e1"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 120.13500213623047,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "bd450d1977d8e52bccef83ac5c61f2f15a495cd8b893bc59dfba7c30d749fd91"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 120.13500213623047,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "b039192592b6514f58b0c0c27c2148db5eb3e53e162b197117f0b7b54d96c7a7"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 120.13500213623047,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "0a49943527bd903e0c713c5e0fcb0fa8ef57749413315f4e262d77d151caece7"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.1449966430664,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "dd434b8e992105ee9ddc4777ef9fc4893f4976cbc3afd2969b890d8ec86843e1"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 120.1449966430664,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "bd450d1977d8e52bccef83ac5c61f2f15a495cd8b893bc59dfba7c30d749fd91"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 120.1449966430664,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "b039192592b6514f58b0c0c27c2148db5eb3e53e162b197117f0b7b54d96c7a7"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 120.1449966430664,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "0a49943527bd903e0c713c5e0fcb0fa8ef57749413315f4e262d77d151caece7"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 999.9949951171875,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "b0cec863e54d071f0c66d5b56dfa0d2071df4d977da37cb1528c08362eef2ca0"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 999.9949951171875,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "0b2fb4f913a648862b1a2a55b64d94eb2a47263a7d4fbceb414e3d9109156d63"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 999.9949951171875,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 96,
+      "sha256": "59e33fb092a4577df59ee98b2fd507a425e07565ff1ee34927f217328099f9ea"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 999.9949951171875,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "29db556d9ac3c2c03685a11c8880f1ab350f36ba18679348307bb2be7a14c13f"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 1000.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "976617b6629a4f903b7544b16b1e21d9f0647aa22c420beffd06955e035672f3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 1000.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "7754a0abc5bb89decd7af9b94b689f825ea7aab5d548f5c1e93219c0889ded3a"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 1000.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "cd72345da90a1ec0544a858a3032549831fb49583702cbbc42ceb0b4d3c5df95"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 1000.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "601c120a6dee53cfed0a4fb94233b8f7d903f33497edb3779e956cedc9428e4c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 1000.0000610351562,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "976617b6629a4f903b7544b16b1e21d9f0647aa22c420beffd06955e035672f3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 1000.0000610351562,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "7754a0abc5bb89decd7af9b94b689f825ea7aab5d548f5c1e93219c0889ded3a"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 1000.0000610351562,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "cd72345da90a1ec0544a858a3032549831fb49583702cbbc42ceb0b4d3c5df95"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 1000.0000610351562,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "601c120a6dee53cfed0a4fb94233b8f7d903f33497edb3779e956cedc9428e4c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 1300.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "976617b6629a4f903b7544b16b1e21d9f0647aa22c420beffd06955e035672f3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ",",
+          "target_tempo": 1300.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "7754a0abc5bb89decd7af9b94b689f825ea7aab5d548f5c1e93219c0889ded3a"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "",
+          "target_tempo": 1300.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "cd72345da90a1ec0544a858a3032549831fb49583702cbbc42ceb0b4d3c5df95"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": "٫",
+          "target_tempo": 1300.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 100,
+      "sha256": "601c120a6dee53cfed0a4fb94233b8f7d903f33497edb3779e956cedc9428e4c"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 12,
+      "sha256": "3414421b183188342209566fad4e0c0723070b4030630dde685ba70281e92725"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 1,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "7fd217b282fc64593bea16270fb20e738592d037a9d380d4452de82b91d0b4a3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 1,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "a725f449d799710483b8565362a299382e43723490dd44465a7542851a550536"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.000001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 12,
+      "sha256": "3414421b183188342209566fad4e0c0723070b4030630dde685ba70281e92725"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.000001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 1,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "7fd217b282fc64593bea16270fb20e738592d037a9d380d4452de82b91d0b4a3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.000001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 1,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "a725f449d799710483b8565362a299382e43723490dd44465a7542851a550536"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.00001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "08bd57031a244e7062cffe465b2002765c7ff75f08a4fd22eb81a0496a71d963"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.00001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 1,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "7fd217b282fc64593bea16270fb20e738592d037a9d380d4452de82b91d0b4a3"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.00001,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 1,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 98,
+      "sha256": "a725f449d799710483b8565362a299382e43723490dd44465a7542851a550536"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": -2147483648,
+          "mode": 2147483647,
+          "semitones": -127,
+          "cents": -100,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 148,
+      "sha256": "04ecf80b7384fbfa68a9b6b43f097d1e1e5dd2e69dceaf97a599242eccbd60e4"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 1,
+          "mode": 2,
+          "semitones": -127,
+          "cents": -100,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 110,
+      "sha256": "d160413a831aa3dfdad18940fb4c7efa6fca04bf1fefcfb53f898bd0e42357de"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": -1,
+          "mode": -1,
+          "semitones": -127,
+          "cents": -100,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 114,
+      "sha256": "295cb5f5c7a66aa4b6e833f3494e04596b0d72fa6f4d772fc6b1a7b4283dccbc"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": false,
+          "clear": true
+        }
+      ],
+      "queries": 1,
+      "compared_bytes": 12,
+      "sha256": "3414421b183188342209566fad4e0c0723070b4030630dde685ba70281e92725"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 130.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 3,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": false
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 130.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 3,
+          "semitones": 7,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": false,
+          "clear": false
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 7,
+          "cents": 0,
+          "attached": false,
+          "clear": true
+        }
+      ],
+      "queries": 5,
+      "compared_bytes": 404,
+      "sha256": "b44e3e2bf2ed527ae9617c3a963d44a0cc4fd120c91fe26557b92d42f5e29e7a"
+    },
+    {
+      "inputs": [
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": false
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 1,
+          "cents": 0,
+          "attached": true,
+          "clear": false
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": false
+        },
+        {
+          "path": "/Kit/abc120source.WAV",
+          "bank": "bank-A",
+          "separator": ".",
+          "target_tempo": 120.0,
+          "file_tempo": 120.0,
+          "algorithm": 0,
+          "mode": 1,
+          "semitones": 0,
+          "cents": 0,
+          "attached": true,
+          "clear": true
+        }
+      ],
+      "queries": 5,
+      "compared_bytes": 232,
+      "sha256": "7e0efe0340462c1242d954534e22569f3014c5a2bd37a329dabaf48638c0899a"
+    }
+  ],
+  "platform": "aarch64-linux-qemu"
+}

@@ -1,5 +1,6 @@
 #include "OriginalProgramSampleTransform.h"
 #include "OriginalScannedNumber.h"
+#include "OriginalLegacyPath.h"
 
 #include <cmath>
 #include <limits>
@@ -20,8 +21,7 @@ int32_t processor_mode(int32_t algorithm, int32_t mode) noexcept {
 } // namespace
 
 double original_sample_tempo(std::u16string_view path, double program_tempo) noexcept {
-    const auto slash = path.rfind(u'/');
-    auto name = slash == std::u16string_view::npos ? path : path.substr(slash + 1);
+    auto name = original_path::basename(path);
     if (name.size() >= 3) name.remove_prefix(3);
     const auto start = name.find_first_of(u"0123456789.");
     if (start == std::u16string_view::npos) return program_tempo;
