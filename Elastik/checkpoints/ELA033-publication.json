@@ -1,0 +1,43 @@
+{
+  "checkpoint": "ELA033",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "public_repository": "stefanwul-hub/SophistryARM",
+  "branch": "codex/sophistry-native-checkpoints",
+  "public_checkpoint_commit": "12a457250f2945dae389eec5591baf50ea6f706a",
+  "public_checkpoint_tree": "49d0df5ddc0102984cd30a7008a294f1ebda6064",
+  "source_snapshot_commit": "24bc912813f437c9a52af6d64e2f7ed2a11c4a8f",
+  "changed_paths_confined_to": "Elastik/",
+  "changed_paths": 30,
+  "full_checkpoint": {
+    "path": "Elastik-ELA033-complet-checkpoint.zip",
+    "bytes": 9005597,
+    "sha256": "14c597bad629639c8fa8dd82b8284362eb56f90332270b5f7a274be749641da0",
+    "entries": 693,
+    "zip_crc_verified": true,
+    "url": "https://raw.githubusercontent.com/stefanwul-hub/SophistryARM/12a457250f2945dae389eec5591baf50ea6f706a/Elastik/Elastik-ELA033-complet-checkpoint.zip",
+    "manifest_entries_verified": 692,
+    "download_matches_local_bytes": true,
+    "compiled_and_replayed_from_download": true,
+    "replayed_key_sequences": 122,
+    "replayed_key_queries": 130,
+    "original_prepared_key_cases_reproduced_from_download": 6
+  },
+  "original_i386_executed_in_this_checkpoint": true,
+  "original_installer_available_in_current_workspace": true,
+  "original_render_cache_key_and_non_null_getter_cache_ported": true,
+  "key_sequences": 122,
+  "key_queries": 130,
+  "key_comparison_bytes": 11122,
+  "matching_platforms": [
+    "x86-64",
+    "ARM64 under QEMU",
+    "ASan+UBSan"
+  ],
+  "prepared_sample_key_connected": true,
+  "prepared_sample_key_cases": 6,
+  "ELA025_unchanged_regression_cases": 65,
+  "native_pending_active_job_controller_ported": false,
+  "native_audio_unit_available": false,
+  "macos_executed": false
+}
