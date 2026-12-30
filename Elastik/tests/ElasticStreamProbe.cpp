@@ -73,8 +73,9 @@ bool run() {
     if (std::fread(config, sizeof(float), 3, stdin) != 3 || std::fread(&count, sizeof(int), 1, stdin) != 1 || count < 0 || count > 4096) return false;
     const int block = header[0], channels = header[1];
     ElasticClassicStream stream;
-    if (!stream.initialize(block, channels, config[0], header[2], config[1], config[2]) ||
-        !write(stream.adjusted_stretch()) || !snapshot(stream, channels)) return false;
+    const bool initialized = header[3] ? stream.initialize_preserving_stretch(block, channels, config[0], header[2], config[1], config[2]) :
+                                        stream.initialize(block, channels, config[0], header[2], config[1], config[2]);
+    if (!initialized || !write(header[3] ? stream.state().pitch : stream.adjusted_stretch()) || !snapshot(stream, channels)) return false;
     for (int command = 0; command < count; ++command) {
         int action, frames;
         if (std::fread(&action, sizeof(int), 1, stdin) != 1 || std::fread(&frames, sizeof(int), 1, stdin) != 1 || frames < 0 || frames > stream.capacity()) return false;

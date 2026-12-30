@@ -9,6 +9,16 @@ namespace elastik_state {
 
 bool ElasticClassicStream::initialize(int block_frames, int channels, float sample_rate, int quality_mode,
                                      float stretch, float pitch) {
+    return initialize_with_policy(block_frames, channels, sample_rate, quality_mode, stretch, pitch, false);
+}
+
+bool ElasticClassicStream::initialize_preserving_stretch(int block_frames, int channels, float sample_rate,
+    int quality_mode, float stretch, float pitch) {
+    return initialize_with_policy(block_frames, channels, sample_rate, quality_mode, stretch, pitch, true);
+}
+
+bool ElasticClassicStream::initialize_with_policy(int block_frames, int channels, float sample_rate,
+    int quality_mode, float stretch, float pitch, bool preserve_stretch) {
     const float product = stretch * pitch;
     if (block_frames < 1 || block_frames > 4096 || channels < 1 || channels > 2 || quality_mode < 0 || quality_mode > 2 ||
         !std::isfinite(sample_rate) || sample_rate <= 0.0f || !std::isfinite(stretch) || !std::isfinite(pitch) ||
@@ -25,8 +35,8 @@ bool ElasticClassicStream::initialize(int block_frames, int channels, float samp
     state.output_hop = static_cast<int>(static_cast<float>(state.input_hop) * product) & ~1;
     state.product = static_cast<float>(state.output_hop) / static_cast<float>(state.input_hop);
     state.inverse_product = 1.0f / state.product;
-    state.pitch = pitch;
-    state.inverse_pitch = 1.0f / pitch;
+    state.pitch = preserve_stretch ? (1.0f / stretch) * state.product : pitch;
+    state.inverse_pitch = 1.0f / state.pitch;
     state.block_frames = block_frames;
     state.output_position = (1 - (state.window / 2) / state.input_hop) * state.output_hop - state.window / 2;
     updated.channels_ = channels;

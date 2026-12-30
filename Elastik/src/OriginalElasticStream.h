@@ -22,6 +22,10 @@ public:
     // Invalid initialization preserves the previous stream.
     bool initialize(int block_frames, int channels, float sample_rate, int quality_mode,
                     float stretch, float pitch);
+    // Alternate original setter 0x290906: quantize the pitch rather than the
+    // duration. Used by the offline factory interface's virtual slot 0x18.
+    bool initialize_preserving_stretch(int block_frames, int channels, float sample_rate, int quality_mode,
+                                      float stretch, float pitch);
     float adjusted_stretch() const noexcept { return state_.product * state_.inverse_pitch; }
     int required_frames() const noexcept;
     // 0: a complete block was written; -1: not ready/EOF; -2: invalid input.
@@ -40,6 +44,8 @@ public:
     int capacity() const noexcept { return capacity_; }
 
 private:
+    bool initialize_with_policy(int block_frames, int channels, float sample_rate, int quality_mode,
+                                float stretch, float pitch, bool preserve_stretch);
     bool append(const float* const* input, int frames);
     bool step();
     void emit(float* const* output, int frames);

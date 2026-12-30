@@ -1,0 +1,867 @@
+{
+  "checkpoint": "ELA032",
+  "platform": "aarch64-linux-qemu",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "sequences": 8,
+  "commands": 172,
+  "ready_blocks": 112,
+  "partial_frames": 2900,
+  "compared_bytes": 58077068,
+  "native_validation_checks": 19,
+  "original_constructor_setter_append_process_output_drain_executed": true,
+  "original_resampler_and_all_five_spectral_stages_executed": true,
+  "dsp_fixture_supplied": false,
+  "cpu_feature_binding": "Gestalt ppcf -> zero; original portable dispatch executes",
+  "preserve_stretch": true,
+  "scope": "fixed-ratio classic streaming, mono/stereo, default phase mode and mid/side stereo",
+  "host_bindings": [
+    "allocation",
+    "memset/memcpy/memmove",
+    "div",
+    "sin/cos/sinf/cosf/atan2f/floorf/ceilf/ceil",
+    "Gestalt"
+  ],
+  "audio_unit_built": false,
+  "cases": [
+    {
+      "block_frames": 512,
+      "channels": 2,
+      "sample_rate": 44100.0,
+      "quality_mode": 0,
+      "stretch": 1.0,
+      "pitch": 1.4983071088790894,
+      "preserve_stretch": true,
+      "pattern": 3,
+      "input_frames": 6655,
+      "commands": 16,
+      "command_schedule": [
+        [
+          0,
+          3076
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1541
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1527
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          511
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 11,
+      "not_ready_calls": 3,
+      "partial_frames": 504,
+      "compared_bytes": 5194628,
+      "sha256": "2f3d6ee32c6d4afbddbb15c9bf55030efa4111ca699ae743d9754687e5b932ee"
+    },
+    {
+      "block_frames": 512,
+      "channels": 2,
+      "sample_rate": 48000.0,
+      "quality_mode": 1,
+      "stretch": 1.3333333730697632,
+      "pitch": 1.0,
+      "preserve_stretch": true,
+      "pattern": 2,
+      "input_frames": 6150,
+      "commands": 19,
+      "command_schedule": [
+        [
+          0,
+          2056
+        ],
+        [
+          0,
+          2047
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2040
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 15,
+      "not_ready_calls": 2,
+      "partial_frames": 510,
+      "compared_bytes": 12072844,
+      "sha256": "a62e7c934f8e6f4befecf9d521585d937bb18be3a8db6800e2e40322af7adaa8"
+    },
+    {
+      "block_frames": 511,
+      "channels": 2,
+      "sample_rate": 44100.0,
+      "quality_mode": 2,
+      "stretch": 0.7300000190734863,
+      "pitch": 1.25,
+      "preserve_stretch": true,
+      "pattern": 3,
+      "input_frames": 8093,
+      "commands": 18,
+      "command_schedule": [
+        [
+          0,
+          3200
+        ],
+        [
+          0,
+          638
+        ],
+        [
+          0,
+          213
+        ],
+        [
+          0,
+          424
+        ],
+        [
+          0,
+          646
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          631
+        ],
+        [
+          0,
+          639
+        ],
+        [
+          0,
+          639
+        ],
+        [
+          0,
+          638
+        ],
+        [
+          0,
+          425
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 10,
+      "not_ready_calls": 6,
+      "partial_frames": 482,
+      "compared_bytes": 5732588,
+      "sha256": "920aa6e1ae590ecc4a5449b97a2cf6b04f71bfb9727125e2bc22ab34cf9a9158"
+    },
+    {
+      "block_frames": 512,
+      "channels": 1,
+      "sample_rate": 44100.0,
+      "quality_mode": 0,
+      "stretch": 0.7310000061988831,
+      "pitch": 0.25,
+      "preserve_stretch": true,
+      "pattern": 1,
+      "input_frames": 7386,
+      "commands": 20,
+      "command_schedule": [
+        [
+          0,
+          2299
+        ],
+        [
+          0,
+          763
+        ],
+        [
+          0,
+          169
+        ],
+        [
+          0,
+          339
+        ],
+        [
+          0,
+          771
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          756
+        ],
+        [
+          0,
+          763
+        ],
+        [
+          0,
+          509
+        ],
+        [
+          0,
+          763
+        ],
+        [
+          0,
+          254
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 10,
+      "not_ready_calls": 8,
+      "partial_frames": 274,
+      "compared_bytes": 5048728,
+      "sha256": "95b7973fcf75f72d3d593c82ed23eee0a75510d90e2fe114dc7022b75c800e2f"
+    },
+    {
+      "block_frames": 512,
+      "channels": 2,
+      "sample_rate": 44100.0,
+      "quality_mode": 0,
+      "stretch": 0.6100000143051147,
+      "pitch": 4.0,
+      "preserve_stretch": true,
+      "pattern": 3,
+      "input_frames": 12628,
+      "commands": 21,
+      "command_schedule": [
+        [
+          0,
+          6155
+        ],
+        [
+          0,
+          1019
+        ],
+        [
+          0,
+          340
+        ],
+        [
+          0,
+          684
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1014
+        ],
+        [
+          0,
+          1022
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          0,
+          341
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 14,
+      "not_ready_calls": 5,
+      "partial_frames": 320,
+      "compared_bytes": 6652132,
+      "sha256": "9b1199eccafe14ab0f3040ff2d951cc693eea018311653274c98c32e44105f14"
+    },
+    {
+      "block_frames": 512,
+      "channels": 2,
+      "sample_rate": 44100.0,
+      "quality_mode": 0,
+      "stretch": 0.10000000149011612,
+      "pitch": 1.0,
+      "preserve_stretch": true,
+      "pattern": 2,
+      "input_frames": 53728,
+      "commands": 25,
+      "command_schedule": [
+        [
+          0,
+          16328
+        ],
+        [
+          0,
+          5100
+        ],
+        [
+          0,
+          1700
+        ],
+        [
+          0,
+          3400
+        ],
+        [
+          0,
+          5107
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5092
+        ],
+        [
+          0,
+          5101
+        ],
+        [
+          0,
+          5100
+        ],
+        [
+          0,
+          5100
+        ],
+        [
+          0,
+          1700
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 10,
+      "not_ready_calls": 13,
+      "partial_frames": 184,
+      "compared_bytes": 7895660,
+      "sha256": "96142443898a678e21f8b042eeb02b63ca340c2d5ba34cf50362564ae533e8af"
+    },
+    {
+      "block_frames": 512,
+      "channels": 2,
+      "sample_rate": 44100.0,
+      "quality_mode": 0,
+      "stretch": 10.0,
+      "pitch": 1.0,
+      "preserve_stretch": true,
+      "pattern": 3,
+      "input_frames": 1493,
+      "commands": 34,
+      "command_schedule": [
+        [
+          0,
+          1152
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          71
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 28,
+      "not_ready_calls": 4,
+      "partial_frames": 384,
+      "compared_bytes": 10668724,
+      "sha256": "2434b18374d04e484410e7fec05ee79e09d15de8cb161f9c17318883fac34e38"
+    },
+    {
+      "block_frames": 257,
+      "channels": 1,
+      "sample_rate": 22050.0,
+      "quality_mode": 1,
+      "stretch": 1.0,
+      "pitch": 0.75,
+      "preserve_stretch": true,
+      "pattern": 3,
+      "input_frames": 3848,
+      "commands": 19,
+      "command_schedule": [
+        [
+          0,
+          1544
+        ],
+        [
+          0,
+          768
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          761
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          768
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "ready_blocks": 14,
+      "not_ready_calls": 3,
+      "partial_frames": 242,
+      "compared_bytes": 4811764,
+      "sha256": "4a5438e697a8acfd4adc399f39efe9ee2fc4266b91ade0fc8c4d867d1bd9541f"
+    }
+  ]
+}

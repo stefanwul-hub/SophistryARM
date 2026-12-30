@@ -19,5 +19,5 @@ def wire(case):
         commands.append(struct.pack('<2i', action, frames) + b''.join(
             signal(first, frames, channel, case['pattern']) for channel in range(case['channels'])))
         first += frames
-    return struct.pack('<4i3fi', case['block_frames'], case['channels'], case['quality_mode'], 0,
+    return struct.pack('<4i3fi', case['block_frames'], case['channels'], case['quality_mode'], int(case.get('preserve_stretch', False)),
                        case['sample_rate'], case['stretch'], case['pitch'], len(commands)) + b''.join(commands)

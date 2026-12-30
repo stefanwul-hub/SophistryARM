@@ -1,0 +1,149 @@
+{
+  "checkpoint": "ELA032",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "1f47d04",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "one_i386_execution_per_fixture_shared_by_native_builds": true,
+  "offline_sequences": 16,
+  "offline_rendered_frames": 38479,
+  "offline_PCM_values": 75228,
+  "offline_comparison_bytes": 335868,
+  "voice_readback_sequences": 12,
+  "offline_native_validation_checks": 12,
+  "pitch_quantization_state_sequences": 8,
+  "pitch_quantization_compared_bytes": 58077068,
+  "pitch_quantization_native_validation_checks": 19,
+  "fixed_pitch_ELA031_golden_regressions": 23,
+  "original_shorter_than_requested_results_preserved": [
+    {
+      "case": 3,
+      "expected": 5462,
+      "rendered": 5456,
+      "missing_frames": 6
+    },
+    {
+      "case": 4,
+      "expected": 8193,
+      "rendered": 8192,
+      "missing_frames": 1
+    },
+    {
+      "case": 5,
+      "expected": 3150,
+      "rendered": 3148,
+      "missing_frames": 2
+    },
+    {
+      "case": 9,
+      "expected": 5462,
+      "rendered": 5460,
+      "missing_frames": 2
+    },
+    {
+      "case": 10,
+      "expected": 8193,
+      "rendered": 8192,
+      "missing_frames": 1
+    }
+  ],
+  "factory_selectors_connected": [
+    2,
+    3
+  ],
+  "classic_quality_modes_used": [
+    0,
+    1
+  ],
+  "worker_DSP_fixture_used": false,
+  "original_factory_and_proxy_and_pitch_setter_executed": true,
+  "source_PCM_fixture_used": true,
+  "source_fixture": "numeric signal at original file-reader boundary; no external music or private bank data",
+  "worker_source_and_spectral_FFT_resampler_sources_unchanged": [
+    "src/OriginalProgramSampleRender.cpp",
+    "src/OriginalProgramSampleRender.h",
+    "src/OriginalProgramSampleTransform.cpp",
+    "src/OriginalElasticSpectral.cpp",
+    "src/OriginalElasticFrames.cpp",
+    "src/OriginalElasticResampler.cpp",
+    "src/OriginalElasticFft.cpp"
+  ],
+  "source_plan_api_difference": "native caller plan stays const; adjusted pitch is stored in the owned processor",
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "host_bindings": [
+    "GN object/ownership/lock runtime",
+    "source-file reader and in-memory writer",
+    "libc allocation and memory",
+    "libm and div",
+    "Gestalt ppcf -> zero"
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA032/OriginalClassicSampleProcessor-arm64-macos.o",
+      "bytes": 158760,
+      "sha256": "82628bf77f922164068d7649ab5a72b8e3d5e71aa7e5ab43b6e562f543a9282a",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA032/OriginalElasticStream-arm64-macos.o",
+      "bytes": 384016,
+      "sha256": "c650a08b4ea7da95f275eb7fdeac99856387e6132466f3b5007e81787db01023",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 7,
+  "new_functions": [
+    "002e6442",
+    "002e646a",
+    "002e6492",
+    "002e64a6"
+  ],
+  "total_selected_functions": 672,
+  "live_cache_and_mapping_replacement_connected": false,
+  "other_processor_selectors_ported": false,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

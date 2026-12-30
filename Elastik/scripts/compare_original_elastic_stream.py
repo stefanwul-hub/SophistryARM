@@ -29,14 +29,17 @@ class StreamOracle(SpectralOracle):
         self.put(destination, 0)
         self.finish(0)
 
-    def configure(self, block, channels, rate, quality, stretch, pitch):
+    def configure(self, block, channels, rate, quality, stretch, pitch, preserve_stretch=False):
         self.heap = 0x1000000
         self.uc.mem_write(OUTER, bytes(0x300))
         self.put(0x3d9ecc, 0)
         self.call_packed(0x2910a0, struct.pack('<3IfI', OUTER, block, channels, rate, quality))
         assert self.word(0x3d3ea0) == 0x2ad7ea
-        self.uc.mem_write(STRETCH, struct.pack('<f', stretch))
-        assert self.call_packed(0x2906f4, struct.pack('<2If', OUTER, STRETCH, pitch)) == 0
+        self.uc.mem_write(STRETCH, struct.pack('<f', pitch if preserve_stretch else stretch))
+        if preserve_stretch:
+            assert self.call_packed(0x290906, struct.pack('<IfI', OUTER, stretch, STRETCH)) == 0
+        else:
+            assert self.call_packed(0x2906f4, struct.pack('<2If', OUTER, STRETCH, pitch)) == 0
         self.channels, self.block = channels, block
         self.put(INPUTS, *(SAMPLES + channel * 0x20000 for channel in range(channels)))
         self.put(OUTPUTS, *(OUTPUT + channel * 0x10000 for channel in range(channels)))
@@ -93,7 +96,7 @@ def cases():
     yield 4096, 2, 192000.0, 0, 1.2, 1.0, 3
 
 
-def compare(binary, probe, prefix, platform, limit=None, additional_probes=()):
+def compare(binary, probe, prefix, platform, limit=None, additional_probes=(), preserve_stretch=False):
     oracle = StreamOracle(binary)
     probes = [(platform, NativeProbe(prefix + [str(probe.resolve())], persistent=False, timeout_seconds=120))]
     probes += [(name, NativeProbe(command, timeout_seconds=120)) for name, command, _ in additional_probes]
@@ -101,7 +104,7 @@ def compare(binary, probe, prefix, platform, limit=None, additional_probes=()):
     for index, (block, channels, rate, quality, stretch, pitch, pattern) in enumerate(cases()):
         if limit and index >= limit: break
         stretch, pitch = float32(stretch), float32(pitch)
-        initial = oracle.configure(block, channels, rate, quality, stretch, pitch)
+        initial = oracle.configure(block, channels, rate, quality, stretch, pitch, preserve_stretch)
         expected = bytearray(initial)
         commands = []
         spans = [(0, len(initial), 'initial')]
@@ -141,7 +144,7 @@ def compare(binary, probe, prefix, platform, limit=None, additional_probes=()):
                 command(2, 0)
                 break
         else: raise ValueError('Tail did not finish')
-        wire = struct.pack('<4i3fi', block, channels, quality, 0, rate, stretch, pitch, len(commands)) + b''.join(commands)
+        wire = struct.pack('<4i3fi', block, channels, quality, int(preserve_stretch), rate, stretch, pitch, len(commands)) + b''.join(commands)
         for probe_platform, native in probes:
             actual = native.run(wire, len(expected))
             if actual.returncode or actual.stdout != expected:
@@ -154,7 +157,7 @@ def compare(binary, probe, prefix, platform, limit=None, additional_probes=()):
                 Path('work/ela031/mismatch-wire.bin').write_bytes(wire)
                 raise ValueError(f'case {index}, {probe_platform}: {where}, offset {offset}: {expected[at:at+48].hex()} vs {actual.stdout[at:at+48].hex()}, bytes {len(expected)}/{len(actual.stdout)}, rc {actual.returncode}, {actual.stderr!r}')
         results.append({'block_frames': block, 'channels': channels, 'sample_rate': rate, 'quality_mode': quality,
-                        'stretch': stretch, 'pitch': pitch, 'pattern': pattern, 'input_frames': first,
+                        'stretch': stretch, 'pitch': pitch, 'preserve_stretch': preserve_stretch, 'pattern': pattern, 'input_frames': first,
                         'commands': len(commands), 'command_schedule': [struct.unpack_from('<2i', c) for c in commands], 'ready_blocks': ready, 'not_ready_calls': not_ready,
                         'partial_frames': partial, 'compared_bytes': len(expected), 'sha256': hashlib.sha256(expected).hexdigest()})
         print(f'case {index}, quality {quality}, stretch {stretch}, pitch {pitch}: match, {len(commands)} calls', flush=True)
@@ -169,6 +172,7 @@ def compare(binary, probe, prefix, platform, limit=None, additional_probes=()):
             'original_constructor_setter_append_process_output_drain_executed': True,
             'original_resampler_and_all_five_spectral_stages_executed': True,
             'dsp_fixture_supplied': False, 'cpu_feature_binding': 'Gestalt ppcf -> zero; original portable dispatch executes',
+            'preserve_stretch': preserve_stretch,
             'scope': 'fixed-ratio classic streaming, mono/stereo, default phase mode and mid/side stereo',
             'host_bindings': ['allocation', 'memset/memcpy/memmove', 'div', 'sin/cos/sinf/cosf/atan2f/floorf/ceilf/ceil', 'Gestalt'],
             'audio_unit_built': False, 'cases': results}

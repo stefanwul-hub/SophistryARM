@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the saved ELA031 i386 streaming results without the original image."""
+"""Replay the saved ELA031/ELA032 i386 streaming results without the original image."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ from native_probe import NativeProbe
 
 def replay(reference, probe, prefix, platform):
     report = json.loads(reference.read_text())
-    if report['checkpoint'] != 'ELA031' or report['original_i386_sha256'] != '5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920':
+    if report['checkpoint'] not in {'ELA031', 'ELA032'} or report['original_i386_sha256'] != '5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920':
         raise ValueError('Expected an ELA031 original streaming report')
     native = NativeProbe(prefix + [str(probe.resolve())], timeout_seconds=120)
     results = []
@@ -25,7 +25,7 @@ def replay(reference, probe, prefix, platform):
     result = native.run(struct.pack('<4i', 0, 0, 0, 0), 8)
     assert result.returncode == 0 and struct.unpack('<2i', result.stdout) == (19, 19)
     native.close()
-    return {'checkpoint': 'ELA031', 'platform': platform, 'original_i386_executed_in_this_run': False,
+    return {'checkpoint': report['checkpoint'], 'platform': platform, 'original_i386_executed_in_this_run': False,
             'reference_report_sha256': hashlib.sha256(reference.read_bytes()).hexdigest(),
             'sequences': len(results), 'compared_bytes': sum(case['compared_bytes'] for case in results),
             'native_validation_checks': 19, 'cases': results}
