@@ -30,7 +30,7 @@ bool validation() {
     const auto history = frames.input_history();
     const auto overlap = frames.overlap_history();
     for (const std::array<int, 3> shape : {std::array<int, 3>{0, 4, 4}, {15, 4, 4}, {65536, 4, 4},
-                                          {16, 0, 4}, {16, 17, 4}, {16, 4, 0}, {16, 4, 9}}) {
+                                          {16, 0, 4}, {16, 17, 4}, {16, 4, 0}, {16, 4, 17}}) {
         passed += !frames.initialize(shape[0], shape[1], shape[2]);
     }
     passed += !frames.analyze(nullptr, 4);

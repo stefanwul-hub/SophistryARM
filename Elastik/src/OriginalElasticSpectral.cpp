@@ -28,7 +28,7 @@ float angle(float imaginary, float real) noexcept {
 
 bool ElasticClassicSpectral::initialize(int window, int input_hop, int output_hop, int channels) {
     if (window < 16 || window > 32768 || (window & (window - 1)) || input_hop < 1 || input_hop > window ||
-        output_hop < 1 || output_hop > window / 2 || channels < 1 || channels > 4) return false;
+        output_hop < 1 || output_hop >= window || channels < 1 || channels > 4) return false;
     const float ratio = static_cast<float>(output_hop) / static_cast<float>(input_hop);
     if (ratio < 0.03125f || ratio > 32.0f) return false;
     ElasticClassicSpectral updated;

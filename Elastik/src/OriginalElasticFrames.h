@@ -13,7 +13,7 @@ class ElasticSpectralFrames {
 public:
     // The original classic core uses twice the window size for the real FFT.
     // This interface accepts windows 16..32768, input hops 1..window and
-    // output hops 1..window/2. Rejected configurations preserve existing state.
+    // output hops 1..window-1. Rejected configurations preserve existing state.
     bool initialize(int window_frames, int input_hop, int output_hop);
     void reset() noexcept;
     std::optional<std::vector<float>> analyze(const float* input, std::size_t frames);

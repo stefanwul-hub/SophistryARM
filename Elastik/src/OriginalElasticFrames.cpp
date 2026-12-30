@@ -9,7 +9,7 @@ namespace elastik_state {
 
 bool ElasticSpectralFrames::initialize(int window_frames, int input_hop, int output_hop) {
     if (window_frames < 16 || window_frames > 32768 || (window_frames & (window_frames - 1)) ||
-        input_hop < 1 || input_hop > window_frames || output_hop < 1 || output_hop > window_frames / 2) return false;
+        input_hop < 1 || input_hop > window_frames || output_hop < 1 || output_hop >= window_frames) return false;
     ElasticSpectralFrames updated;
     if (!updated.fft_.initialize(window_frames * 2)) return false;
     updated.window_frames_ = window_frames;

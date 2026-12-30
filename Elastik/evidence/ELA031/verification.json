@@ -1,0 +1,131 @@
+{
+  "checkpoint": "ELA031",
+  "date": "2026-12-30",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "52be54952d9e97a5337277615ff6a5f40acad857",
+  "original_installer_available_in_current_workspace": true,
+  "original_installer_sha256": "e72aa430ddb833de7e50d4157962caf45d8f75da105d68969cfad5a0b56c6939",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_i386_executed_in_this_checkpoint": true,
+  "probe_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "one_original_execution_per_fixture_shared_by_all_three_native_builds": true,
+  "matching_stream_reports_except_platform": true,
+  "stream_sequences": 23,
+  "stream_commands": 1495,
+  "stream_pcm_values": 369260,
+  "stream_compared_bytes": 295317872,
+  "initial_configuration_cases": 24,
+  "configuration_compared_bytes": 21383808,
+  "native_validation_checks": 19,
+  "minimum_block_frames_case_commands": 1028,
+  "test_harness_tail_call_limit_corrected": true,
+  "test_harness_limit_detail": "100 calls were insufficient to drain a 1-frame output block; bound now derives from buffered output and tail length; probe accepts 4096 calls",
+  "DSP_modified_to_resolve_harness_limit": false,
+  "original_DSP_replaced_by_fixture": false,
+  "compared_state": [
+    "wrapper counters and quantized ratios",
+    "resampler state",
+    "pending input/output",
+    "all classic-core arrays and channel histories",
+    "output buffers including not-ready guards"
+  ],
+  "core_ELA029_golden_regression": {
+    "platform": "linux-x86_64",
+    "sequences": 36,
+    "compared_bytes": 445383552,
+    "endpoint_sequences": 4,
+    "validation_compared_bytes": 190364
+  },
+  "frame_ELA028_original_regression": {
+    "platform": "linux-x86_64",
+    "sequences": 27,
+    "cases_identical_to_archived_report": true
+  },
+  "compiler_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "host_flags": [
+    "-O2",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-fno-tree-vectorize",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "macos_compile_flags": [
+    "-target",
+    "aarch64-macos",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-c"
+  ],
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA031/OriginalElasticFrames-arm64-macos.o",
+      "bytes": 161928,
+      "sha256": "ae1c68e06c933db638009d0d3c507a28093d9da1f1486a04812732cbcd7cbad5",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA031/OriginalElasticSpectral-arm64-macos.o",
+      "bytes": 338384,
+      "sha256": "5915b54f9b85be9977884ce45d19ca2e8e473ff0d2a3fe505b17177c8c500f8e",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA031/OriginalElasticStream-arm64-macos.o",
+      "bytes": 382656,
+      "sha256": "6ea95286e9b40fdeb6d557ec2f95d5516fe5203944fd00f6e422d6d4437b48fc",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "selected_functions": 9,
+  "new_functions_selected": 3,
+  "total_selected_functions": 668,
+  "host_bindings": [
+    "allocation",
+    "memset/memcpy/memmove",
+    "div",
+    "sin/cos/sinf/cosf/atan2f/floorf/ceilf/ceil",
+    "Gestalt"
+  ],
+  "scope": "fixed-ratio classic streaming, mono/stereo, default phase mode and mid/side stereo",
+  "input_api_difference": "native const input is preserved; original stereo resampling temporarily modifies and restores caller samples",
+  "macos_executed": false,
+  "audio_unit_built": false
+}

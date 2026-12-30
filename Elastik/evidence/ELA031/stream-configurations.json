@@ -1,0 +1,182 @@
+{
+  "checkpoint": "ELA031",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "platforms": [
+    "linux-x86_64",
+    "aarch64-linux-qemu",
+    "linux-x86_64-asan-ubsan"
+  ],
+  "configuration_only": true,
+  "sequences": 24,
+  "compared_bytes": 21383808,
+  "cases": [
+    {
+      "rate": 31999.0,
+      "quality_mode": 0,
+      "window": 1024,
+      "compared_bytes": 118896,
+      "sha256": "a7b2641a47163a0c73fcc226d91f74c8af3283633b59bd154a379dc1d6ee80c3"
+    },
+    {
+      "rate": 31999.0,
+      "quality_mode": 1,
+      "window": 2048,
+      "compared_bytes": 237680,
+      "sha256": "930c90b296146645f6cbcef9b2567ad82209556d8ce1a8991d43b8e763809a14"
+    },
+    {
+      "rate": 31999.0,
+      "quality_mode": 2,
+      "window": 1024,
+      "compared_bytes": 118896,
+      "sha256": "91a0d8666d9ac8c6b0107f8291e2e439801504345fd4392ec60fd6fae1d0ccd5"
+    },
+    {
+      "rate": 32000.0,
+      "quality_mode": 0,
+      "window": 2048,
+      "compared_bytes": 237680,
+      "sha256": "930c90b296146645f6cbcef9b2567ad82209556d8ce1a8991d43b8e763809a14"
+    },
+    {
+      "rate": 32000.0,
+      "quality_mode": 1,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "c55a51c717971f9e508203a0d8f7d89a2882eaeba0750e7f9bafa9ecb533c7db"
+    },
+    {
+      "rate": 32000.0,
+      "quality_mode": 2,
+      "window": 2048,
+      "compared_bytes": 237680,
+      "sha256": "6445665449cd3164e48bfb6eb725fc7166e8a5415991f4c864744e40a513617f"
+    },
+    {
+      "rate": 63999.0,
+      "quality_mode": 0,
+      "window": 2048,
+      "compared_bytes": 237680,
+      "sha256": "930c90b296146645f6cbcef9b2567ad82209556d8ce1a8991d43b8e763809a14"
+    },
+    {
+      "rate": 63999.0,
+      "quality_mode": 1,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "c55a51c717971f9e508203a0d8f7d89a2882eaeba0750e7f9bafa9ecb533c7db"
+    },
+    {
+      "rate": 63999.0,
+      "quality_mode": 2,
+      "window": 2048,
+      "compared_bytes": 237680,
+      "sha256": "6445665449cd3164e48bfb6eb725fc7166e8a5415991f4c864744e40a513617f"
+    },
+    {
+      "rate": 64000.0,
+      "quality_mode": 0,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "c55a51c717971f9e508203a0d8f7d89a2882eaeba0750e7f9bafa9ecb533c7db"
+    },
+    {
+      "rate": 64000.0,
+      "quality_mode": 1,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "4af97b0e014b32f88f700880311813fdb6e816e169b4987ece15bdab5fc9d565"
+    },
+    {
+      "rate": 64000.0,
+      "quality_mode": 2,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "5ebfc34082a7fdeb35a3d1c7987d7bf9957f558b3621a5f65ee3fec1828bb576"
+    },
+    {
+      "rate": 127999.0,
+      "quality_mode": 0,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "c55a51c717971f9e508203a0d8f7d89a2882eaeba0750e7f9bafa9ecb533c7db"
+    },
+    {
+      "rate": 127999.0,
+      "quality_mode": 1,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "4af97b0e014b32f88f700880311813fdb6e816e169b4987ece15bdab5fc9d565"
+    },
+    {
+      "rate": 127999.0,
+      "quality_mode": 2,
+      "window": 4096,
+      "compared_bytes": 475248,
+      "sha256": "5ebfc34082a7fdeb35a3d1c7987d7bf9957f558b3621a5f65ee3fec1828bb576"
+    },
+    {
+      "rate": 128000.0,
+      "quality_mode": 0,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "4af97b0e014b32f88f700880311813fdb6e816e169b4987ece15bdab5fc9d565"
+    },
+    {
+      "rate": 128000.0,
+      "quality_mode": 1,
+      "window": 16384,
+      "compared_bytes": 1900656,
+      "sha256": "10955ac4f2201cc164a64e13effbc984e26127bc02c6c47eebfc1c6ee696b599"
+    },
+    {
+      "rate": 128000.0,
+      "quality_mode": 2,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "3771119a3da9579d5879d6feb93570fccbbf7d5e1dc982303839f41e13298678"
+    },
+    {
+      "rate": 255999.0,
+      "quality_mode": 0,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "4af97b0e014b32f88f700880311813fdb6e816e169b4987ece15bdab5fc9d565"
+    },
+    {
+      "rate": 255999.0,
+      "quality_mode": 1,
+      "window": 16384,
+      "compared_bytes": 1900656,
+      "sha256": "10955ac4f2201cc164a64e13effbc984e26127bc02c6c47eebfc1c6ee696b599"
+    },
+    {
+      "rate": 255999.0,
+      "quality_mode": 2,
+      "window": 8192,
+      "compared_bytes": 950384,
+      "sha256": "3771119a3da9579d5879d6feb93570fccbbf7d5e1dc982303839f41e13298678"
+    },
+    {
+      "rate": 256000.0,
+      "quality_mode": 0,
+      "window": 16384,
+      "compared_bytes": 1900656,
+      "sha256": "10955ac4f2201cc164a64e13effbc984e26127bc02c6c47eebfc1c6ee696b599"
+    },
+    {
+      "rate": 256000.0,
+      "quality_mode": 1,
+      "window": 32768,
+      "compared_bytes": 3801200,
+      "sha256": "e9f8b1a0dbb22338fee7d0dce403366bbf14d52c0c387beac429c9e741637b36"
+    },
+    {
+      "rate": 256000.0,
+      "quality_mode": 2,
+      "window": 16384,
+      "compared_bytes": 1900656,
+      "sha256": "8448f6ee2d384121e8ee4c05b8165abc45bfea92c331a36f1dd528c179d6e38c"
+    }
+  ]
+}

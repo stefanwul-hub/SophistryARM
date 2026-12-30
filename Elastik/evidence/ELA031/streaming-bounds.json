@@ -1,0 +1,50 @@
+{
+  "checkpoint": "ELA031",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "method": "walk reachable direct control flow; calls are not followed",
+  "functions": [
+    {
+      "address": "0x28f270",
+      "bytes": 1638,
+      "reachable_instructions": 460,
+      "returns": [
+        "0x28f50b",
+        "0x28f52c",
+        "0x28f87c"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "584bc8203b93784e4b8464e5b58abc85dc10066441237b452e50ab8fef9614d7"
+    },
+    {
+      "address": "0x29015a",
+      "bytes": 1200,
+      "reachable_instructions": 294,
+      "returns": [
+        "0x2901dc",
+        "0x290229"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "202f85313ae869516cc6459c2932c7d00552ce19bce374414b998437f5bd69fb"
+    },
+    {
+      "address": "0x2906b6",
+      "bytes": 62,
+      "reachable_instructions": 22,
+      "returns": [
+        "0x2906da"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "e01c697069e17179a32c2df197ecb173d865e9edacc1247dbb3aa0932cfe03bf"
+    },
+    {
+      "address": "0x2a2b6c",
+      "bytes": 2495,
+      "reachable_instructions": 675,
+      "returns": [
+        "0x2a2e0d"
+      ],
+      "all_branches_direct_and_inside_body": true,
+      "body_sha256": "206fa4cfe3f806109e98194338c16d9264bd6723acd37355236b9a8d70b63802"
+    }
+  ]
+}

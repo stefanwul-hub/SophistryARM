@@ -28,7 +28,7 @@ struct ElasticSpectralState {
 class ElasticClassicSpectral {
 public:
     // Power-of-two window 16..32768, channels 1..4, input hop 1..window,
-    // output hop 1..window/2, output/input hop ratio 1/32..32.
+    // output hop 1..window-1, output/input hop ratio 1/32..32.
     bool initialize(int window, int input_hop, int output_hop, int channels);
     // One planar input hop per channel. Finite PCM in [-32,32] is accepted.
     // Invalid input is rejected before changing any channel's state.
