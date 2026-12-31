@@ -1,6 +1,9 @@
 #pragma once
 
 #include "../src/OriginalRenderJobController.h"
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+#include "../src/MappingFileRuntime.h"
+#endif
 #ifdef ELASTIK_NOTIFICATION_INTEGRATION
 #include "../src/OriginalNotifications.h"
 #include <thread>
@@ -33,6 +36,19 @@ struct ClassicQueueIntegration {
             return jobs.empty() ? std::nullopt : std::optional<std::u16string>(jobs.begin()->first);
         }
     } queued, active;
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    SampleClientRegistry file_registry;
+    MappingFileRuntime file_runtime{file_registry,file_hooks()};
+    bool file_error=false;
+    int file_closes=0;
+    static bool file_cached(void* p,const OpenedSample& sample){auto& s=self(p);const auto path=s.cache.files.path_for(sample);
+        return path&&s.cache.controller().is_cached_path(*path);}
+    static void file_usage(void* p,int op,const OpenedSample& sample){auto& s=self(p);const auto path=s.cache.files.path_for(sample);
+        s.file_error|=!path||(op==1?!s.cache.controller().retain_path(*path):!s.cache.controller().release_path(*path));}
+    static void file_close(void* p,const OpenedSample& sample){auto& s=self(p);s.file_error|=!sample;++s.file_closes;}
+    MappingFileHooks file_hooks(){return {this,file_cached,file_usage,file_close,nullptr};}
+    ~ClassicQueueIntegration(){file_runtime.replace({});} // Cache hooks still alive.
+#endif
     RenderJobController controller;
     MappingSampleBinding mapping;
     ProgramSampleRenderResult result{SampleRenderStatus::InvalidInput, {}};
@@ -94,12 +110,17 @@ struct ClassicQueueIntegration {
 #endif
     }
     static void replace(void* p, MappingSampleBinding&, const OpenedSample& old_sample, const OpenedSample& new_sample) {
-#ifdef ELASTIK_RENDER_CACHE_INTEGRATION
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+        (void)old_sample;self(p).file_error|=!self(p).file_runtime.replace(new_sample);
+#elif defined(ELASTIK_RENDER_CACHE_INTEGRATION)
         self(p).cache.replace(old_sample, new_sample);
 #else
         (void)p; (void)old_sample; (void)new_sample;
 #endif
     }
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    static void prepare_clients(void* p,MappingSampleBinding&,int first,int last){self(p).file_error|=!self(p).file_runtime.adjust(first,last);}
+#endif
     static void changed(void* p, MappingSampleBinding& mapping) {
         ++self(p).changes;
 #ifdef ELASTIK_NOTIFICATION_INTEGRATION
@@ -152,10 +173,18 @@ struct ClassicQueueIntegration {
 #endif
     }
     RenderJobServices job_services() { return {this, lookup, canonical, output_path, execute, publish, post_ready}; }
-    MappingSampleServices mapping_services() { return {this, request, detach, lookup, observe, replace, changed}; }
+    MappingSampleServices mapping_services() { return {this, request, detach, lookup, observe, replace, changed
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+        ,prepare_clients
+#endif
+    }; }
 };
 
-inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile& file, const ProgramSampleRenderPlan& plan) {
+inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile& file, const ProgramSampleRenderPlan& plan
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    ,void* playback_context=nullptr,bool(*playback)(void*,MappingFileRuntime&,const MappingSampleBinding&)=nullptr
+#endif
+) {
     ClassicQueueIntegration pipeline;
     MappingSampleInput input{}; input.prepared.plan = plan;
     input.prepared.source.sample = std::make_shared<ElastikOriginalFileOpenState>();
@@ -213,7 +242,16 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
             restarted.mapping.loop_stop() != pipeline.mapping.loop_stop() ||
             restarted.cache.usage(pipeline.cache.path) != std::optional<int32_t>(1)) return invalid();
         pipeline.result.sample = restarted.mapping.active_sample();
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+        if(restarted.file_error||restarted.file_registry.client_count()!=2||!restarted.file_runtime.primary()||!restarted.file_runtime.secondary())return invalid();
+        const auto cache=restarted.file_registry.resolve(restarted.mapping.active_sample());
+        if(!cache||cache->statistics().clients!=2||cache->statistics().active_records!=4)return invalid();
+        if(playback&&elastik_original_file_frame_count(pipeline.result.sample->file)>1&&file.channel_format==2&&!playback(playback_context,restarted.file_runtime,restarted.mapping))return invalid();
+#endif
     }
+#endif
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    if(pipeline.file_error)return invalid();
 #endif
     return pipeline.result;
 }

@@ -1,0 +1,200 @@
+{
+  "checkpoint": "ELA041",
+  "date": "2026-12-31",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "cd3dcf3a5ae9dafd39365044b739b58f043df1de",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "mapping_file_client_policy": {
+    "sequences": 60,
+    "transitions": 1840,
+    "events": 9347,
+    "compared_bytes": 215792,
+    "native_guards": 2,
+    "original_functions": [
+      "0x14b252",
+      "0x14ad4e",
+      "0x14a466",
+      "0x1f0b58",
+      "0x1ab7c0",
+      "0x1ab7a0"
+    ],
+    "boundaries": [
+      "cache context/membership/usage",
+      "GN object references and client factory/release",
+      "file close",
+      "client prepare/range calls",
+      "diagnostic sink"
+    ],
+    "cache_refill_and_file_client_bodies_executed_in_this_policy_probe": false
+  },
+  "live_mapped_voice": {
+    "sequences": 38,
+    "render_calls": 222,
+    "provider_calls": 780,
+    "replacements": 38,
+    "padded_provider_calls": 32,
+    "blocked_render_calls": 6,
+    "compared_bytes": 248714,
+    "original_voice_and_chunk_renderers_executed": true,
+    "native_reads_use_actual_cache_clients_and_refill": true,
+    "original_PCM_provider_bound_to_numeric_fixture": true,
+    "original_full_cache_file_pipeline_executed_in_this_voice_probe": false,
+    "output_states_and_guard_samples_compared": true
+  },
+  "original_policy_preserved": [
+    "same-file assignment releases and reacquires both clients",
+    "old cached usage decremented before client release",
+    "cached membership observed again after client release before closing",
+    "new cached usage retained before client acquisition",
+    "normal loop prepares primary only; wrapped loop prepares terminal and initial portions separately",
+    "immediate count truncates file rate and both anticipation arguments remain100seconds",
+    "terminal range count remains frames-first+1",
+    "equal range endpoints diagnose without preparation",
+    "derived loop fields committed after client preparation",
+    "waiting hides the current client without discarding the pair",
+    "blocked render does not modify output, cursor, leading delay or ramps",
+    "live file change keeps old voice loop bounds until the original loop boundary",
+    "nonwrapped shortened file reads preserve original zero padding"
+  ],
+  "native_mapping_runtime": {
+    "checks": 31,
+    "shared_container_key": "native identity of opened SampleFile, not pathname",
+    "weak_registry_does_not_keep_unused_sources_alive": true,
+    "metadata_and_reader_stable_while_attached": true,
+    "registry_mapping_and_voice_calls_serialized_by_owner": true,
+    "cache_worker_pumps": 64,
+    "concurrent_voice_blocks": 64,
+    "voice_reads_and_pump_share_cache_lock": true,
+    "opened_WAVE_snapshot_owned_in_RAM": true,
+    "invalid_source_and_incomplete_cache_hooks_rejected_before_pair_release": true,
+    "host_must_handle_replace_and_adjust_failures": true,
+    "cache_context_always_available_in_native_adapter": true,
+    "actual_GN_reference_and_closed_reader_runtime_ported": false,
+    "GN_reader_close_alias_effects_validated": false,
+    "actual_OS_periodic_timer_installed": false
+  },
+  "voice_validation": {
+    "nonwrapped_stale_cursor_within_old_voice_bounds_allowed": true,
+    "unsafe_wrapped_start_or_cursor_beyond_shorter_file_refused_before_output_write": true,
+    "unsafe_original_negative_provider_count_domain_rendered": false,
+    "voice_DSP_arithmetic_gains_and_envelopes_changed": false
+  },
+  "mapped_classic_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "nonempty_renders": 15,
+    "voice_readbacks": 12,
+    "compared_bytes": 335835,
+    "zero_frame_reference_renders_excluded": 1,
+    "voice_uses_actual_mapping_acquired_pair_after_reindex": true,
+    "clients_per_mapping": 2,
+    "active_cache_records_per_fresh_mapping": 4,
+    "separate_playback_only_client_pair_created": false,
+    "render_cache_usage_accounted_by_mapping_runtime": true,
+    "prior_worker_notification_disk_cache_and_reindex_chain_preserved": true
+  },
+  "regressions": {
+    "ELA022_original_voice_renderer_x86_64": {
+      "sequences": 52,
+      "blocks": 260,
+      "audio_bytes": 458096,
+      "provider_calls": 767
+    },
+    "ELA034_saved_mapping_selection_x86_64": {
+      "sequences": 114,
+      "transitions": 705,
+      "events": 1395,
+      "compared_bytes": 274884
+    }
+  },
+  "host_flags": [
+    "-std=c++17",
+    "-pthread",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA041/OriginalMappingFileClients-arm64-macos.o",
+      "bytes": 13248,
+      "sha256": "60ddc79d757644ce65471baad7688abc29b63c61fc8cf37d3a75f7b76a5a49c4",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA041/MappingFileRuntime-arm64-macos.o",
+      "bytes": 463832,
+      "sha256": "5ab105e2727f576db53979dad360f77ce75e855706faf44af8d862ad3974c1cf",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA041/OriginalMappingSampleBinding-arm64-macos.o",
+      "bytes": 170200,
+      "sha256": "96f3dfb7acec97076c549aac0680f0cc3fd098b678af298c1c923b000e8019e0",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA041/OriginalProgramVoiceRender-arm64-macos.o",
+      "bytes": 254032,
+      "sha256": "ad9690999fbcccdc98d72e349f22273a7fe41698f1a77923b39da26d3e626a16",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "analysis_archive": {
+    "path": "analysis/ELA041-original-mapping-clients-decompiled.zip",
+    "bytes": 35368,
+    "sha256": "ec0ba6d8f9859c1bccbc7e115079150fe89cd0f51c3550bf41a53b4efed937c6",
+    "entries": 36,
+    "zip_crc_verified": true
+  },
+  "selected_functions": 17,
+  "new_functions": [
+    "0014a466"
+  ],
+  "total_selected_functions": 765,
+  "prior_union": 764,
+  "decompiled_all": true,
+  "worker_pool_and_main_macos_event_loop_ported": false,
+  "default_mode4_and_other_remaining_processors_ported": false,
+  "macos_executed": false,
+  "audio_unit_built": false
+}

@@ -18,6 +18,9 @@ struct MappingSampleServices {
     // Runtime sample-handle/cache-client bookkeeping at file replacement.
     void (*replace_file)(void*, MappingSampleBinding&, const OpenedSample& old_sample, const OpenedSample& new_sample);
     void (*file_changed)(void*, MappingSampleBinding&);
+    // Optional native client preparation after file replacement, before
+    // committing the newly computed inclusive loop indices.
+    void (*prepare_clients)(void*,MappingSampleBinding&,int first,int last)=nullptr;
 };
 
 struct MappingSampleInput {
@@ -40,6 +43,9 @@ public:
     bool update(MappingSampleInput);
     bool set_rendering(bool enabled);
     bool notification(std::u16string_view name);
+    // Original 0x14af3e after changing the mapping's degree fields. Recompute
+    // client requests/derived bounds without replacing the opened file.
+    bool set_loop_degrees(float first,float last);
     const OpenedSample& active_sample() const noexcept { return active_; }
     const ProgramSamplePreparation& preparation() const noexcept { return input_.prepared; }
     bool rendering() const noexcept { return rendering_; }
@@ -51,6 +57,7 @@ private:
     bool valid() const noexcept;
     const std::optional<std::u16string>& key();
     void set_file(OpenedSample);
+    void prepare_active_bounds();
     MappingSampleServices services_;
     MappingSampleInput input_{};
     OpenedSample active_;

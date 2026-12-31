@@ -122,7 +122,12 @@ VoiceRenderResult render_program_voice(ProgramVoicePlayback& voice, const Progra
     const auto direction = mapping.loop.direction;
     if (!sample.file || !sample.file->reader || !outputs || output_channels < 1 || frames < 0 ||
         voice.leading_frames < -1 || voice.leading_frames > frames || chunk.sample_frames <= 0 ||
-        loop.cursor < 0 || loop.cursor >= chunk.sample_frames || direction < 0 || direction > 1 ||
+        loop.cursor < 0 || (loop.cursor >= chunk.sample_frames && loop.cursor > std::max(chunk.loop_start,chunk.loop_stop)) ||
+        // A shorter live file can leave the old normal-loop cursor outside
+        // its new frame count until the old loop boundary. The original reads
+        // padded zeros there. A stale wrapped start beyond the new file would
+        // instead generate a negative chunk count: reject that unsafe domain.
+        (chunk.loop_start>chunk.loop_stop&&(chunk.loop_start>=chunk.sample_frames||loop.cursor>=chunk.sample_frames)) || direction < 0 || direction > 1 ||
         (direction && chunk.loop_start == chunk.loop_stop) ||
         !std::isfinite(mapping.mix.volume) || !std::isfinite(mapping.mix.panorama)) {
         return {VoiceRenderStatus::InvalidVoice, 0};

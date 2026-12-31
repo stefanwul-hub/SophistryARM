@@ -18,6 +18,15 @@ const std::optional<std::u16string>& MappingSampleBinding::key() {
 void MappingSampleBinding::set_file(OpenedSample sample) {
     services_.replace_file(services_.context, *this, active_, sample);
     active_ = std::move(sample);
+    prepare_active_bounds();
+}
+
+bool MappingSampleBinding::set_loop_degrees(float first,float last){
+    if(!valid()||!(first>=0&&first<=360)||!(last>=0&&last<=360))return false;
+    input_.start_degree=first;input_.stop_degree=last;prepare_active_bounds();return true;
+}
+
+void MappingSampleBinding::prepare_active_bounds(){
     // Clearing the file keeps the previous loop indices in the original.
     if (!active_) return;
     const int frames = elastik_original_file_frame_count(active_->file);
@@ -25,9 +34,11 @@ void MappingSampleBinding::set_file(OpenedSample sample) {
         return degree == 0.0f || degree == 360.0f ? zero :
             static_cast<int>((static_cast<double>(frames) * degree) / 360.0);
     };
-    first_ = boundary(input_.start_degree, 0);
-    last_ = boundary(input_.stop_degree, frames - 1);
-    if (first_ == last_) last_ = first_ == 0 ? frames - 1 : first_ - 1;
+    const int first = boundary(input_.start_degree, 0);
+    int last = boundary(input_.stop_degree, frames - 1);
+    if (first == last) last = first == 0 ? frames - 1 : first - 1;
+    if(services_.prepare_clients)services_.prepare_clients(services_.context,*this,first,last);
+    first_=first;last_=last;
 }
 
 bool MappingSampleBinding::set_rendering(bool enabled) {

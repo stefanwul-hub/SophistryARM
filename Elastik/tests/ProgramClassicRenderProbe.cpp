@@ -50,13 +50,24 @@ bool read_source(void* p, float* const* outputs, int first, int count) {
 template <class T>
 bool write(T value) { return std::fwrite(&value, sizeof(value), 1, stdout) == 1; }
 
-bool playback(const ElastikOriginalSampleFile& file) {
+bool playback(const ElastikOriginalSampleFile& file
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    ,MappingFileRuntime& files,const MappingSampleBinding& binding,std::vector<unsigned char>& captured
+#endif
+) {
     ProgramMapping mapping{};
     mapping.mix.volume = 1.0f;
     mapping.loop.stop_degree = 360.0f;
     ProgramVoicePlayback voice{};
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    (void)file;
+    if(!files.trigger(voice,binding,mapping,2,36,95,0))return false;
+    const auto emit=[&captured](const auto& value){const auto* p=reinterpret_cast<const unsigned char*>(&value);captured.insert(captured.end(),p,p+sizeof(value));return true;};
+#else
     if (!trigger_program_voice(voice, mapping, file, 2, 36, 95, 0)) return false;
-#ifdef ELASTIK_FILE_CLIENT_INTEGRATION
+    const auto emit=[](const auto& value){return write(value);};
+#endif
+#if defined(ELASTIK_FILE_CLIENT_INTEGRATION) && !defined(ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION)
     ElastikOriginalFileOpenState state{};state.file=const_cast<ElastikOriginalSampleFile*>(&file);
     auto cached=CachedSampleFile::create(OpenedSample(&state,[](ElastikOriginalFileOpenState*){}));
     if(!cached)return false;
@@ -65,21 +76,34 @@ bool playback(const ElastikOriginalSampleFile& file) {
        !ahead->set_range(0,elastik_original_file_frame_count(&file),0,1.0))return false;
     auto guard=client->lock();
     ElastikOriginalSampleHandle handle=client->handle();
-#else
+#elif !defined(ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION)
     ElastikOriginalSampleHandle handle{&file, nullptr, true};
 #endif
     for (int frames : {31, 97, 129}) {
         std::array<std::vector<float>, 2> audio{std::vector<float>(frames + 8, 0.125f), std::vector<float>(frames + 8, 0.125f)};
         float* buffers[]{audio[0].data() + 4, audio[1].data() + 4};
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+        const auto result=files.render(voice,binding,mapping,buffers,2,frames);
+#else
         const auto result = render_program_voice(voice, mapping, handle, buffers, 2, frames);
-        if (!write(result.status) || !write(voice.loop.cursor)) return false;
+#endif
+        if (!emit(result.status) || !emit(voice.loop.cursor)) return false;
         for (const auto& channel : audio) {
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+            const auto* p=reinterpret_cast<const unsigned char*>(channel.data());captured.insert(captured.end(),p,p+channel.size()*4);
+#else
             if (!channel.empty() &&
             std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
+#endif
         }
     }
     return true;
 }
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+bool capture_playback(void* p,MappingFileRuntime& runtime,const MappingSampleBinding& binding){
+    return binding.active_sample()&&playback(*binding.active_sample()->file,runtime,binding,*static_cast<std::vector<unsigned char>*>(p));
+}
+#endif
 
 bool validation() {
     Fixture fixture{}; fixture.channels = 2;
@@ -132,7 +156,12 @@ bool run(const int* header) {
     file.reader = &reader;
     file.lock = file.unlock = lock;
 #ifdef ELASTIK_CLASSIC_QUEUE_INTEGRATION
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    std::vector<unsigned char> captured;
+    const auto result=elastik_test::queued_classic_render(file,plan,&captured,capture_playback);
+#else
     const auto result = elastik_test::queued_classic_render(file, plan);
+#endif
 #else
     const auto result = render_classic_program_sample(file, plan);
 #endif
@@ -149,7 +178,11 @@ bool run(const int* header) {
         if (!channel.empty() &&
             std::fwrite(channel.data(), sizeof(float), channel.size(), stdout) != channel.size()) return false;
     }
+#ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
+    return actual<=1||fixture.channels==1||(!captured.empty()&&std::fwrite(captured.data(),1,captured.size(),stdout)==captured.size());
+#else
     return actual <= 1 || fixture.channels == 1 || playback(*result.sample->file);
+#endif
 }
 } // namespace
 

@@ -1,0 +1,142 @@
+{
+  "checkpoint": "ELA041",
+  "platform": "sanitized",
+  "original_i386_executed_in_this_run": false,
+  "actual_WAVE_and_shared_native_cache_clients_used": true,
+  "registry_and_mapping_mutations_on_owner_thread": true,
+  "actual_native_worker_pumps_during_voice_reads": true,
+  "actual_GN_reader_close_ported": false,
+  "actual_OS_periodic_timer_installed": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "passed": 31,
+  "total": 31,
+  "worker_pumps": 64,
+  "concurrent_voice_blocks": 64,
+  "checks": [
+    {
+      "name": "two-real-WAVE-files-written",
+      "passed": true
+    },
+    {
+      "name": "owned-WAVE-snapshots-opened",
+      "passed": true
+    },
+    {
+      "name": "registry-reuses-opened-file-container",
+      "passed": true
+    },
+    {
+      "name": "two-mappings-attached-to-same-opened-file",
+      "passed": true
+    },
+    {
+      "name": "shared-cache-four-clients-eight-records",
+      "passed": true
+    },
+    {
+      "name": "same-file-replacement-reacquires-pair",
+      "passed": true
+    },
+    {
+      "name": "shared-cache-keeps-original-ahead-records",
+      "passed": true
+    },
+    {
+      "name": "new-file-replaces-only-one-mapping",
+      "passed": true
+    },
+    {
+      "name": "old-cache-remains-for-other-mapping",
+      "passed": true
+    },
+    {
+      "name": "cached-path-usage-retained-on-selection",
+      "passed": true
+    },
+    {
+      "name": "same-path-distinct-open-remains-distinct",
+      "passed": true
+    },
+    {
+      "name": "wrapped-loop-adjusts-both-clients-without-replacement",
+      "passed": true
+    },
+    {
+      "name": "invalid-degrees-rejected-without-preparation",
+      "passed": true
+    },
+    {
+      "name": "invalid-source-preserves-live-pair",
+      "passed": true
+    },
+    {
+      "name": "incomplete-cache-hooks-rejected",
+      "passed": true
+    },
+    {
+      "name": "voice-trigger-resolves-current-mapping-client",
+      "passed": true
+    },
+    {
+      "name": "voice-reads-current-cached-PCM-bit-exactly",
+      "passed": true
+    },
+    {
+      "name": "waiting-state-entered",
+      "passed": true
+    },
+    {
+      "name": "waiting-leaves-voice-and-output-untouched",
+      "passed": true
+    },
+    {
+      "name": "waiting-rejects-new-trigger-and-release",
+      "passed": true
+    },
+    {
+      "name": "waiting-state-resumes",
+      "passed": true
+    },
+    {
+      "name": "worker-pump-and-mapped-voice-reads-share-lock",
+      "passed": true
+    },
+    {
+      "name": "other-mapping-retains-unlinked-source",
+      "passed": true
+    },
+    {
+      "name": "clearing-other-mapping-drops-last-old-cache",
+      "passed": true
+    },
+    {
+      "name": "registry-does-not-retain-unused-source",
+      "passed": true
+    },
+    {
+      "name": "separate-open-cleared",
+      "passed": true
+    },
+    {
+      "name": "cached-mapping-clear-releases-usage-and-closes",
+      "passed": true
+    },
+    {
+      "name": "missing-client-leaves-active-voice-paused",
+      "passed": true
+    },
+    {
+      "name": "last-runtime-and-cache-owners-release-source",
+      "passed": true
+    },
+    {
+      "name": "file-client-callbacks-succeeded",
+      "passed": true
+    },
+    {
+      "name": "unsafe-wrapped-shrink-rejected-before-output-write",
+      "passed": true
+    }
+  ]
+}
