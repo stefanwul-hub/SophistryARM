@@ -1,0 +1,159 @@
+{
+  "checkpoint": "ELA040",
+  "date": "2026-12-31",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "37730dbadd75460add0e8f0c87a6d5797815e610",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "original_file_client_policy_executed": true,
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "file_client_policy": {
+    "sequences": 41,
+    "transitions": 3856,
+    "events": 4265,
+    "compared_bytes": 1699140,
+    "native_guards": 11,
+    "boundaries": [
+      "GN base/reference/list storage",
+      "successful client allocation",
+      "cache construction",
+      "refill call",
+      "timer cancel"
+    ],
+    "original_cache_record_and_timer_stop_code_executed": true,
+    "actual_refill_executed_in_this_policy_probe": false
+  },
+  "original_policy_preserved": [
+    "two cache request records per file client",
+    "releaseClient frees only the read record; the ahead record remains active until the last client drops the cache",
+    "inactive read records are reused before the high-water count grows",
+    "zero/negative setRange count stores the range but leaves the old ahead request untouched",
+    "explicit ahead refresh with zero count invalidates the ahead record",
+    "ahead helper ignores before; count only gates the request, while after sets its extent from first",
+    "prepare requests the immediate range, refills, expands the read request using before/after, then refills again",
+    "out-of-file prepare can preserve an old request while still invoking both refills",
+    "invalidate clears both ranges without deactivating records or changing the stored range",
+    "last client stops the cache timer and releases the cache; a new client recreates it"
+  ],
+  "native_cached_file": {
+    "checks": 28,
+    "real_WAVE_write_open_and_native_refill": true,
+    "native_opened_source_retained_by_clients": true,
+    "native_file_metadata_copy_preserves_source_cache": true,
+    "one_shared_container_per_opened_file_is_host_contract": true,
+    "read_miss_zeroes_and_requests_without_synchronous_refill": true,
+    "explicit_timer_callback_worker_invocations": 512,
+    "cached_reads_during_worker": 512,
+    "client_release_and_destruction_serialized_by_caller": true,
+    "distinct_clients_and_pump_serialized_with_recursive_mutex": true,
+    "sample_reader_snapshot_owned_in_RAM": true,
+    "native_scratch_owned_per_file": true,
+    "new_sample_buffers_zero_initialized_as_platform_choice": true,
+    "actual_OS_periodic_timer_installed": false,
+    "configured_original_timer_interval_seconds": 0.2,
+    "allocation_failure_contract": "successful allocations required; native adapter terminates on failure"
+  },
+  "classic_cache_client_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "matches_archived_real_i386_DSP_and_voice_results": true,
+    "nonempty_renders": 15,
+    "voice_readbacks": 12,
+    "compared_bytes": 335835,
+    "zero_frame_reference_renders_excluded": 1,
+    "voice_sample_handle_direct_flag": false,
+    "two_real_native_file_clients_per_voice_fixture": true,
+    "actual_native_cache_refill_and_cached_sample_provider_used": true,
+    "voice_render_holds_client_lock": true,
+    "prior_worker_notification_disk_cache_and_reindex_chain_preserved": true,
+    "complete_mapping_and_active_voice_client_registry_integrated": false
+  },
+  "GN_object_reference_runtime_and_Carbon_loop_ported": false,
+  "worker_pool_and_remaining_processors_ported": false,
+  "prior_DSP_algorithms_modified": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "host_flags": [
+    "-std=c++17",
+    "-pthread",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize"
+  ],
+  "arm64_flags": [
+    "-target",
+    "aarch64-linux-musl",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fno-vectorize",
+    "-fno-slp-vectorize"
+  ],
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA040/OriginalFileClients-arm64-macos.o",
+      "bytes": 134352,
+      "sha256": "0265924d10db4f53b5542e79f262d8697abc567bc4cfc66cedf7c4f03cbc522b",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA040/CachedSampleFile-arm64-macos.o",
+      "bytes": 187648,
+      "sha256": "17b4b91c5e77eefe56513cae1e75196c04f47583e38b7a645c37796e2510963d",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "analysis_archive": {
+    "path": "analysis/ELA040-original-file-clients-decompiled.zip",
+    "bytes": 21426,
+    "sha256": "600aaa34e6187cb26f5887f36d309e4be33ca8c1e2655787f9f9f046b9f2d500",
+    "entries": 54,
+    "zip_crc_verified": true
+  },
+  "selected_functions": 26,
+  "new_functions": [
+    "001ac92a",
+    "001acb1a",
+    "001aee34",
+    "001aef64",
+    "001f0a04",
+    "001f0af2",
+    "001f0b20",
+    "001f0b58",
+    "001f0b64",
+    "001f0b72",
+    "001f0b7e",
+    "001f0b8c",
+    "001f0bf8",
+    "001f0d32",
+    "002182ce"
+  ],
+  "total_selected_functions": 764,
+  "prior_union": 749,
+  "decompiled_all": true
+}

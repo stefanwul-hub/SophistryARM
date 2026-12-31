@@ -1,0 +1,128 @@
+{
+  "checkpoint": "ELA040",
+  "platform": "sanitized",
+  "original_i386_executed_in_this_run": false,
+  "actual_WAVE_and_native_cache_refill_executed": true,
+  "actual_native_worker_executed": true,
+  "actual_OS_periodic_timer_installed": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "passed": 28,
+  "total": 28,
+  "worker_pumps": 512,
+  "cached_reads_during_worker": 512,
+  "checks": [
+    {
+      "name": "null-source-rejected",
+      "passed": true
+    },
+    {
+      "name": "closed-source-rejected",
+      "passed": true
+    },
+    {
+      "name": "missing-lock-rejected",
+      "passed": true
+    },
+    {
+      "name": "PCM-size-overflow-rejected",
+      "passed": true
+    },
+    {
+      "name": "channel-limit-rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown-format-rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid-rate-rejected",
+      "passed": true
+    },
+    {
+      "name": "missing-paired-readers-rejected",
+      "passed": true
+    },
+    {
+      "name": "real-WAVE-written",
+      "passed": true
+    },
+    {
+      "name": "real-WAVE-opened",
+      "passed": true
+    },
+    {
+      "name": "cached-source-created",
+      "passed": true
+    },
+    {
+      "name": "source-owned-and-metadata-isolated",
+      "passed": true
+    },
+    {
+      "name": "no-timer-before-first-client",
+      "passed": true
+    },
+    {
+      "name": "two-clients-four-records-one-timer",
+      "passed": true
+    },
+    {
+      "name": "cache-miss-zeros-and-requests-without-refill",
+      "passed": true
+    },
+    {
+      "name": "explicit-timer-callback-refills",
+      "passed": true
+    },
+    {
+      "name": "cached-read-bit-exact",
+      "passed": true
+    },
+    {
+      "name": "prepare-crosses-cache-blocks",
+      "passed": true
+    },
+    {
+      "name": "ahead-range-and-invalidate",
+      "passed": true
+    },
+    {
+      "name": "release-one-keeps-ahead-record",
+      "passed": true
+    },
+    {
+      "name": "read-record-reused-ahead-record-extends",
+      "passed": true
+    },
+    {
+      "name": "last-client-stops-and-drops-cache",
+      "passed": true
+    },
+    {
+      "name": "fresh-cache-after-reacquire",
+      "passed": true
+    },
+    {
+      "name": "all-blocks-prepared",
+      "passed": true
+    },
+    {
+      "name": "worker-pump-and-owner-reads-serialized",
+      "passed": true
+    },
+    {
+      "name": "client-retains-unlinked-source-after-container-release",
+      "passed": true
+    },
+    {
+      "name": "low-level-handle-valid-under-client-lock",
+      "passed": true
+    },
+    {
+      "name": "last-lease-releases-source",
+      "passed": true
+    }
+  ]
+}

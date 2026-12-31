@@ -1,5 +1,8 @@
 #include "../src/OriginalClassicSampleProcessor.h"
 #include "../src/OriginalProgramVoice.h"
+#ifdef ELASTIK_FILE_CLIENT_INTEGRATION
+#include "../src/CachedSampleFile.h"
+#endif
 #ifdef ELASTIK_CLASSIC_QUEUE_INTEGRATION
 #include "QueuedClassicRender.h"
 #endif
@@ -53,7 +56,18 @@ bool playback(const ElastikOriginalSampleFile& file) {
     mapping.loop.stop_degree = 360.0f;
     ProgramVoicePlayback voice{};
     if (!trigger_program_voice(voice, mapping, file, 2, 36, 95, 0)) return false;
+#ifdef ELASTIK_FILE_CLIENT_INTEGRATION
+    ElastikOriginalFileOpenState state{};state.file=const_cast<ElastikOriginalSampleFile*>(&file);
+    auto cached=CachedSampleFile::create(OpenedSample(&state,[](ElastikOriginalFileOpenState*){}));
+    if(!cached)return false;
+    auto client=cached->acquire();auto ahead=cached->acquire();
+    if(!client||!ahead||!client->prepare(0,elastik_original_file_frame_count(&file))||
+       !ahead->set_range(0,elastik_original_file_frame_count(&file),0,1.0))return false;
+    auto guard=client->lock();
+    ElastikOriginalSampleHandle handle=client->handle();
+#else
     ElastikOriginalSampleHandle handle{&file, nullptr, true};
+#endif
     for (int frames : {31, 97, 129}) {
         std::array<std::vector<float>, 2> audio{std::vector<float>(frames + 8, 0.125f), std::vector<float>(frames + 8, 0.125f)};
         float* buffers[]{audio[0].data() + 4, audio[1].data() + 4};

@@ -6,6 +6,8 @@ import ghidra.program.model.listing.*;
 import ghidra.program.model.address.*;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.data.IntegerDataType;
+import ghidra.program.model.data.VoidDataType;
+import ghidra.program.model.data.DoubleDataType;
 import com.google.gson.GsonBuilder;
 import java.nio.file.*;
 import java.util.*;
@@ -72,6 +74,27 @@ public class AuditElastikFunctions extends GhidraScript {
       }
     }
     Map<String,String> verifiedReturnTypes=new LinkedHashMap<>();
+    for(long helper:new long[]{0x1acb1aL,0x2182ceL})if(functions.containsKey(helper)) {
+      // These wrappers tail-dispatch a returning virtual refill. Treating the
+      // indirect JMP as noreturn truncates 0x1f0c06 after its first refill.
+      Function f=functions.get(helper);f.setNoReturn(false);
+      f.setReturnType(VoidDataType.dataType,SourceType.USER_DEFINED);
+      f.setCallingConvention("__cdecl");
+      f.replaceParameters(Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS,true,SourceType.USER_DEFINED,
+          new ParameterImpl("object",IntegerDataType.dataType,currentProgram));
+      verifiedReturnTypes.put(String.format("0x%08x",helper),"void __cdecl(int32 object); returning virtual refill tail-dispatch verified by instructions and i386 execution");
+    }
+    if(functions.containsKey(0x1f0c06L)) {
+      Function f=functions.get(0x1f0c06L);f.setNoReturn(false);
+      f.setReturnType(VoidDataType.dataType,SourceType.USER_DEFINED);f.setCallingConvention("__cdecl");
+      f.replaceParameters(Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS,true,SourceType.USER_DEFINED,
+          new ParameterImpl("client",IntegerDataType.dataType,currentProgram),
+          new ParameterImpl("first",IntegerDataType.dataType,currentProgram),
+          new ParameterImpl("count",IntegerDataType.dataType,currentProgram),
+          new ParameterImpl("before",DoubleDataType.dataType,currentProgram),
+          new ParameterImpl("after",DoubleDataType.dataType,currentProgram));
+      verifiedReturnTypes.put("0x001f0c06","void __cdecl(int32 client,int32 first,int32 count,double before,double after); all five arguments and two refill calls verified in assembly");
+    }
     if(functions.containsKey(0x21827eL)) {
       // MOV EAX,[EDI+1c]; LEA EDX,[EAX+1]; MOV [EDI+1c],EDX.
       // EAX retains the previous slot count through the RET epilogue.
