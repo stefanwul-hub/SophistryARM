@@ -1,0 +1,30 @@
+# ELA042: Elastik 1.5.2.3 thread registry, worker and notification scheduling
+# Explicit small getter boundaries were checked from instructions; analysis is not a port count.
+0x000404c2 # lazy global map initialization
+0x000405bc # find active pthread token
+0x00040636 # remove first matching object
+0x0004076a # GNThread constructor
+0x0004084c # bind current external thread
+0x00040a70 # TLS key initialization
+0x00040b74,40 # count active slots; RET bounded in assembly, no FDE
+0x00040b9c,65 # active ordinal lookup through final RET 0x40bdc; no FDE
+0x00040bfe # lazy per-thread notification center
+0x00040bf2,12 # signed running flag getter; RET bounded in assembly, no FDE
+0x00040c6a,12 # signed main flag getter; RET bounded in assembly, no FDE
+0x00040c76 # detached pthread creation and startup handshake boundary
+0x00040fd2 # managed entry registration and callback
+0x000410a8 # current thread TLS fast path
+0x00041314 # thread cleanup; original leaves TLS untouched
+0x00040f88 # host available CPU count with failure fallback
+0x00040db8 # sleep seconds to integer milliseconds and host call
+0x0007acfa # controller creates CPU-count persistent workers
+0x0007a988 # persistent worker loop
+0x0007a40e # remove exiting worker from controller list
+0x0007a8da # dequeue under lock and execute outside it
+0x0007a826 # synchronous render and per-job notification drain
+0x0007a71a # attach mapping under controller lock
+0x0007a5f0 # detach mapping under controller lock
+0x0007b216 # publish then remove active job and notify under lock
+0x0006d8fe # current-thread notification center
+0x0006ea52 # distributed center fanout under registry lock
+0x0007aa36 # application cleanup requests worker stop

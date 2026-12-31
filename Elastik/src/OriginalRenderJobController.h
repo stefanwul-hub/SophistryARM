@@ -1,6 +1,7 @@
 #pragma once
 
 #include "OriginalMappingSampleBinding.h"
+#include <mutex>
 
 namespace elastik_state {
 
@@ -11,6 +12,7 @@ public:
     const std::u16string& key() const noexcept { return key_; }
     const std::u16string& output_path() const noexcept { return path_; }
     const ProgramSamplePreparation& preparation() const noexcept { return prepared_; }
+    // Inspect only while holding the controller lock once workers run.
     const std::vector<MappingSampleBinding*>& observers() const noexcept { return observers_; }
 
 private:
@@ -46,7 +48,10 @@ struct RenderJobServices {
     void (*post_ready)(void*, MappingSampleBinding&);
 };
 
-// Serialized control policy of 0x7a7d8/0x7a71a/0x7a5f0/0x7a8da/0x7b216.
+// Control policy of 0x7a7d8/0x7a71a/0x7a5f0/0x7a8da/0x7b216. Native table
+// and observer transitions use a recursive mutex; execute/publish run outside
+// it. Requests/detach and mapping callbacks belong to the owner; workers may
+// start/complete jobs and must queue their completion notifications.
 // File/cache services, GN dictionary order and notification delivery are bound
 // by the host. execute may complete synchronously or retain its job for later.
 // Host callbacks do not throw; mappings outlive all their registrations.
@@ -59,8 +64,11 @@ public:
 
     OpenedSample request(MappingSampleBinding&, std::u16string_view key);
     bool detach(MappingSampleBinding&);
-    bool start_pending();
+    bool start_pending(void* after_context=nullptr,void(*after_execute)(void*,const RenderJobPtr&)=nullptr);
     bool complete(const RenderJobPtr&, OpenedSample result);
+    // Inspect supplied tables only while holding this lock once workers run.
+    // Mappings and their callbacks still belong to their owner thread.
+    std::unique_lock<std::recursive_mutex> lock()const{return std::unique_lock<std::recursive_mutex>(mutex_);}
 
 private:
     bool valid() const noexcept;
@@ -69,6 +77,7 @@ private:
     static void remove(const RenderJobPtr&, MappingSampleBinding&);
     RenderJobServices services_;
     RenderJobTable &queued_, &active_;
+    mutable std::recursive_mutex mutex_;
 };
 
 } // namespace elastik_state

@@ -32,6 +32,7 @@ void RenderJobController::remove(const RenderJobPtr& job, MappingSampleBinding& 
 
 bool RenderJobController::detach(MappingSampleBinding& mapping) {
     if (!valid()) return false;
+    auto guard=lock();
     const auto matching = [&mapping](const RenderJobTable& table) {
         auto jobs = table.values();
         jobs.erase(std::remove_if(jobs.begin(), jobs.end(), [&mapping](const RenderJobPtr& job) {
@@ -50,6 +51,7 @@ bool RenderJobController::detach(MappingSampleBinding& mapping) {
 
 void RenderJobController::attach(MappingSampleBinding& mapping, std::u16string key) {
     detach(mapping);
+    auto guard=lock();
     auto job = active_.get(key);
     if (!job) job = queued_.get(key);
     if (job) add(job, mapping);
@@ -68,22 +70,30 @@ OpenedSample RenderJobController::request(MappingSampleBinding& mapping, std::u1
     return sample;
 }
 
-bool RenderJobController::start_pending() {
+bool RenderJobController::start_pending(void* after_context,void(*after_execute)(void*,const RenderJobPtr&)) {
     if (!valid()) return false;
-    while (const auto key = queued_.first_key()) {
-        auto job = queued_.get(*key);
-        if (!job) return false;
-        active_.set(*key, job);
-        queued_.erase(*key);
+    for (;;) {
+        RenderJobPtr job;
+        {
+            auto guard=lock();const auto key=queued_.first_key();if(!key)return true;
+            job=queued_.get(*key);if(!job)return false;
+            active_.set(*key,job);queued_.erase(*key);
+        }
         services_.execute(services_.context, job);
+        if(after_execute)after_execute(after_context,job);
     }
-    return true;
 }
 
 bool RenderJobController::complete(const RenderJobPtr& job, OpenedSample result) {
-    if (!valid() || !job || job->finished_ || active_.get(job->key_) != job) return false;
-    job->finished_ = true;
+    if (!valid() || !job) return false;
+    {
+        // Native validation/duplicate-completion claim. This brief additional
+        // lock protects the native guard before original publication order.
+        auto guard=lock();if(job->finished_||active_.get(job->key_)!=job)return false;
+        job->finished_=true;
+    }
     services_.publish(services_.context, *job, result);
+    auto guard=lock();
     active_.erase(job->key_);
     const auto observers = job->observers_;
     for (auto* mapping : observers) services_.post_ready(services_.context, *mapping);

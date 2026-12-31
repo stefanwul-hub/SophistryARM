@@ -111,12 +111,20 @@ bool NotificationCenter::has_queued() const { std::lock_guard<std::mutex> lock(m
 
 bool DistributedNotifications::post(std::optional<std::u16string> name, NotificationObject sender,
                                      NotificationObject user_info, NotificationMode mode, std::uint32_t mask) {
-    if (!services_.centers || !services_.is_main_thread || !services_.wake_main_loop || !services_.diagnostic) return false;
+    if (!services_.centers || !services_.is_main_thread || !services_.wake_main_loop || !services_.diagnostic ||
+        bool(services_.lock_registry)!=bool(services_.unlock_registry)) return false;
     if (mode == NotificationMode::Now) {
         services_.diagnostic(services_.context, NotificationDiagnostic::DistributedNowUnsupported); return true;
     }
-    for (const auto& center : services_.centers(services_.context))
-        if (center) center->post(name, sender, user_info, mode, mask);
+    {
+        struct RegistryGuard {
+            DistributedNotificationServices& s;
+            explicit RegistryGuard(DistributedNotificationServices& services):s(services){if(s.lock_registry)s.lock_registry(s.context);}
+            ~RegistryGuard(){if(s.unlock_registry)s.unlock_registry(s.context);}
+        } guard(services_);
+        for (const auto& center : services_.centers(services_.context))
+            if (center) center->post(name, sender, user_info, mode, mask);
+    }
     if (!services_.is_main_thread(services_.context)) services_.wake_main_loop(services_.context);
     return true;
 }

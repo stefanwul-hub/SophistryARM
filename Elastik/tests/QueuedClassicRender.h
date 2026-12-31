@@ -4,6 +4,10 @@
 #ifdef ELASTIK_MAPPING_FILE_RUNTIME_INTEGRATION
 #include "../src/MappingFileRuntime.h"
 #endif
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+#include "../src/RenderWorkers.h"
+#include <chrono>
+#endif
 #ifdef ELASTIK_NOTIFICATION_INTEGRATION
 #include "../src/OriginalNotifications.h"
 #include <thread>
@@ -17,8 +21,8 @@
 namespace elastik_test {
 using namespace elastik_state;
 
-// One owned render result, bound in-memory storage and serialized notification
-// delivery. The source fixture outlives this entire synchronous integration.
+// One owned render result and owner-thread notification delivery. Optional
+// persistent workers use completion signals; the source outlives the fixture.
 struct ClassicQueueIntegration {
     struct Table : RenderJobTable {
         std::map<std::u16string, RenderJobPtr, std::less<>> jobs;
@@ -41,13 +45,26 @@ struct ClassicQueueIntegration {
     MappingFileRuntime file_runtime{file_registry,file_hooks()};
     bool file_error=false;
     int file_closes=0;
-    static bool file_cached(void* p,const OpenedSample& sample){auto& s=self(p);const auto path=s.cache.files.path_for(sample);
+    static bool file_cached(void* p,const OpenedSample& sample){auto& s=self(p);
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=s.lock_cache();
+#endif
+        const auto path=s.cache.files.path_for(sample);
         return path&&s.cache.controller().is_cached_path(*path);}
-    static void file_usage(void* p,int op,const OpenedSample& sample){auto& s=self(p);const auto path=s.cache.files.path_for(sample);
+    static void file_usage(void* p,int op,const OpenedSample& sample){auto& s=self(p);
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=s.lock_cache();
+#endif
+        const auto path=s.cache.files.path_for(sample);
         s.file_error|=!path||(op==1?!s.cache.controller().retain_path(*path):!s.cache.controller().release_path(*path));}
     static void file_close(void* p,const OpenedSample& sample){auto& s=self(p);s.file_error|=!sample;++s.file_closes;}
     MappingFileHooks file_hooks(){return {this,file_cached,file_usage,file_close,nullptr};}
-    ~ClassicQueueIntegration(){file_runtime.replace({});} // Cache hooks still alive.
+    ~ClassicQueueIntegration(){
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        if(worker_runtime){worker_runtime->request_stop();worker_runtime->join();}
+#endif
+        file_runtime.replace({}); // Cache hooks still alive.
+    }
 #endif
     RenderJobController controller;
     MappingSampleBinding mapping;
@@ -59,13 +76,42 @@ struct ClassicQueueIntegration {
 #else
     OpenedSample cache;
 #endif
-    int executions = 0, publications = 0, notifications = 0, observations = 0, changes = 0;
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+    std::atomic<int> executions{0},publications{0},notifications{0};
+    std::recursive_mutex cache_mutex;
+    std::mutex completion_mutex;
+    std::condition_variable completion_cv;
+    std::atomic<bool> complete_returned{false};
+    std::unique_ptr<RenderWorkers> worker_runtime;
+    std::unique_lock<std::recursive_mutex> lock_cache(){return std::unique_lock<std::recursive_mutex>(cache_mutex);}
+    bool start_workers_and_wait(){
+        worker_runtime=std::make_unique<RenderWorkers>(notification_threads,controller);
+        if(!worker_runtime->start(2))return false;
+        std::unique_lock<std::mutex> guard(completion_mutex);
+        return completion_cv.wait_for(guard,std::chrono::seconds(30),[this]{return complete_returned.load();});
+    }
+#else
+    int executions=0,publications=0,notifications=0;
+#endif
+    int observations=0,changes=0;
     bool complete_ok = false;
 #ifdef ELASTIK_NOTIFICATION_INTEGRATION
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+    NotificationThreads notification_threads{notification_services(),this,notification_wake};
+    NotificationThreadAttachment notification_owner=notification_threads.attach_current(true);
+    std::shared_ptr<NotificationCenter> notification_center=notification_threads.current_center();
+    DistributedNotifications notification_hub{notification_threads.distributed_services()};
+#else
     std::shared_ptr<NotificationCenter> notification_center = std::make_shared<NotificationCenter>(notification_services());
     DistributedNotifications notification_hub{distributed_services()};
+#endif
     std::thread::id owner_thread = std::this_thread::get_id();
-    int notification_deliveries = 0, notification_wakes = 0, notification_warnings = 0;
+    int notification_deliveries=0;
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+    std::atomic<int> notification_wakes{0},notification_warnings{0};
+#else
+    int notification_wakes=0,notification_warnings=0;
+#endif
     bool notification_error = false;
     static bool notification_valid(void* p, NotificationIdentity id) { return id == reinterpret_cast<NotificationIdentity>(&self(p).mapping); }
     static void notification_deliver(void* p, NotificationIdentity id, const Notification& n) {
@@ -78,7 +124,11 @@ struct ClassicQueueIntegration {
     static void notification_warning(void* p, NotificationDiagnostic) { ++self(p).notification_warnings; }
     static std::vector<std::shared_ptr<NotificationCenter>> notification_centers(void* p) { return {self(p).notification_center}; }
     static bool notification_main(void* p) { return std::this_thread::get_id() == self(p).owner_thread; }
-    static void notification_wake(void* p) { ++self(p).notification_wakes; }
+    static void notification_wake(void* p) { ++self(p).notification_wakes;
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        std::lock_guard<std::mutex> guard(self(p).completion_mutex);self(p).completion_cv.notify_all();
+#endif
+    }
     NotificationServices notification_services() { return {this,notification_valid,notification_deliver,notification_warning}; }
     DistributedNotificationServices distributed_services() { return {this,notification_centers,notification_main,notification_wake,notification_warning}; }
 #endif
@@ -93,6 +143,9 @@ struct ClassicQueueIntegration {
     }
     static void detach(void* p, MappingSampleBinding& mapping) { self(p).controller.detach(mapping); }
     static OpenedSample lookup(void* p, std::u16string_view key) {
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=self(p).lock_cache();
+#endif
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         return self(p).cache.controller().lookup(key);
 #else
@@ -130,6 +183,9 @@ struct ClassicQueueIntegration {
 #endif
     }
     static std::u16string canonical(void* p, std::u16string_view key) {
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=self(p).lock_cache();
+#endif
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         return self(p).cache.controller().canonical_key(key);
 #else
@@ -137,6 +193,9 @@ struct ClassicQueueIntegration {
 #endif
     }
     static std::u16string output_path(void* p, std::u16string_view key) {
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=self(p).lock_cache();
+#endif
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         return self(p).cache.controller().prepare_path(key).value_or(u"");
 #else
@@ -145,7 +204,12 @@ struct ClassicQueueIntegration {
     }
     static void execute(void* p, const RenderJobPtr& job) {
         auto& pipeline = self(p); ++pipeline.executions;
-#ifdef ELASTIK_NOTIFICATION_INTEGRATION
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        pipeline.result=render_classic_program_sample(*job->preparation().source.sample->file,job->preparation().plan);
+        pipeline.complete_ok=pipeline.controller.complete(job,pipeline.result.sample);
+        pipeline.complete_returned=true;
+        std::lock_guard<std::mutex> guard(pipeline.completion_mutex);pipeline.completion_cv.notify_all();
+#elif defined(ELASTIK_NOTIFICATION_INTEGRATION)
         std::thread worker([&pipeline,job] {
             pipeline.result = render_classic_program_sample(*job->preparation().source.sample->file, job->preparation().plan);
             pipeline.complete_ok = pipeline.controller.complete(job, pipeline.result.sample);
@@ -158,6 +222,9 @@ struct ClassicQueueIntegration {
     }
     static void publish(void* p, const RenderJob& job, const OpenedSample& result) {
         auto& pipeline = self(p); ++pipeline.publications;
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+        auto guard=pipeline.lock_cache();
+#endif
 #ifdef ELASTIK_RENDER_CACHE_INTEGRATION
         pipeline.cache.publish(job.output_path(), result);
 #else
@@ -204,7 +271,12 @@ inline ProgramSampleRenderResult queued_classic_render(ElastikOriginalSampleFile
         return pipeline.mapping.active_sample() == pipeline.result.sample;
 #endif
     };
+#ifdef ELASTIK_WORKER_RUNTIME_INTEGRATION
+    const bool started=pipeline.start_workers_and_wait();
+    if(!pipeline.worker_runtime||pipeline.worker_runtime->failed()||pipeline.worker_runtime->running()!=2||pipeline.notification_threads.attached_count()!=3)return invalid();
+#else
     const bool started = pipeline.controller.start_pending();
+#endif
 #ifdef ELASTIK_NOTIFICATION_INTEGRATION
     if (!started || !pipeline.mapping.rendering() || pipeline.mapping.active_sample() ||
         pipeline.notification_center->queued_notifications().size() != 1 || pipeline.notification_deliveries != 0 ||

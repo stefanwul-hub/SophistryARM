@@ -1,0 +1,216 @@
+{
+  "checkpoint": "ELA042",
+  "date": "2026-12-31",
+  "timezone": "Europe/Paris",
+  "source_progress_commit": "118bbac81d8d95b9ab56666365dba69c57d4300a",
+  "original_i386_sha256": "5b313e738d92c438253927e8d57969ddfd99302b1d978372ac9e045490698920",
+  "matching_platforms": [
+    "Linux x86-64 GCC 14.2.0",
+    "Linux ARM64 musl Zig 0.14.1 + QEMU 7.2.0",
+    "Linux x86-64 ASan+UBSan"
+  ],
+  "matching_reports_except_platform": true,
+  "thread_and_worker_policy": {
+    "sequences": 48,
+    "registry_sequences": 28,
+    "worker_loop_sequences": 20,
+    "registry_transitions": 1886,
+    "events": 8375,
+    "compared_bytes": 1544956,
+    "native_guards": 6,
+    "all_bytes_match": true,
+    "boundaries": [
+      "GN base/list/reference/allocation and map initialization locks",
+      "pthread identity/TLS and startup semaphore",
+      "thread callback and diagnostic-free successful OS sleep",
+      "pending render/notification/pool services in worker loop",
+      "host_info result"
+    ],
+    "actual_OS_threads_or_GN_autorelease_pools_executed_in_this_policy_probe": false
+  },
+  "original_policy_preserved": [
+    "1024 slots, first inactive hole reuse, active ordinal in physical slot order",
+    "TLS fast path and cleanup leaving original TLS untouched",
+    "managed entry registers without deduplication and signals startup before callback",
+    "managed callback return only clears running flag; explicit cleanup removes registry entry",
+    "lazy per-thread notification center",
+    "controller creates available CPU count workers; host_info failure fallback one",
+    "render executes synchronously on the calling persistent worker",
+    "controller dequeues under lock and releases lock during calculation",
+    "current-thread notifications drained after every job and after the batch",
+    "loop order pending work, notifications, pool drain, sleep",
+    "stop tested at next loop entry rather than inside pending batch",
+    "worker delay bit pattern0x3fb99999a0000000 converts to100integer milliseconds",
+    "completion publishes before removing active job and posting ready under controller lock",
+    "distributed notification fanout holds registry lock and releases it before main wake decision"
+  ],
+  "native_worker_runtime": {
+    "passed": 35,
+    "total": 35,
+    "workers": 2,
+    "concurrent_jobs": 2,
+    "completed_jobs": 3,
+    "ready_deliveries": 3,
+    "local_job_deliveries": 3,
+    "transport_deliveries": 128,
+    "worker_wakes": 131,
+    "actual_OS_threads_and_native_registry_and_job_controller_used": true,
+    "work_callbacks_bound_and_not_actual_DSP_in_this_probe": true,
+    "GN_autorelease_pool_runtime_ported": false,
+    "main_wakeup_uses_condition_variable_and_explicit_owner_drain": true,
+    "actual_macos_main_loop_executed": false
+  },
+  "native_worker_runtime_contract": {
+    "default_worker_count": "hardware_concurrency with fallback one; fixtures explicitly choose two",
+    "owner_starts_and_joins_at_shutdown_only": true,
+    "per_render_thread_creation_or_join": false,
+    "execute_callback_is_synchronous_on_calling_worker": true,
+    "controller_and_mapping_services_outlive_workers": true,
+    "cache_and_IO_services_serialized_separately_by_host": true,
+    "mapping_registry_and_voice_mutations_serialized_by_owner": true,
+    "native_completion_additional_guard_lock_before_publication": true,
+    "thread_attached_scopes_clear_native_TLS_on_final_detach": true,
+    "raw_original_stale_TLS_quirk_preserved_only_in_low_level_policy": true,
+    "native_capacity_exhaustion_guard": true,
+    "portable_sleep_uses_original_integer_millisecond_conversion": true,
+    "Mach_scheduler_priority_and_failure_branches_validated": false,
+    "actual_GN_autorelease_pools_reconstructed": false
+  },
+  "persistent_classic_integration": {
+    "reference_checkpoint": "ELA032",
+    "reference_report_sha256": "bb1a5ff78bb25a5ed7383ec53f9f942cdc2a6c131e2cc0158fee7e438022ae0f",
+    "original_DSP_reexecuted_in_this_integration": false,
+    "nonempty_renders": 15,
+    "voice_readbacks": 12,
+    "compared_bytes": 335835,
+    "zero_frame_reference_renders_excluded": 1,
+    "real_ported_classic_DSP_on_persistent_worker": true,
+    "workers_alive_during_owner_delivery": 2,
+    "actual_DSP_jobs_per_fixture": 1,
+    "simultaneous_DSP_jobs_claimed": false,
+    "cache_notification_disk_reindex_mapping_clients_voice_chain_preserved": true,
+    "original_metadata_free_zero_frame_WAVE_refusal_retained": true
+  },
+  "regressions": {
+    "ELA035_saved_job_controller_x86_64": {
+      "checkpoint": "ELA035",
+      "original_i386_executed_in_this_run": false,
+      "reference_report_sha256": "77bdb10da388e8bd6286c746ff8eca941baaef14d4495e22e3f90138d1f511ac",
+      "sequences": 78,
+      "transitions": 1077,
+      "events": 2854,
+      "compared_bytes": 944224,
+      "native_validation_checks": 9
+    },
+    "ELA039_saved_notification_policy_x86_64": {
+      "checkpoint": "ELA039",
+      "original_i386_executed_in_this_run": false,
+      "reference_report_sha256": "664d500817821963a8b4bb4b6b3c880212c278d777ef807bb1a929d73d280889",
+      "sequences": 75,
+      "transitions": 1092,
+      "events": 176,
+      "compared_bytes": 314734,
+      "native_validation_checks": 10
+    }
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "sanitizers_do_not_prove_general_data_race_freedom": true,
+  "mach_o_objects": [
+    {
+      "path": "evidence/ELA042/OriginalThreadRegistry-arm64-macos.o",
+      "bytes": 38528,
+      "sha256": "f42a2fce1d0f3e920bc64a21638eb94459c8393b839f30812eb6be0c11eb38c7",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA042/OriginalRenderWorkerLoop-arm64-macos.o",
+      "bytes": 7208,
+      "sha256": "aadbcf45c84881bf1bafe5b6fd1cdc7d2a324f01037e04e0fc058755e2d45881",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA042/NotificationThreads-arm64-macos.o",
+      "bytes": 575384,
+      "sha256": "bc0455f2613d24cb82e3a0bca69c01998ccbcc8f03352d1f6fa9bd438f60c6a2",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA042/RenderWorkers-arm64-macos.o",
+      "bytes": 312424,
+      "sha256": "ecb351f109946e8504cb920ec6271a6d8007aa4e9adaed71a805493960bb98f6",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA042/OriginalRenderJobController-arm64-macos.o",
+      "bytes": 329464,
+      "sha256": "67023cf0f08279bc177f6abe0293cd36c56ea3bea505159357198aca8a630243",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    },
+    {
+      "path": "evidence/ELA042/OriginalNotifications-arm64-macos.o",
+      "bytes": 587896,
+      "sha256": "a4a849f95e9a60207a1a192bbf84ea2d82ab15ea3dac8d223b8959ab3ef60809",
+      "cpu": "ARM64",
+      "type": "MH_OBJECT"
+    }
+  ],
+  "analysis_archive": {
+    "path": "analysis/ELA042-original-thread-workers-decompiled.zip",
+    "bytes": 35453,
+    "sha256": "fd21ca460a40e296a9e7b38c77ce34eb3ce6c660ba0b8ebb0c74849e4a5d6e7b",
+    "entries": 58,
+    "zip_crc_verified": true
+  },
+  "selected_functions": 28,
+  "new_functions": [
+    "000404c2",
+    "000405bc",
+    "00040636",
+    "0004076a",
+    "0004084c",
+    "00040b74",
+    "00040b9c",
+    "00040bf2",
+    "00040bfe",
+    "00040c6a",
+    "00040c76",
+    "00040db8",
+    "00040f88",
+    "00040fd2",
+    "000410a8",
+    "00041314",
+    "0007a40e",
+    "0007a988"
+  ],
+  "total_selected_functions": 783,
+  "prior_union": 765,
+  "decompiled_all": true,
+  "analysis_count_is_not_ported_function_count": true,
+  "file_cache_OS_timer_automatic": false,
+  "GN_reader_close_alias_runtime_ported": false,
+  "default_mode4_and_other_remaining_processors_ported": false,
+  "macos_executed": false,
+  "audio_unit_built": false,
+  "reports_sha256": {
+    "build-commands.json": "c5ac1a56ceef9d213d669fdd06010a99d2d466cdd85e4da0bc388cca35446eef",
+    "notifications-regression-host.json": "58f7ec6bc4b3693bd6ae739171bc8d615319dd62d77c01fbe5132a143456002b",
+    "render-jobs-regression-host.json": "73142cd4b3eb32d878854ade7e221c8fe5a2bc07899afc3bea4dd614843ec384",
+    "render-worker-runtime-arm64.json": "11e8636c37b5fdbc6ca208b63b46da024d6d796fb4d482cf7c8f56cc48a1e657",
+    "render-worker-runtime-asan-ubsan.json": "64198366b091ea1fb93390543acc0717db187d942a970651ad566e8250ccf223",
+    "render-worker-runtime-host.json": "a91b7022429fe89bfb59408b9a0c88389acb6b1291d456c46f90a09baf792bc2",
+    "thread-worker-policy-arm64.json": "266fca5bc43fdef1764e23f0646f8b8bc0712d20ffc31cce9c42873d1e249fa4",
+    "thread-worker-policy-asan-ubsan.json": "efc0f44a0da7555b894727c116d0caa09ec63953a209b4316333f34eef39c444",
+    "thread-worker-policy-host.json": "1a9b87fb19aa2b6737d21f6a807e7fc082d250b19dbba7627c8123177c786d78",
+    "worker-classic-render-arm64.json": "5f85316261aafb629584c28bd2d81ba8eff4e322ae0c03a5b516ae022099b827",
+    "worker-classic-render-asan-ubsan.json": "e0b7ec5c9dfd34a183645fb670da8f8d871df3161d956730ff5fcf10afe33b72",
+    "worker-classic-render-host.json": "515fb16a39c93f690cebde004f383767dbae8c759532b872a35844a0faa91183"
+  }
+}

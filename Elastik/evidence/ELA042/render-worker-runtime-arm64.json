@@ -1,0 +1,162 @@
+{
+  "checkpoint": "ELA042",
+  "platform": "arm64",
+  "original_i386_executed_in_this_run": false,
+  "actual_OS_threads_and_native_registry_and_job_controller_used": true,
+  "work_callbacks_bound_and_not_actual_DSP_in_this_probe": true,
+  "GN_autorelease_pool_runtime_ported": false,
+  "main_wakeup_uses_condition_variable_and_explicit_owner_drain": true,
+  "actual_macos_main_loop_executed": false,
+  "audio_unit_built": false,
+  "passed": 35,
+  "total": 35,
+  "workers": 2,
+  "concurrent_jobs": 2,
+  "completed_jobs": 3,
+  "ready_deliveries": 3,
+  "transport_deliveries": 128,
+  "worker_wakes": 131,
+  "local_job_deliveries": 3,
+  "checks": [
+    {
+      "name": "main-context-attached-with-64-bit-token",
+      "passed": true
+    },
+    {
+      "name": "current-center-lazy-singleton",
+      "passed": true
+    },
+    {
+      "name": "nested-attachment-reuses-main-context",
+      "passed": true
+    },
+    {
+      "name": "nested-detach-keeps-outer-context",
+      "passed": true
+    },
+    {
+      "name": "wrong-thread-detach-refused",
+      "passed": true
+    },
+    {
+      "name": "incomplete-registry-lock-pair-refused",
+      "passed": true
+    },
+    {
+      "name": "two-render-requests-queued",
+      "passed": true
+    },
+    {
+      "name": "two-workers-start-with-registration-handshake",
+      "passed": true
+    },
+    {
+      "name": "two-jobs-execute-concurrently",
+      "passed": true
+    },
+    {
+      "name": "worker-centers-lazy-before-first-drain",
+      "passed": true
+    },
+    {
+      "name": "owner-detaches-active-and-queues-replacement-during-render",
+      "passed": true
+    },
+    {
+      "name": "active-job-retained-and-last-queued-observer-removed",
+      "passed": true
+    },
+    {
+      "name": "controller-lock-released-during-render",
+      "passed": true
+    },
+    {
+      "name": "stop-still-processes-already-pending-job",
+      "passed": true
+    },
+    {
+      "name": "workers-join-only-at-shutdown",
+      "passed": true
+    },
+    {
+      "name": "worker-local-notifications-drained-after-each-job",
+      "passed": true
+    },
+    {
+      "name": "worker-exit-removes-registry-contexts",
+      "passed": true
+    },
+    {
+      "name": "worker-completion-stays-queued-before-owner-drain",
+      "passed": true
+    },
+    {
+      "name": "ready-delivered-on-owner-thread",
+      "passed": true
+    },
+    {
+      "name": "replacement-and-shared-job-observers-resolve-results",
+      "passed": true
+    },
+    {
+      "name": "all-queues-and-observers-clean-after-completion",
+      "passed": true
+    },
+    {
+      "name": "worker-runtime-cannot-restart",
+      "passed": true
+    },
+    {
+      "name": "zero-worker-count-is-supported",
+      "passed": true
+    },
+    {
+      "name": "thread-map-capacity-checked-before-spawn",
+      "passed": true
+    },
+    {
+      "name": "initial-stop-skips-processing",
+      "passed": true
+    },
+    {
+      "name": "incomplete-pool-services-refused",
+      "passed": true
+    },
+    {
+      "name": "hardware-worker-count-has-failure-fallback",
+      "passed": true
+    },
+    {
+      "name": "probe-observer-registered",
+      "passed": true
+    },
+    {
+      "name": "foreign-threads-attach-before-center-allocation",
+      "passed": true
+    },
+    {
+      "name": "concurrent-broadcasts-preserve-per-sender-FIFO",
+      "passed": true
+    },
+    {
+      "name": "broadcast-registry-scopes-released-after-thread-exit",
+      "passed": true
+    },
+    {
+      "name": "probe-observer-removed",
+      "passed": true
+    },
+    {
+      "name": "main-detach-clears-native-TLS",
+      "passed": true
+    },
+    {
+      "name": "reattach-creates-fresh-thread-and-center",
+      "passed": true
+    },
+    {
+      "name": "all-contexts-released",
+      "passed": true
+    }
+  ]
+}

@@ -77,6 +77,8 @@ struct DistributedNotificationServices {
     bool (*is_main_thread)(void*);
     void (*wake_main_loop)(void*);
     void (*diagnostic)(void*, NotificationDiagnostic);
+    void (*lock_registry)(void*)=nullptr;
+    void (*unlock_registry)(void*)=nullptr;
 };
 class DistributedNotifications {
 public:
